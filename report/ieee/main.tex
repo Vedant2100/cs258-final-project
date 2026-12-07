@@ -20,8 +20,7 @@
 \end{abstract}
 
 \section{Introduction}
-\input{gen/intro.tex}
-\footnote{Section signs (\S) in parentheses point to the numbered sections of \texttt{RESULTS\_v4.md} in the code repository, which holds every table, interval and job id behind the numbers quoted here.}
+\input{gen/intro.tex}\unskip\footnote{Section signs (\S) in parentheses point to the numbered sections of \texttt{RESULTS\_v4.md} in the code repository, which holds every table, interval and job id behind the numbers quoted here.}
 
 \subsection{Related work}
 \input{gen/related_work_supersede.tex}
@@ -77,19 +76,19 @@
 \bibliography{refs}
 
 \appendix
-\section*{Appendix: additional results}
+\section*{Additional results}
 These sections of the report drafts are moved here unchanged to shorten the main text.
 \subsection*{Trained writers}
 \input{gen/claim_a_app.tex}
 \subsection*{Staleness}
 \input{gen/staleness_app.tex}
-\subsection*{Transfer}
-\input{gen/transfer_app.tex}
-\begin{figure*}[h]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=0.9\textwidth]{grpo_health.png}
 \caption{\capfive}
 \label{fig:health}
 \end{figure*}
+\subsection*{Transfer}
+\input{gen/transfer_app.tex}
 
 \end{document}

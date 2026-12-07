@@ -4,7 +4,7 @@ Sources: RESULTS_v4.md §3 (v3r_fresh), §4 (Phi-3.5), §4.1 and §8.6 (FactCons
 
 ## Other readers
 
-The writers were trained against Qwen3-4B. Three other readers read the same frozen fresh memories: Phi-3.5-mini, from a different model family, Qwen3-32B-AWQ, and Llama-3.1-8B-Instruct, a third family run after the results freeze under its own preregistration (§8.10). Llama passed the oracle gate on validation (0.937, against 0.90) and fails to parse at most 1% of answer lists per arm, so its column uses all 300 episodes. Gains over `fit_terse`:
+The writers were trained against Qwen3-4B. Three other readers read the same frozen fresh memories: Phi-3.5-mini, from a different model family, Qwen3-32B-AWQ, and Llama-3.1-8B-Instruct, a third family run after the results freeze under its own preregistration (§8.10). Llama passed the oracle gate on validation (0.937, against 0.90) and fails to parse at most 1% of answer lists per arm, so its column uses all 300 episodes. Table I reports gains over `fit_terse`.
 
 | method | Qwen3-4B (training reader) | Phi-3.5, episodes parsed for all compared arms | Qwen3-32B-AWQ | Llama-3.1-8B |
 |---|---|---|---|---|
