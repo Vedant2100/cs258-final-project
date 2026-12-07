@@ -205,7 +205,7 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 \end{frame}
 
 % ==================== SLIDE 9: BUDGET SWEEP ====================
-\begin{frame}{Budget Sweep: The Edge Over Untrained Depends on a Tight Limit}
+\begin{frame}{Budget Sweep: Raising the 160-Token Limit Closes the Gap}
 \begin{columns}[c]
 \column{0.56\textwidth}
 \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{budget_sweep.png}
@@ -236,7 +236,7 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 \centering
 \includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{transfer_benchmarks.pdf}
 \takeaway{%
-  \textbf{Gains vanish on chat and long fact lists:} On full FactConsolidation every model sits at the floor; on \textbf{LongMemEval-500} (verified 60/60 by manual audit) GRPO matches \texttt{fit\_terse} (0.143 vs.\ 0.139; full context 0.458); on \textbf{LoCoMo} (1,986 Qs) basic single-fact recall drops below no memory. On \textbf{MemPoison}, trained models do not adopt false updates more often.%
+  \textbf{No transfer to chat or long fact lists:} On full FactConsolidation every model sits at the floor; on \textbf{LongMemEval-500} (verified 60/60 by manual audit) GRPO matches \texttt{fit\_terse} (0.143 vs.\ 0.139; full context 0.458); on \textbf{LoCoMo} (1,986 Qs) basic single-fact recall drops below no memory. On \textbf{MemPoison}, trained models do not adopt false updates more often.%
 }
 \end{frame}
 

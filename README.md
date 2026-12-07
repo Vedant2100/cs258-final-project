@@ -13,7 +13,7 @@ All results are on 300 fresh test episodes that no model or prompt selection use
 - In a 160-token memory, GRPO, offline DPO and iterative DPO all score higher than the same untrained model with a brevity prompt (`fit_terse`, EM 0.383): by +0.052 [+0.030, +0.075], +0.038 [+0.015, +0.060] and +0.033 [+0.014, +0.054]. Rejection-sampling fine-tuning stays at 0.372 (−0.011 [−0.029, +0.007]).
 - Most of the gain is in stable facts. Conflict questions improve little, and the trained models keep more outdated values than the prompt.
 - Each reward change we tried for staleness lowered outdated answers by turning them into "unknown" and did not make the model any more accurate when it actually gave an answer instead of saying "unknown".
-- When the memory limit is raised to 512 or 1,024 tokens without retraining, GRPO's edge over the untrained model is no longer significant.
+- When the memory limit is raised to 512 or 1,024 tokens without retraining, GRPO no longer significantly beats the base untrained model.
 - The trained models do not transfer to LongMemEval or LoCoMo: they are no better than the brevity prompt there, and every memory stays far below the full context.
 
 ## Layout
