@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\caption{Fresh-split exact match (300 episodes, Qwen3-4B reader) by arm and question category, with two-level 95\% bootstrap CIs vs.\ \texttt{fit\_terse} (3 seeds for trained models, 3 runs for prompted baselines and pipelines; RESULTS \S2.1, \S9.2, \S9.4, \S9.11).}
+\label{tab:main}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Arm (160-token state unless noted)} & \textbf{Overall EM} & \textbf{$\Delta$ vs.\ \texttt{fit\_terse} [95\% CI]} & \textbf{Conflict (5)} & \textbf{Stable (1)} & \textbf{Multi-hop (1)} & \textbf{Abstain (1)} \\
+\midrule
+Oracle (median 128 tok) & 0.980 & --- & 0.999 & 1.000 & 0.923 & 0.917 \\
+32B pipeline (unbounded state) & 0.768 & --- & 0.759 & 0.877 & 0.580 & 0.897 \\
+\midrule
+\textbf{GRPO} (1.7B + LoRA) & \textbf{0.434} & \textbf{+0.052 [+0.030, +0.075]} & 0.304 & \textbf{0.917} & 0.342 & 0.696 \\
+Offline DPO (1.7B + LoRA) & 0.421 & +0.038 [+0.015, +0.060] & 0.307 & 0.796 & 0.364 & 0.669 \\
+Iterative DPO (1.7B + LoRA) & 0.416 & +0.033 [+0.014, +0.054] & 0.312 & 0.781 & 0.330 & 0.656 \\
+RFT (1.7B + LoRA) & 0.372 & $-$0.011 [$-$0.029, +0.007] & 0.248 & 0.647 & 0.293 & 0.797 \\
+\midrule
+\texttt{fit\_terse} (tuned 1.7B prompt) & 0.383 & ref & 0.263 & 0.684 & 0.301 & 0.761 \\
+\texttt{untrained} (base 1.7B prompt) & 0.368 & $-$0.014 [$-$0.034, +0.006] & 0.238 & 0.677 & 0.288 & 0.793 \\
+No memory & 0.127 & --- & 0.001 & 0.003 & 0.013 & 0.990 \\
+\midrule
+1.7B pipeline (160-tok state, plain facts) & 0.332 & $-$0.050 (GRPO +0.102) & --- & --- & --- & --- \\
+32B pipeline (160-tok state, dates + sources) & 0.347 & $-$0.036 (GRPO +0.088) & --- & --- & --- & --- \\
+32B pipeline (160-tok state, plain facts only) & 0.502 & +0.119 (GRPO $-$0.068) & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}

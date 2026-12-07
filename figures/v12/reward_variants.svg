@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 355" width="960" height="355" role="img">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #1f1f1e; }
+  .title { font-size: 14px; font-weight: 600; fill: #1f1f1e; }
+  .subtitle { font-size: 11px; fill: #5e5d59; }
+  .axis { font-size: 11px; fill: #5e5d59; }
+  .label { font-size: 11.5px; fill: #1f1f1e; }
+  .label-bold { font-size: 11.5px; font-weight: 600; fill: #1f1f1e; }
+  .val { font-size: 10.5px; fill: #1f1f1e; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+  .val-muted { font-size: 10.5px; fill: #5e5d59; font-variant-numeric: tabular-nums; }
+  .legend { font-size: 11px; fill: #5e5d59; }
+</style>
+<rect width="960" height="355" fill="#ffffff"/>
+<text x="165" y="26" class="title">Conflict answers: stale drops only as "unknown" rises</text>
+<text x="625" y="26" class="title">Current share among committed answers</text>
+<rect x="165" y="38" width="11" height="11" rx="2" fill="#eb6834"/>
+<text x="181" y="47" class="legend">Superseded answer</text>
+<rect x="303" y="38" width="11" height="11" rx="2" fill="#a8a69c"/>
+<text x="319" y="47" class="legend">"Unknown" on conflict</text>
+<text x="625" y="47" class="subtitle">Flat at 0.38–0.40 across every reward variant (3-seed means)</text>
+<line x1="165.0" y1="62" x2="165.0" y2="305" stroke="#e5e4df" stroke-width="1"/>
+<text x="165.0" y="321" text-anchor="middle" class="axis">0.0</text>
+<line x1="274.7" y1="62" x2="274.7" y2="305" stroke="#e5e4df" stroke-width="1"/>
+<text x="274.7" y="321" text-anchor="middle" class="axis">0.2</text>
+<line x1="384.4" y1="62" x2="384.4" y2="305" stroke="#e5e4df" stroke-width="1"/>
+<text x="384.4" y="321" text-anchor="middle" class="axis">0.4</text>
+<line x1="494.2" y1="62" x2="494.2" y2="305" stroke="#e5e4df" stroke-width="1"/>
+<text x="494.2" y="321" text-anchor="middle" class="axis">0.6</text>
+<line x1="165" y1="62" x2="165" y2="305" stroke="#c3c2b7" stroke-width="1.2"/>
+<line x1="165" y1="305" x2="560" y2="305" stroke="#c3c2b7" stroke-width="1.2"/>
+<text x="362.5" y="343" text-anchor="middle" class="axis">share of fresh conflict questions</text>
+<rect x="815.0" y="62" width="10.0" height="243" fill="#eaf1f7"/>
+<line x1="625.0" y1="62" x2="625.0" y2="305" stroke="#e5e4df" stroke-width="1"/>
+<text x="625.0" y="321" text-anchor="middle" class="axis">0.0</text>
+<line x1="725.0" y1="62" x2="725.0" y2="305" stroke="#e5e4df" stroke-width="1"/>
+<text x="725.0" y="321" text-anchor="middle" class="axis">0.2</text>
+<line x1="825.0" y1="62" x2="825.0" y2="305" stroke="#e5e4df" stroke-width="1"/>
+<text x="825.0" y="321" text-anchor="middle" class="axis">0.4</text>
+<line x1="925.0" y1="62" x2="925.0" y2="305" stroke="#e5e4df" stroke-width="1"/>
+<text x="925.0" y="321" text-anchor="middle" class="axis">0.6</text>
+<line x1="821.5" y1="62" x2="821.5" y2="305" stroke="#2a78d6" stroke-width="1" stroke-dasharray="4,3" opacity="0.7"/>
+<line x1="625" y1="62" x2="625" y2="305" stroke="#c3c2b7" stroke-width="1.2"/>
+<line x1="625" y1="305" x2="925" y2="305" stroke="#c3c2b7" stroke-width="1.2"/>
+<text x="775.0" y="343" text-anchor="middle" class="axis">current / (current + superseded)</text>
+<text x="155" y="86.2" text-anchor="end" class="label-bold">Plain GRPO (λ = 0)</text>
+<rect x="165" y="69.8" width="193.7" height="11.5" rx="1.5" fill="#eb6834"/>
+<text x="363.7" y="80.2" class="val">0.353</text>
+<rect x="165" y="83.2" width="123.4" height="11.5" rx="1.5" fill="#a8a69c"/>
+<text x="293.4" y="93.8" class="val-muted">0.225</text>
+<line x1="625" y1="82.2" x2="821.5" y2="82.2" stroke="#2a78d6" stroke-width="2.4" opacity="0.55"/>
+<circle cx="821.5" cy="82.2" r="5.5" fill="#2a78d6"/>
+<text x="831.5" y="86.2" class="val">0.393</text>
+<text x="155" y="126.8" text-anchor="end" class="label">Stale penalty λ = 0.25</text>
+<rect x="165" y="110.2" width="192.0" height="11.5" rx="1.5" fill="#eb6834"/>
+<text x="362.0" y="120.8" class="val">0.350</text>
+<rect x="165" y="123.8" width="141.0" height="11.5" rx="1.5" fill="#a8a69c"/>
+<text x="311.0" y="134.2" class="val-muted">0.257</text>
+<line x1="625" y1="122.8" x2="818.5" y2="122.8" stroke="#2a78d6" stroke-width="2.4" opacity="0.55"/>
+<circle cx="818.5" cy="122.8" r="5.5" fill="#2a78d6"/>
+<text x="828.5" y="126.8" class="val">0.387</text>
+<text x="155" y="167.2" text-anchor="end" class="label">Stale penalty λ = 0.5</text>
+<rect x="165" y="150.8" width="176.7" height="11.5" rx="1.5" fill="#eb6834"/>
+<text x="346.7" y="161.2" class="val">0.322</text>
+<rect x="165" y="164.2" width="160.2" height="11.5" rx="1.5" fill="#a8a69c"/>
+<text x="330.2" y="174.8" class="val-muted">0.292</text>
+<line x1="625" y1="163.2" x2="825.0" y2="163.2" stroke="#2a78d6" stroke-width="2.4" opacity="0.55"/>
+<circle cx="825.0" cy="163.2" r="5.5" fill="#2a78d6"/>
+<text x="835.0" y="167.2" class="val">0.400</text>
+<text x="155" y="207.8" text-anchor="end" class="label">Stale penalty λ = 1.0</text>
+<rect x="165" y="191.2" width="89.4" height="11.5" rx="1.5" fill="#eb6834"/>
+<text x="259.4" y="201.8" class="val">0.163</text>
+<rect x="165" y="204.8" width="331.9" height="11.5" rx="1.5" fill="#a8a69c"/>
+<text x="501.9" y="215.2" class="val-muted">0.605</text>
+<line x1="625" y1="203.8" x2="819.0" y2="203.8" stroke="#2a78d6" stroke-width="2.4" opacity="0.55"/>
+<circle cx="819.0" cy="203.8" r="5.5" fill="#2a78d6"/>
+<text x="829.0" y="207.8" class="val">0.388</text>
+<text x="155" y="248.2" text-anchor="end" class="label">"Unknown" credit +0.25</text>
+<rect x="165" y="231.8" width="172.3" height="11.5" rx="1.5" fill="#eb6834"/>
+<text x="342.3" y="242.2" class="val">0.314</text>
+<rect x="165" y="245.2" width="172.3" height="11.5" rx="1.5" fill="#a8a69c"/>
+<text x="342.3" y="255.8" class="val-muted">0.314</text>
+<line x1="625" y1="244.2" x2="816.5" y2="244.2" stroke="#2a78d6" stroke-width="2.4" opacity="0.55"/>
+<circle cx="816.5" cy="244.2" r="5.5" fill="#2a78d6"/>
+<text x="826.5" y="248.2" class="val">0.383</text>
+<text x="155" y="288.8" text-anchor="end" class="label">Repetition penalty 0.5</text>
+<rect x="165" y="272.2" width="206.3" height="11.5" rx="1.5" fill="#eb6834"/>
+<text x="376.3" y="282.8" class="val">0.376</text>
+<rect x="165" y="285.8" width="97.1" height="11.5" rx="1.5" fill="#a8a69c"/>
+<text x="267.1" y="296.2" class="val-muted">0.177</text>
+<line x1="625" y1="284.8" x2="821.0" y2="284.8" stroke="#2a78d6" stroke-width="2.4" opacity="0.55"/>
+<circle cx="821.0" cy="284.8" r="5.5" fill="#2a78d6"/>
+<text x="831.0" y="288.8" class="val">0.392</text>
+</svg>

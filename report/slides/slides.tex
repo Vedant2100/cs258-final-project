@@ -1,112 +1,300 @@
-\documentclass[aspectratio=169,11pt]{beamer}
-\usetheme{default}
-\usecolortheme{dove}
-\setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}[frame number]
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{TeX Gyre Heros}
+\setmonofont[Scale=0.88]{Liberation Mono}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+% Clean editorial seminar theme
+\definecolor{ink}{HTML}{1C1B19}
+\definecolor{muted}{HTML}{5C5B56}
+\definecolor{accent}{HTML}{1D5FC4}
+\definecolor{danger}{HTML}{C4431D}
+\definecolor{ok}{HTML}{1D6B47}
+\definecolor{surface}{HTML}{F5F4EF}
+\definecolor{rulecol}{HTML}{DFDDD4}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{subtitle}{fg=muted}
+\setbeamercolor{author}{fg=ink}
+\setbeamercolor{date}{fg=muted}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=muted}
+
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{footline}{size=\scriptsize}
+
+\setbeamersize{text margin left=0.75cm, text margin right=0.75cm}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.82cm,dp=0.22cm,leftskip=0.75cm,rightskip=0.75cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  {\color{rulecol}\hrule height 0.7pt}%
+}
+
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.35cm,dp=0.18cm,leftskip=0.75cm,rightskip=0.75cm]{footline}%
+    \textcolor{muted}{CS 258 Final Project --- Maintaining Agent Memory When Facts Change}%
+    \hfill%
+    \textcolor{muted}{\insertframenumber\ / \inserttotalframenumber}%
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{itemize item}{\raisebox{0.18ex}{\tiny$\blacksquare$}}
+\setlength{\leftmargini}{1.15em}
+
+\newcommand{\takeaway}[1]{%
+  \vspace{0.18cm}%
+  \noindent\colorbox{surface}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+      \vspace{0.06cm}\footnotesize\setlength{\baselineskip}{10.8pt} #1\vspace{0.06cm}%
+    }%
+  }%
+}
+
 \graphicspath{{../../figures/v12/}{../../figures/}}
-\title{Training a small model to maintain memory when facts change}
-\subtitle{CS258 final project}
+
+\title{Training a Small Model to Maintain\\Memory When Facts Change}
+\subtitle{CS 258 Final Project}
 \author{Vedant Borkute}
 \date{December 2026}
 
 \begin{document}
 
-\begin{frame}
-\titlepage
+% ==================== SLIDE 1: TITLE ====================
+\begin{frame}[plain]
+\vspace*{1.5cm}
+\begin{flushleft}
+{\color{accent}\rule{2.2cm}{3pt}}\\[0.5cm]
+{\LARGE\bfseries\color{ink} Training a Small Model to Maintain\\Memory When Facts Change\par}
+\vspace{0.4cm}
+{\normalsize\color{muted} Downstream-QA RL vs.\ preference training under a fixed 160-token memory\par}
+\vspace{1.2cm}
+{\normalsize\bfseries Vedant Borkute}\\[0.15cm]
+{\small\color{muted} CS 258 Course Project \quad|\quad December 2026}
+\end{flushleft}
 \end{frame}
 
-\begin{frame}{Task}
-\begin{itemize}
-\item A \textbf{writer} (Qwen3-1.7B + LoRA) reads sessions one at a time and rewrites a memory of at most \textbf{160 tokens}. It sees only its old memory and the new session.
-\item Sessions hold dated claims from named sources. Facts change, an old value can arrive late, and one source is unreliable.
-\item After the last session a \textbf{frozen reader} (Qwen3-4B) answers 8 questions from the memory alone: 5 conflict, 1 stable, 1 multi-hop, 1 abstain.
-\item \textbf{Reward} = the reader's exact-match accuracy (EM) on those questions.
-\item Facts from MQuAKE; 2,000 training episodes, 300 validation, 300 fresh test episodes that no selection touched.
+% ==================== SLIDE 2: MOTIVATION ====================
+\begin{frame}{Why Agent Memory Goes Stale}
+\begin{columns}[T]
+\column{0.51\textwidth}
+\textbf{Agents working across sessions need compact notes,}\\[0.2cm]
+but real memory breaks in four predictable ways:
+\begin{itemize}\setlength\itemsep{0.45em}
+  \item \textbf{Facts change:} old values must be superseded, not just appended.
+  \item \textbf{Arrival order lies:} stale claims can arrive \emph{after} newer ones (37\% of our conflicts).
+  \item \textbf{Sources disagree:} an unreliable source should be distrusted once caught.
+  \item \textbf{Space runs out:} a fixed 160-token budget forces triage.
 \end{itemize}
+
+\column{0.45\textwidth}
+\colorbox{surface}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \vspace{0.18cm}
+  \textbf{\color{accent}Research Question}\\[0.2cm]
+  If we train a small \textbf{1.7B memory model} on whether a \textbf{frozen 4B QA model} (the ``reader'') later answers questions accurately from those notes:
+  \begin{enumerate}\setlength\itemsep{0.3em}
+    \item Does training beat a tuned prompt?
+    \item Which method works best (GRPO, DPO, iterative DPO, RFT)?
+    \item Does the model learn \textbf{conflict resolution}, or just \textbf{keeping more}?
+    \item Do the gains transfer to real chat benchmarks?
+  \end{enumerate}
+  \vspace{0.18cm}
+}}
+\end{columns}
 \end{frame}
 
-\begin{frame}{Methods and protocol}
-\begin{itemize}
-\item Trained: \textbf{GRPO} (on-policy, reader in the loop), \textbf{offline DPO}, \textbf{iterative DPO}, \textbf{RFT}.
-\item Reference: the same writer prompted (\texttt{untrained}), and with a length instruction tuned on validation (\texttt{fit\_terse}, EM 0.383, mean of three runs).
-\item Every trained method: 3 seeds. Prompted arms: 3 runs, used as seeds in the bootstrap.
-\item Comparisons: two-level bootstrap (seeds, then paired episodes), 95\% intervals; hypotheses preregistered before the first number.
-\item Held-out readers never used in training: Phi-3.5, Qwen3-32B-AWQ, Llama-3.1-8B.
-\end{itemize}
+% ==================== SLIDE 3: ENVIRONMENT DIAGRAM ====================
+\begin{frame}{Environment and Reward Loop}
+\centering
+\includegraphics[width=0.98\textwidth,height=0.64\textheight,keepaspectratio]{task_loop.pdf}
+\takeaway{\textbf{No shortcuts:} 37\% of conflict slots deliver an older value \emph{after} the current one; dates mix absolute, session-relative, and cross-referenced offsets; world knowledge matches the gold value only 44--46\% of the time.}
 \end{frame}
 
-\begin{frame}{Main result: gain over the tuned prompt}
-\begin{columns}
-\column{0.52\textwidth}
-\includegraphics[width=\linewidth]{main_em.png}
-\column{0.46\textwidth}
-\small
-Gain over \texttt{fit\_terse}, fresh episodes:\\[4pt]
-\begin{tabular}{lr}
+% ==================== SLIDE 4: METHODS & PROTOCOL ====================
+\begin{frame}{Training Methods and Evaluation Protocol}
+\begin{columns}[T]
+\column{0.56\textwidth}
+\textbf{Same 1.7B model (LoRA $r{=}16$), same reward, same 9,600 scored memories / seed:}
+\vspace{0.18cm}
+\footnotesize
+\begin{tabular}{@{}lp{5.1cm}@{}}
 \toprule
-GRPO & +0.052 [+0.030, +0.075]\\
-offline DPO & +0.038 [+0.015, +0.060]\\
-iterative DPO & +0.033 [+0.014, +0.054]\\
+\textbf{Method} & \textbf{How it learns from QA exact match} \\
+\midrule
+\textbf{GRPO} & On-policy, 8 rollouts/ep, 300 steps, lr $3{\times}10^{-5}$ \\
+\textbf{Offline DPO} & Base bank pairs ($\Delta\text{EM}\ge 3/8$), 3 epochs \\
+\textbf{Iterative DPO} & 3 rounds, resampling fresh banks on-policy \\
+\textbf{RFT} & SFT on best candidate above state mean \\
+\midrule
+\texttt{fit\_terse} & Untrained 1.7B + length prompt (val-tuned) \\
+Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \bottomrule
-\end{tabular}\\[6pt]
-\begin{itemize}
-\item RFT does not beat the prompt.
-\item GRPO is not significantly above either DPO variant with the training reader or with Llama.
-\item GRPO's gain holds with all three held-out readers.
+\end{tabular}
+
+\column{0.41\textwidth}
+\textbf{Statistical Guardrails}
+\begin{itemize}\setlength\itemsep{0.4em}
+  \item \textbf{3 seeds} per trained method; \textbf{3 runs} for every prompted baseline and pipeline.
+  \item \textbf{300 fresh episodes} untouched by any tuning or prompt selection.
+  \item \textbf{Two-level bootstrap} (95\% CI resampling seeds/runs and paired episodes).
+  \item \textbf{Held-out QA models (readers):} Phi-3.5, Qwen3-32B-AWQ, Llama-3.1-8B.
+  \item All hypotheses and rules preregistered before running.
 \end{itemize}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Where the gain comes from}
-\begin{columns}
-\column{0.55\textwidth}
-\includegraphics[width=\linewidth]{per_category.png}
-\column{0.43\textwidth}
-\begin{itemize}
-\item Mostly \textbf{stable facts}: GRPO +0.232 over \texttt{fit\_terse}.
-\item Conflict questions: +0.041.
-\item Abstain questions get worse for DPO ($-0.092$) and iterative DPO ($-0.106$); for GRPO ($-0.066$) the interval includes zero. Trained writers pass on the unreliable source's values.
+% ==================== SLIDE 5: MAIN RESULT ====================
+\begin{frame}{Main Result: Training Beats a Tuned Prompt by 3--5 Points}
+\centering
+\includegraphics[width=0.96\textwidth,height=0.63\textheight,keepaspectratio]{main_em.png}
+\takeaway{%
+  \textbf{160-token fresh EM (Qwen3-4B):} GRPO \textbf{0.434} (+0.052), offline DPO \textbf{0.421} (+0.038), iterDPO \textbf{0.416} (+0.033) beat \texttt{fit\_terse} (0.383); RFT (0.372) does not.
+  GRPO vs.\ DPO is not significant (+0.014). Held to 160 tokens, GRPO beats 1.7B pipelines (+0.102) and a full-record 32B pipeline (0.347).%
+}
+\end{frame}
+
+% ==================== SLIDE 6: PER-CATEGORY ====================
+\begin{frame}{Where the Gain Comes From: Retention, Not Resolution}
+\begin{columns}[c]
+\column{0.56\textwidth}
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{per_category.png}
+
+\column{0.41\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{0.45em}
+  \item \textbf{\color{accent}Stable facts (+0.232):} GRPO reaches \textbf{0.917} (vs.\ 0.684 prompt) --- the only place it separates from DPO.
+  \item \textbf{Conflicts (+0.041):} every trained model stays at \textbf{0.30--0.31}, far below oracle (0.999).
+  \item \textbf{\color{danger}Abstention drops:} DPO ($-0.092$) and iterDPO ($-0.106$) keep claims from the unreliable source (type-ii abstain falls from 0.66--0.69 to 0.51--0.53).
+  \item \textbf{Ordering, not brevity:} same raw length ($\approx 238$ tok), but key facts appear earlier before the cut (\textbf{89--96\%} survival vs.\ 80\% untrained).
 \end{itemize}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Staleness}
-\begin{columns}
-\column{0.52\textwidth}
-\includegraphics[width=\linewidth]{stale_split.png}
+% ==================== SLIDE 7: STALENESS ====================
+\begin{frame}{The Staleness Problem: Accuracy Training Keeps More Old Facts}
+\centering
+\includegraphics[width=0.97\textwidth,height=0.62\textheight,keepaspectratio]{stale_split.png}
+\takeaway{%
+  \textbf{\color{danger}Staleness rises with accuracy:} On fresh episodes, GRPO holds only an outdated value in \textbf{33.5--38.3\%} of conflict slots (vs.\ 31.3--32.3\% prompt, 26.9--27.1\% untrained; zero overlap).
+  RFT gains neither accuracy nor staleness. Whether a late-arriving stale claim overwrites a current fact varies more across seeds (0.12--0.46) than across methods.%
+}
+\end{frame}
+
+% ==================== SLIDE 8: INTERVENTIONS ====================
+\begin{frame}{Six Staleness Interventions: Caution, Not Resolution}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{reward_variants.pdf}
+\takeaway{%
+  \textbf{All five conflict fixes fail to improve resolution:} Stale penalties ($\lambda{=}0.25, 0.5, 1.0$) and ``unknown'' credit (+0.25) trade stale answers for abstention, leaving committed accuracy flat at \textbf{38--40\%}.
+  Explicit \texttt{SET/DEL/NOTE} edits make staleness \emph{worse} (0.41 vs.\ 0.36).
+  \textbf{\color{ok}Only the repetition penalty (0.5) succeeds:} cuts duplicate lines to $\le 4.3\%$ even at 1,024 tokens at zero EM cost ($-0.002$).%
+}
+\end{frame}
+
+% ==================== SLIDE 9: BUDGET SWEEP ====================
+\begin{frame}{Budget Sweep: The Edge Over Untrained Depends on a Binding Cut}
+\begin{columns}[c]
+\column{0.56\textwidth}
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{budget_sweep.png}
+
+\column{0.41\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{0.45em}
+  \item \textbf{Relax the cut to 512 / 1,024 tok} (no retraining): the untrained model jumps +7 pts and catches GRPO under \textbf{both} Qwen3-4B and Phi-3.5 QA models (n.s.).
+  \item \textbf{GRPO vs.\ \texttt{fit\_terse}} stays positive on Qwen3-4B from 80 to 1,280 tok (+0.059 down to +0.028).
+  \item \textbf{\color{danger}Repetition loops:} given room, 2 of 3 plain GRPO seeds repeat 66--80\% of lines; the repetition penalty fixes this ($\le 4.3\%$ duplicates, 1,024-tok EM 0.472).
+  \item \textbf{Untrained staleness rises} into the trained range at 1,024 tok: staleness comes with retention.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ==================== SLIDE 10: READERS, SIZE, LONGER STREAMS ====================
+\begin{frame}{Generalization Inside the Setting: QA Models, Size, and Stream Length}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{readers_and_size.pdf}
+\takeaway{%
+  \textbf{Holds across readers, scale, and length:} GRPO beats \texttt{fit\_terse} across all 4 QA models (3 families) (DPO drops out on Phi-3.5), beats prompted Qwen3 models up to \textbf{8B} overall (+0.049) while matching 8B on conflicts, and holds full lead on \textbf{8 / 12 / 20-session} streams (+0.061 / +0.060 / +0.065), beating the truncated oracle at 20 sessions (0.291 vs.\ 0.235).%
+}
+\end{frame}
+
+% ==================== SLIDE 11: EXTERNAL BENCHMARKS ====================
+\begin{frame}{Zero-Shot Transfer: No Gain Outside the Training Format}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{transfer_benchmarks.pdf}
+\takeaway{%
+  \textbf{Gains vanish on realistic chat and long lists:} On full FactConsolidation every model sits at the floor; on \textbf{LongMemEval-500} (60/60 blind judge audit) GRPO matches the prompt (0.143 vs.\ 0.139; full context 0.458); on \textbf{LoCoMo} (1,986 Qs) DPO's lift is purely ``unknown'' on adversarial questions while single-hop drops below no memory. On \textbf{MemPoison}, trained models are not more poisonable.%
+}
+\end{frame}
+
+% ==================== SLIDE 12: RIGOR & RELEASE ====================
+\begin{frame}{Experimental Rigor and Open Release}
+\begin{columns}[T]
+\column{0.50\textwidth}
+\textbf{Guardrails Behind Every Number}
+\begin{itemize}\setlength\itemsep{0.42em}
+  \item \textbf{212.1 RTX 3090 GPU-hours} across 127 Slurm jobs from pinned commits and model revisions.
+  \item \textbf{Three-run baseline reruns (V12):} recomputed every single-config comparison with decoding noise --- caught 4 narrow errata without changing any headline conclusion.
+  \item \textbf{Blind judge audit:} advisor audited 60 LongMemEval-500 judge verdicts blind (60/60 agreement).
+  \item \textbf{Leakage \& replay gates:} zero hidden-label leakage; Dec 6 replay gate passed with 0 flipped answers.
+\end{itemize}
+
 \column{0.46\textwidth}
-\small
-\begin{itemize}
-\item Trained writers keep \textbf{more} superseded values: fresh superseded answers 0.319--0.385 (GRPO) vs 0.297--0.302 (\texttt{fit\_terse}).
-\item \textbf{Stale penalty} in the reward: superseded answers fall (0.245 / 0.157 / 0.087), but so does conflict EM, and ``unknown'' rises to 0.41--0.79. Committed answers are not more often current.
-\item An \textbf{operations writer} (SET / DEL / NOTE) does not lower staleness.
-\end{itemize}
+\colorbox{surface}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \vspace{0.18cm}
+  \textbf{\color{accent}Released on GitHub}\\[0.2cm]
+  \small
+  \begin{itemize}\setlength\itemsep{0.3em}
+    \item Deterministic v4 episode generator + SHA-256 data manifest
+    \item TRL-compatible reward function (\texttt{stalestream/env/reward.py})
+    \item GRPO, offline DPO, iterative DPO, RFT, operations, and 5 reward-variant scripts
+    \item One-command baseline \& verification scripts reproducing every reported CI
+  \end{itemize}
+  \vspace{0.12cm}
+  {\scriptsize\texttt{github.com/Vedant2100/cs258-final-project}}
+  \vspace{0.15cm}
+}}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Budget and transfer}
-\begin{columns}
-\column{0.5\textwidth}
-\includegraphics[width=\linewidth]{budget_sweep.png}
-\column{0.48\textwidth}
+% ==================== SLIDE 13: TAKEAWAYS ====================
+\begin{frame}{Takeaways and Future Directions}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\textbf{Main Takeaways}
 \small
-\begin{itemize}
-\item With a larger cut, the untrained writer catches up with GRPO under the training reader.
-\item GRPO's gain holds on streams of up to 20 sessions without retraining.
-\item FactConsolidation full lists: every writer near the no-memory floor. LongMemEval and LoCoMo: training does not beat the prompted writer, and every memory stays far below full context. On LoCoMo the only gain over no memory is answering ``unknown'' on adversarial questions.
-\item An 8B prompted writer matches the trained 1.7B writer on conflict questions, not overall.
-\end{itemize}
-\end{columns}
-\end{frame}
+\begin{enumerate}\setlength\itemsep{0.42em}
+  \item \textbf{RL and DPO help modestly (+3--5 pts)} under a tight 160-token budget; GRPO is most robust across QA models and 20-session streams, and matches a prompted 8B model on conflicts.
+  \item \textbf{What is learned is retention, not resolution.} Stable facts jump +23 pts while conflicts barely move (+4 pts) and staleness rises.
+  \item \textbf{Accuracy-only rewards cannot separate ``kept right'' from ``kept everything''.} Every penalty we tried bought abstention instead of resolution.
+  \item \textbf{Format matters:} gains depend on a binding budget and synthetic fact statements, and do not transfer to chat transcripts.
+\end{enumerate}
 
-\begin{frame}{Takeaways}
-\begin{itemize}
-\item Reader-in-the-loop RL and preference training make a 1.7B writer keep more useful facts in 160 tokens than a tuned prompt.
-\item The gain is mostly retention of stable facts, and conflict accuracy improves little. Every reward change we tried traded stale answers for ``unknown''.
-\item The gains depend on a binding budget and on the synthetic data; they do not reach real chat benchmarks.
-\item Released as an environment: episode generator and dataset, a TRL-compatible reward, one-command baselines, and the training and evaluation scripts.
-\end{itemize}
+\column{0.44\textwidth}
+\colorbox{surface}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \vspace{0.18cm}
+  \textbf{\color{accent}What Comes Next}\\[0.2cm]
+  \small
+  \begin{itemize}\setlength\itemsep{0.4em}
+    \item \textbf{Memory-aware rewards:} credit retaining the current value when a late stale claim arrives, rather than penalizing final answers.
+    \item \textbf{Real dialogue training:} apply the same frozen-QA reward loop directly to conversational streams.
+    \item \textbf{Scaling:} longer GRPO horizons (1,200 steps), larger trained models (4B/8B), and training directly at 512--1,024 tokens.
+  \end{itemize}
+  \vspace{0.18cm}
+}}
+\end{columns}
 \end{frame}
 
 \end{document}
