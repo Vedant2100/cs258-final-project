@@ -2,19 +2,19 @@
 
 CS258 final project, Vedant Borkute.
 
-This project asks whether a small model can learn to keep a useful memory across sessions when the memory is short. A writer (Qwen3-1.7B with a LoRA adapter) reads one session at a time and rewrites a memory of at most 160 tokens. It never sees earlier sessions again. After the last session, a frozen Qwen3-4B reader answers eight questions from the memory alone, and the reader's exact-match accuracy is the reward. Facts change over time, an old value can arrive after the new one, and one source per episode is unreliable.
+This project asks whether a small model can learn to keep a useful memory across sessions when the memory is short. A memory manager ("writer", Qwen3-1.7B fine-tuned with a lightweight LoRA adapter) reads one session at a time and rewrites a memory of at most 160 tokens. It never sees earlier sessions again. After the last session, a separate, fixed Qwen3-4B QA model ("reader") answers eight questions from the memory alone, and its exact-match accuracy (EM) is the reward. Facts change over time, an old value can arrive after the new one, and one source per episode is unreliable.
 
-The report is `report/pdf/report.pdf` and the slides are `report/pdf/slides.pdf`, with speaker notes in `report/slides/notes.md`. Every number in them is in `RESULTS_v4.md`, which also records each correction made after the first results.
+The report is `report/pdf/report.pdf` and the slides are `report/pdf/slides.pdf`. Every number in them is in `RESULTS_v4.md`, which also records each correction made after the first results.
 
 ## Main results
 
-All results are on 300 fresh test episodes that no model or prompt selection used. Trained methods have three seeds; the prompted writers were run three times. Intervals are 95% two-level bootstrap intervals over seeds and episodes.
+All results are on 300 fresh test episodes that no model or prompt selection used. Trained methods have three seeds; the prompted baselines were run three times. Intervals are 95% two-level bootstrap intervals resampling both seeds and episodes.
 
-- In a 160-token memory, GRPO, offline DPO and iterative DPO all score higher than the same writer with a length-tuned prompt (`fit_terse`, EM 0.383): by +0.052 [+0.030, +0.075], +0.038 [+0.015, +0.060] and +0.033 [+0.014, +0.054]. Rejection-sampling fine-tuning does not (−0.011 [−0.029, +0.007]).
-- Most of the gain is in stable facts. Conflict questions improve little, and the trained writers keep more superseded values than the prompt.
-- Each reward change we tried for staleness lowered stale answers by turning them into "unknown" and did not make committed answers more often current.
-- When the memory cut is relaxed to 512 or 1,024 tokens without retraining, GRPO's edge over the untrained writer is no longer significant.
-- The writers do not transfer to LongMemEval or LoCoMo: they are no better than the prompted writer there, and every memory stays far below the full context.
+- In a 160-token memory, GRPO, offline DPO and iterative DPO all score higher than the same untrained model with a brevity prompt (`fit_terse`, EM 0.383): by +0.052 [+0.030, +0.075], +0.038 [+0.015, +0.060] and +0.033 [+0.014, +0.054]. Rejection-sampling fine-tuning stays at 0.372 (−0.011 [−0.029, +0.007]).
+- Most of the gain is in stable facts. Conflict questions improve little, and the trained models keep more outdated values than the prompt.
+- Each reward change we tried for staleness lowered outdated answers by turning them into "unknown" and did not make the model any more accurate when it actually gave an answer instead of saying "unknown".
+- When the memory limit is raised to 512 or 1,024 tokens without retraining, GRPO's edge over the untrained model is no longer significant.
+- The trained models do not transfer to LongMemEval or LoCoMo: they are no better than the brevity prompt there, and every memory stays far below the full context.
 
 ## Layout
 

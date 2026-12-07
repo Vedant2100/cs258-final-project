@@ -77,7 +77,7 @@
   <!-- Frozen QA Model Box (generous width 266px) -->
   <rect x="544" y="168" width="266" height="112" rx="3" fill="#f7f7f7" stroke="#333333" stroke-width="1.2"/>
   <rect x="544" y="168" width="266" height="24" rx="2" fill="#e9e9e9" stroke="#333333" stroke-width="1.2"/>
-  <text x="556" y="184" class="title">Frozen QA Model ("Reader", Qwen3-4B)</text>
+  <text x="556" y="184" class="title">Fixed QA Model ("Reader", Qwen3-4B)</text>
   <text x="556" y="208" class="sub">Answers 8 questions from M<tspan baseline-shift="sub" font-size="8">T</tspan> alone:</text>
   <text x="556" y="226" class="small">• 5 Conflict (latest valid date wins)</text>
   <text x="556" y="242" class="small">• 1 Stable fact, 1 Multi-hop chain</text>

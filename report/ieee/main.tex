@@ -23,7 +23,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.96\textwidth]{task_loop.pdf}
-\caption{Task and reward loop. After each session of dated, sourced statements, a Qwen3-1.7B memory manager rewrites a memory head-truncated to 160 tokens without seeing earlier sessions again. After the final session, a frozen Qwen3-4B QA model (the ``reader'') answers eight questions solely from that memory, and its exact-match accuracy is the training reward.}
+\caption{Task and reward loop. After each session of dated, sourced statements, a Qwen3-1.7B memory manager rewrites a memory cut off at 160 tokens without seeing earlier sessions again. After the final session, a separate, fixed Qwen3-4B QA model answers eight questions solely from that memory, and its exact-match accuracy is the training reward.}
 \label{fig:task}
 \end{figure*}
 \input{gen/intro.tex}
@@ -69,7 +69,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{reward_variants.pdf}
-\caption{All six GRPO reward variants on fresh conflict questions (3-seed means). Left: superseded and ``unknown'' rates trade off along a single caution axis. Right: accuracy among committed answers stays flat at 0.38--0.40 across every variant.}
+\caption{Plain GRPO and five modified rewards on fresh conflict questions (3-seed means). Left: outdated answers drop only as ``unknown'' responses rise, tracing a single trade-off curve. Right: accuracy among answered conflict questions stays flat at 0.38--0.40 across every variant.}
 \label{fig:rewards}
 \end{figure*}
 \input{tables/reward_variants.tex}
@@ -79,14 +79,14 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{readers_and_size.pdf}
-\caption{Left: gain over the length-tuned prompt (\texttt{fit\_terse}) across the training QA model and three held-out QA models from three families (two-level 95\% CIs). Right: prompted Qwen3 memory managers from 0.6B to 8B against trained 1.7B GRPO on overall and conflict EM.}
+\caption{Left: gain over the brevity prompt (\texttt{fit\_terse}) across the training QA model and three held-out QA models from three families (two-level 95\% CIs). Right: untrained Qwen3 models from 0.6B to 8B using the same brevity prompt compared against trained 1.7B GRPO on overall and conflict EM.}
 \label{fig:readers_size}
 \end{figure*}
 \input{tables/heldout_readers.tex}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.94\textwidth]{transfer_benchmarks.pdf}
-\caption{Zero-shot transfer of the 160-token memory managers to external benchmarks with the frozen Qwen3-4B QA model (dashed line = no-memory floor). Training adds no gain over \texttt{fit\_terse} on FactConsolidation-6k, LongMemEval-500, or LoCoMo.}
+\caption{Zero-shot transfer of the 160-token memory managers to external benchmarks with the fixed Qwen3-4B QA model (dashed line = no-memory floor). Training adds no gain over \texttt{fit\_terse} on FactConsolidation-6k, LongMemEval-500, or LoCoMo.}
 \label{fig:transfer}
 \end{figure*}
 \input{tables/external_transfer.tex}

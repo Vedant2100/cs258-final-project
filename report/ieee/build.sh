@@ -12,8 +12,8 @@ mkdir -p gen
 for f in abstract intro methods related_work_supersede limitations transfer; do
   python3 md2tex.py ../$f.md --sub > gen/$f.tex
 done
-CA=("Self-Answer Reward Ablation")
-ST=("Opposite Update Direction Check")
+CA=("Self-answer reward comparison")
+ST=("Opposite update direction check")
 args() { local o=$1; shift; for h in "$@"; do printf -- '%s\0%s\0' "$o" "$h"; done; }
 xargs -0 python3 md2tex.py ../claim_a.md --sub < <(args --drop-heading "${CA[@]}") > gen/claim_a.tex
 xargs -0 python3 md2tex.py ../claim_a.md --sub < <(args --only-heading "${CA[@]}") > gen/claim_a_app.tex
