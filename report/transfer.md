@@ -2,7 +2,7 @@
 
 ## Held-Out QA Models
 
-To test whether the memory manager overfits to its training QA model (Qwen3-4B), we evaluated the exact same frozen memories with three held-out QA models from three families: Phi-3.5-mini [@phi3], Qwen3-32B-AWQ [@qwen3], and Llama-3.1-8B-Instruct [@llama3] (Figure 7 left, Table V). Because Phi-3.5 fails to parse its own eight-answer list on 15–18% of episodes, its column is restricted to episodes parsed across all compared arms.
+To test whether the memory manager overfits to its training QA model (Qwen3-4B), we evaluated the exact same frozen memories with three held-out QA models from three families: Phi-3.5-mini [@phi3], Qwen3-32B-AWQ [@qwen3], and Llama-3.1-8B-Instruct [@llama3] (Figure 7 left, Table V). Because Phi-3.5 fails to parse its own eight-answer list on 15–18% of episodes, its column is restricted to episodes parsed across all compared methods.
 
 GRPO's gain over the length-tuned prompt survives every QA model (+0.044 to +0.064). Offline and iterative DPO hold under Qwen3-32B and Llama-3.1-8B, but lose significance under Phi-3.5. Only Qwen3-32B places GRPO significantly above both DPO variants; under Qwen3-4B and Llama-3.1-8B, GRPO and DPO remain statistically indistinguishable.
 
@@ -12,7 +12,7 @@ To test whether 1.7B capacity is the primary bottleneck on conflicts, we evaluat
 
 ## Longer Multi-Session Streams
 
-Without retraining, we evaluated the 2-session-trained models on streams of 8, 12, and 20 sessions with conflict density scaled proportionally (up to 48 conflict facts squeezed through the same 160-token memory; Table VI). Accuracy falls for every arm as streams grow, yet GRPO maintains its full lead over the length-tuned prompt at every length under both Qwen3-4B (+0.061, +0.060, +0.065) and Phi-3.5 (+0.056, +0.052, +0.055). DPO keeps a smaller edge at 8 and 12 sessions under Qwen3-4B and loses significance at 20 sessions (and at every length under Phi-3.5). Notably, at 20 sessions an oracle list no longer fits inside 160 tokens, so GRPO (0.291) outperforms the truncated oracle (0.235)—prioritising what survives truncation beats completeness once everything cannot fit. Non-overlapping higher staleness for GRPO holds at 8 sessions (0.20–0.24 vs. 0.17–0.18), while ranges overlap at 12 and 20 sessions as more slots are dropped altogether.
+Without retraining, we evaluated the 2-session-trained models on streams of 8, 12, and 20 sessions with conflict density scaled proportionally (up to 48 conflict facts squeezed through the same 160-token memory; Table VI). Accuracy falls for every method as streams grow, yet GRPO maintains its full lead over the length-tuned prompt at every length under both Qwen3-4B (+0.061, +0.060, +0.065) and Phi-3.5 (+0.056, +0.052, +0.055). DPO keeps a smaller edge at 8 and 12 sessions under Qwen3-4B and loses significance at 20 sessions (and at every length under Phi-3.5). Notably, at 20 sessions an oracle list no longer fits inside 160 tokens, so GRPO (0.291) outperforms the truncated oracle (0.235)—prioritising what survives truncation beats completeness once everything cannot fit. Non-overlapping higher staleness for GRPO holds at 8 sessions (0.20–0.24 vs. 0.17–0.18), while ranges overlap at 12 and 20 sessions as more facts are dropped altogether.
 
 ## Zero-Shot Transfer to External Benchmarks
 

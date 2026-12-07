@@ -1,18 +1,18 @@
 \begin{table*}[t]
 \centering
 \footnotesize
-\caption{Experimental setup: task splits, training methods (all 9,600 QA-scored memories per seed, Qwen3-1.7B + LoRA $r{=}16$, 3 seeds), and non-trained references (3 runs each for prompted arms and pipelines).}
+\caption{Experimental setup: task splits, training methods (all 9,600 QA-scored memories per seed, Qwen3-1.7B + LoRA $r{=}16$, 3 seeds), and non-trained references (3 runs each for prompted baselines and pipelines).}
 \label{tab:setup}
 \begin{tabular}{@{}p{0.17\textwidth}p{0.27\textwidth}p{0.48\textwidth}@{}}
 \toprule
-\textbf{Arm / Component} & \textbf{Configuration} & \textbf{Role and key details} \\
+\textbf{Method / Component} & \textbf{Configuration} & \textbf{Role and key details} \\
 \midrule
 Task \& splits & 2,000 train (2 sess), 300 val, 300 test, 300 fresh (3--4 sess, $\approx$12 lines/sess) & MQuAKE counterfactual edits, paraphrased; 37\% late-arriving stale claims; 1 unreliable source; 8 Qs/ep (5 conflict, 1 stable, 1 multi-hop, 1 abstain); head-cut at 160 tok. \\
 \midrule
 \textbf{GRPO} & On-policy, 8 rollouts/ep, 4 ep/step, 300 steps, lr $3{\times}10^{-5}$, no KL & Primary RL method; reward = frozen Qwen3-4B QA model exact match (EM). \\
-\textbf{Offline DPO} & Base bank (1,200 states $\times$ 8), pairs $\Delta\text{EM}\ge 3/8$, $\beta{=}0.1$, 3 ep, lr $5{\times}10^{-5}$ & Offline preference baseline on the same scored-sample budget. \\
-\textbf{Iterative DPO} & 3 rounds $\times$ 200 ep, fresh on-policy bank per round, $\beta{=}0.1$, lr $5{\times}10^{-5}$ & On-policy preference baseline testing whether DPO's gap is offline drift. \\
-\textbf{RFT} & SFT on best bank candidate above state mean, 2 ep, lr $1{\times}10^{-4}$ & Simple positive-only rejection-sampling fine-tuning baseline. \\
+\textbf{Offline DPO} & Rollout pool (1,200 states $\times$ 8), pairs $\Delta\text{EM}\ge 3/8$, $\beta{=}0.1$, 3 ep, lr $5{\times}10^{-5}$ & Offline preference baseline on the same scored-sample budget. \\
+\textbf{Iterative DPO} & 3 rounds $\times$ 200 ep, fresh rollout pool per round, $\beta{=}0.1$, lr $5{\times}10^{-5}$ & On-policy preference baseline testing whether DPO's gap is offline drift. \\
+\textbf{RFT} & SFT on best rollout candidate above state mean, 2 ep, lr $1{\times}10^{-4}$ & Simple positive-only rejection-sampling fine-tuning baseline. \\
 \midrule
 \texttt{untrained} / \texttt{fit\_terse} & Base Qwen3-1.7B prompt / + val-tuned length instruction (3 runs each) & \texttt{fit\_terse} (EM 0.383) is the main bar for ``gain beyond format''. \\
 Extraction pipelines & Qwen3-1.7B / 4B / 32B extractor + deterministic resolver (3 runs) & Unbounded between-session list (ceiling 0.768) vs.\ 160-tok state-matched variants. \\

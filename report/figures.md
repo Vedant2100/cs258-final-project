@@ -4,7 +4,7 @@
 
 **Figure 2** (`figures/per_category.png`). Exact match by question category on the 300 fresh episodes (Qwen3-4B QA model; 3-seed means for trained models, 3-run means for prompted baselines). Each episode contains five conflict questions and one each of stable, multi-hop, and abstain.
 
-**Figure 3** (`figures/stale_split.png`). Staleness on the validation split (1,500 conflict facts per arm): share of conflict facts stored in a stale-only state, share of answers naming a superseded value, and share of late-arriving stale events that overwrite a stored current value. Dots denote seeds, black ticks 3-seed means, and lines seed ranges.
+**Figure 3** (`figures/stale_split.png`). Staleness on the validation split (1,500 conflict facts per method): share of conflict facts stored in a stale-only state, share of answers naming a superseded value, and share of late-arriving stale events that overwrite a stored current value. Dots denote seeds, black ticks 3-seed means, and lines seed ranges.
 
 **Figure 4** (`figures/budget_sweep.png`). Fresh-split exact match (Qwen3-4B QA model) when memory truncation is relaxed from 160 to 512 or 1,024 tokens without retraining the 160-token models. Lines show 3-seed or 3-run means; dots show individual seeds or runs.
 
