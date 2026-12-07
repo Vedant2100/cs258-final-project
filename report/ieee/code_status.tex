@@ -25,7 +25,7 @@ Every model is downloaded at a pinned revision, the software is locked (torch 2.
 \input{gen/limitations.tex}
 
 \subsection{Compute and resources}
-Table~\ref{tab:gpu} lists GPU-hours by item from Slurm accounting (allocated GPUs times elapsed time, every StaleStream job since Nov 19, when the project restarted on the local cluster; jobs on the earlier cloud platform were discarded with that restart). 10.8 of the GPU-hours were spent in failed or cancelled jobs. Models: Qwen3-1.7B (writer), Qwen3-4B (reward and primary reader), Phi-3.5-mini-instruct, Qwen3-32B-AWQ and Llama-3.1-8B-Instruct (held-out readers and judge), and Qwen3-0.6B, 4B and 8B (prompted writers in S1).
+Table~\ref{tab:gpu} lists GPU-hours by item from Slurm accounting (allocated GPUs times elapsed time, every job since Nov 19, when the project restarted on the local cluster; jobs on the earlier cloud platform were discarded with that restart). 10.8 of the GPU-hours were spent in failed or cancelled jobs. Models: Qwen3-1.7B (writer), Qwen3-4B (reward and primary reader), Phi-3.5-mini-instruct, Qwen3-32B-AWQ and Llama-3.1-8B-Instruct (held-out readers and judge), and Qwen3-0.6B, 4B and 8B (prompted writers in S1).
 \begin{table}[h]
 \centering
 \footnotesize

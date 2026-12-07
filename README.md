@@ -1,10 +1,10 @@
-# StaleStream
+# Training a small memory writer under a fixed token budget
 
 CS258 final project, Vedant Borkute.
 
-StaleStream asks whether a small model can learn to keep a useful memory across sessions when the memory is short. A writer (Qwen3-1.7B with a LoRA adapter) reads one session at a time and rewrites a memory of at most 160 tokens. It never sees earlier sessions again. After the last session, a frozen Qwen3-4B reader answers eight questions from the memory alone, and the reader's exact-match accuracy is the reward. Facts change over time, an old value can arrive after the new one, and one source per episode is unreliable.
+This project asks whether a small model can learn to keep a useful memory across sessions when the memory is short. A writer (Qwen3-1.7B with a LoRA adapter) reads one session at a time and rewrites a memory of at most 160 tokens. It never sees earlier sessions again. After the last session, a frozen Qwen3-4B reader answers eight questions from the memory alone, and the reader's exact-match accuracy is the reward. Facts change over time, an old value can arrive after the new one, and one source per episode is unreliable.
 
-The report is `report/pdf/StaleStream_report.pdf` and the slides are `report/pdf/StaleStream_slides.pdf`, with speaker notes in `report/slides/notes.md`. Every number in them is in `RESULTS_v4.md`, which also records each correction made after the first results.
+The report is `report/pdf/report.pdf` and the slides are `report/pdf/slides.pdf`, with speaker notes in `report/slides/notes.md`. Every number in them is in `RESULTS_v4.md`, which also records each correction made after the first results.
 
 ## Main results
 
