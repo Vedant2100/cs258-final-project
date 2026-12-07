@@ -43,9 +43,7 @@ def stale_figure(d, out, plt):
         ax.set_xlim(0.0, 0.6)
         style(ax)
     axes[0].set_yticks(range(len(arms)), arms, fontsize=9, color=INK)
-    fig.text(0.5, 0.01, "validation split, 1,500 conflict facts per method; dots are seeds, black tick is the 3-seed mean, "
-             "line is the seed range (untrained and fit_terse have no training seed)", ha="center", fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.tight_layout()
     fig.savefig(out, dpi=150)
 
 

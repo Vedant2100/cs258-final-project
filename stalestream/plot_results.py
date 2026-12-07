@@ -72,7 +72,7 @@ def main():
     ax2.set_yticks(range(len(comp)), [LABEL[x] for x in comp], fontsize=9, color=INK)
     ax2.set_xlim(-0.06, 0.16)
     ax2.set_xlabel(f"Δ EM vs {LABEL[a.ref]} (two-level 95% CI)", fontsize=8, color=MUTED)
-    ax2.set_title("Gain beyond the tuned prompt", loc="left", fontsize=10, color=INK)
+    ax2.set_title("Difference vs. fit_terse", loc="left", fontsize=10, color=INK)
     style(ax2)
     fig.tight_layout()
     fig.savefig(a.out_dir / "main_em.png", dpi=150)
