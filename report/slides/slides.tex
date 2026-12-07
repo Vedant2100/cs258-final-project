@@ -104,9 +104,9 @@ but real memory breaks in four predictable ways:
 \colorbox{surface}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
   \vspace{0.18cm}
   \textbf{\color{accent}Research Question}\\[0.2cm]
-  If we train a small \textbf{1.7B memory model} on whether a \textbf{frozen 4B QA model} (the ``reader'') later answers questions accurately from those notes:
+  If we train a small \textbf{1.7B memory manager} on whether a \textbf{frozen 4B QA model} (the ``reader'') later answers questions accurately from those notes:
   \begin{enumerate}\setlength\itemsep{0.3em}
-    \item Does training beat a tuned prompt?
+    \item Does training beat a length-tuned prompt?
     \item Which method works best (GRPO, DPO, iterative DPO, RFT)?
     \item Does the model learn \textbf{conflict resolution}, or just \textbf{keeping more}?
     \item Do the gains transfer to real chat benchmarks?
@@ -124,34 +124,34 @@ but real memory breaks in four predictable ways:
 \end{frame}
 
 % ==================== SLIDE 4: METHODS & PROTOCOL ====================
-\begin{frame}{Training Methods and Evaluation Protocol}
+\begin{frame}{Methodology: Training Methods and Evaluation Protocol}
 \begin{columns}[T]
-\column{0.56\textwidth}
-\textbf{Same 1.7B model (LoRA $r{=}16$), same reward, same 9,600 scored memories / seed:}
+\column{0.57\textwidth}
+\textbf{Same 1.7B manager (Low-Rank Adaptation, LoRA $r{=}16$), same reward, 9,600 QA-scored memories / seed:}\par
 \vspace{0.18cm}
 \footnotesize
-\begin{tabular}{@{}lp{5.1cm}@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.9cm}@{}}
 \toprule
 \textbf{Method} & \textbf{How it learns from QA exact match} \\
 \midrule
-\textbf{GRPO} & On-policy, 8 rollouts/ep, 300 steps, lr $3{\times}10^{-5}$ \\
-\textbf{Offline DPO} & Sampled rollout pairs ($\Delta\text{EM}\ge 3/8$), 3 epochs \\
+\textbf{GRPO} & Group Relative Policy Opt.; on-policy, 8 rollouts/ep, 300 steps, lr $3{\times}10^{-5}$ \\
+\textbf{Offline DPO} & Direct Preference Opt. on sampled rollout pairs ($\Delta\text{EM}\ge 3/8$), 3 epochs \\
 \textbf{Iterative DPO} & 3 rounds, resampling fresh rollouts on-policy \\
-\textbf{RFT} & SFT on best candidate above state mean \\
+\textbf{RFT} & Rejection-sampling fine-tuning on best rollout above episode mean \\
 \midrule
-\texttt{fit\_terse} & Untrained 1.7B + length prompt (val-tuned) \\
+\texttt{fit\_terse} & Untrained 1.7B + length-tuned prompt \\
 Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \bottomrule
 \end{tabular}
 
-\column{0.41\textwidth}
-\textbf{Statistical Guardrails}
+\column{0.40\textwidth}
+\textbf{Evaluation Guardrails}
 \begin{itemize}\setlength\itemsep{0.4em}
   \item \textbf{3 seeds} per trained method; \textbf{3 runs} for every prompted baseline and pipeline.
   \item \textbf{300 fresh episodes} untouched by any tuning or prompt selection.
   \item \textbf{Two-level bootstrap} (95\% CI resampling seeds/runs and paired episodes).
-  \item \textbf{Held-out QA models (readers):} Phi-3.5, Qwen3-32B-AWQ, Llama-3.1-8B.
-  \item All hypotheses and rules preregistered before running.
+  \item \textbf{Held-out QA models:} Phi-3.5, Qwen3-32B-AWQ, Llama-3.1-8B.
+  \item All hypotheses and decision rules fixed before running.
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -178,7 +178,7 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
   \item \textbf{\color{accent}Stable facts (+0.232):} GRPO reaches \textbf{0.917} (vs.\ 0.684 prompt) --- the only place it separates from DPO.
   \item \textbf{Conflicts (+0.041):} every trained model stays at \textbf{0.30--0.31}, far below oracle (0.999).
   \item \textbf{\color{danger}Abstention drops:} DPO ($-0.092$) and iterDPO ($-0.106$) keep claims from the unreliable source (unreliable-source abstain falls from 0.66--0.69 to 0.51--0.53).
-  \item \textbf{Ordering, not brevity:} same raw length ($\approx 238$ tok), but key facts appear earlier before the cut (\textbf{89--96\%} survival vs.\ 80\% untrained).
+  \item \textbf{Ordering, not brevity:} same raw length ($\approx 238$ tok), but key facts appear earlier before the 160-token limit (\textbf{89--96\%} survival vs.\ 80\% untrained).
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -226,7 +226,7 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \centering
 \includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{readers_and_size.pdf}
 \takeaway{%
-  \textbf{Holds across readers, scale, and length:} GRPO beats \texttt{fit\_terse} across all 4 QA models (3 families) (DPO drops out on Phi-3.5), beats prompted Qwen3 models up to \textbf{8B} overall (+0.049) while matching 8B on conflicts, and holds full lead on \textbf{8 / 12 / 20-session} streams (+0.061 / +0.060 / +0.065), beating the truncated oracle at 20 sessions (0.291 vs.\ 0.235).%
+  \textbf{Holds across QA models, scale, and length:} GRPO beats \texttt{fit\_terse} across all 4 QA models (3 families; DPO drops out on Phi-3.5), beats prompted Qwen3 models up to \textbf{8B} overall (+0.049) while matching 8B on conflicts, and holds full lead on \textbf{8 / 12 / 20-session} streams (+0.061 / +0.060 / +0.065), beating the truncated oracle at 20 sessions (0.291 vs.\ 0.235).%
 }
 \end{frame}
 
@@ -239,32 +239,33 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 }
 \end{frame}
 
-% ==================== SLIDE 12: RIGOR & RELEASE ====================
-\begin{frame}{Experimental Rigor and Open Release}
+% ==================== SLIDE 12: CODE STATUS & RESOURCES ====================
+\begin{frame}{Code Status, Known Issues, and Resources Used}
 \begin{columns}[T]
 \column{0.50\textwidth}
-\textbf{Guardrails Behind Every Number}
-\begin{itemize}\setlength\itemsep{0.42em}
-  \item \textbf{212.1 RTX 3090 GPU-hours} across 127 Slurm jobs from pinned commits and model revisions.
-  \item \textbf{Three-run baseline reruns (V12):} recomputed every single-config comparison with decoding noise --- caught 4 narrow errata without changing any headline conclusion.
-  \item \textbf{Blind judge audit:} advisor audited 60 LongMemEval-500 judge verdicts blind (60/60 agreement).
-  \item \textbf{Leakage \& reproducibility checks:} zero hidden-label leakage; Dec 6 reproducibility check passed with 0 flipped answers.
+\textbf{Known Issues, Bugs \& Compute}
+\small
+\begin{itemize}\setlength\itemsep{0.38em}
+  \item \textbf{Compute:} \textbf{212.1 RTX 3090 GPU-hours} across 127 jobs (single 24\,GB-GPU node; second node lacked CUDA 13).
+  \item \textbf{Decoding noise:} greedy vLLM + LoRA varies up to 0.010 EM; mitigated with 3-run baselines and a reproducibility check (0/256 flipped answers).
+  \item \textbf{Parse failures:} Phi-3.5 fails 14--19\% on our benchmark (40--64\% on LongMemEval); comparisons restrict to mutually parsed episodes.
+  \item \textbf{Scorer alias bug:} ``North America'' alias ``NA'' maps to ``unknown'' ($\le 0.0013$ EM, uniform across methods).
 \end{itemize}
 
 \column{0.46\textwidth}
 \colorbox{surface}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
   \vspace{0.18cm}
-  \textbf{\color{accent}Released on GitHub}\\[0.2cm]
+  \textbf{\color{accent}What Works (Released on GitHub)}\\[0.18cm]
   \small
   \begin{itemize}\setlength\itemsep{0.3em}
-    \item Deterministic v4 episode generator + SHA-256 data manifest
-    \item TRL-compatible reward function (\texttt{stalestream/env/reward.py})
-    \item GRPO, offline DPO, iterative DPO, RFT, operations, and 5 reward-variant scripts
-    \item One-command baseline \& verification scripts reproducing every reported CI
+    \item Deterministic episode generator + SHA-256 data manifest \& leakage tests
+    \item TRL-compatible reward interface (\texttt{stalestream/env/reward.py})
+    \item GRPO, offline DPO, iterative DPO, RFT, structured-edit, and 5 reward-variant scripts
+    \item One-command baseline \& bootstrap verification reproducing every CI
   \end{itemize}
-  \vspace{0.12cm}
+  \vspace{0.1cm}
   {\scriptsize\texttt{github.com/Vedant2100/cs258-final-project}}
-  \vspace{0.15cm}
+  \vspace{0.12cm}
 }}
 \end{columns}
 \end{frame}
