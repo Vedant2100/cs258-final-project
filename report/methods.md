@@ -2,11 +2,11 @@
 
 ## Terminology
 
-To keep roles unambiguous throughout the paper, we use five standard terms:
+To keep roles clear throughout the paper, we use five standard terms:
 
 - **Memory manager (writer):** the small model (Qwen3-1.7B [@qwen3] with a rank-16 Low-Rank Adaptation, LoRA [@lora], adapter) that reads one session at a time and rewrites a bounded free-text memory of at most 160 tokens.
 - **QA model (reader):** the separate, frozen question-answering model (Qwen3-4B during training, plus three held-out models at test time) that answers questions solely from the final memory. Its exact-match accuracy is the training reward.
-- **Length-tuned prompt** (`fit_terse`): the untrained 1.7B memory manager prompted with a validation-selected brevity instruction ("about 160 tokens; no commentary or notes"). It serves as our primary reference for gains beyond output formatting.
+- **Length-tuned prompt** (`fit_terse`): the untrained 1.7B memory manager prompted with a validation-selected brevity instruction ("about 160 tokens; no commentary or notes"). It is our primary reference for gains beyond output formatting.
 - **Conflict fact & staleness:** a fact whose value changes across sessions; the correct value is the one with the latest valid date. A memory is **stale-only** for a conflict fact if it stores an outdated or discredited value without the current one; a **superseded answer** is one where the QA model outputs an older value.
 - **Abstention:** questions whose correct answer is "unknown", either because the fact was never mentioned (**unstated-fact abstention**) or because it was claimed only by the discredited source (**unreliable-source abstention**).
 
@@ -31,4 +31,4 @@ Non-trained references include the **untrained** prompt, the **length-tuned prom
 
 ## Evaluation and Statistical Protocol
 
-All evaluations use greedy decoding on the same 300 fresh episodes. Exact match (EM) normalises case and known aliases. Every paired comparison reports a mean difference and 95% confidence interval from a **two-level bootstrap** (4,000 draws resampling both training seeds and paired episodes). Because greedy vLLM decoding with LoRA is not bitwise deterministic, every prompted baseline and extraction pipeline was run three times (both manager and QA model) so run-to-run decoding variance enters the bootstrap alongside training seeds. A difference is reported as significant only when its 95% interval excludes zero; for cross-method staleness claims we additionally require non-overlapping seed/run ranges. Held-out QA model and per-category comparisons are not corrected for multiple comparisons. Full per-seed tables, bootstrap intervals, and reproduction scripts are archived in the companion repository.
+All evaluations use greedy decoding on the same 300 fresh episodes. Exact match (EM) normalises case and known aliases. Every paired comparison reports a mean difference and 95% confidence interval from a **two-level bootstrap** (4,000 draws resampling both training seeds and paired episodes). Because greedy vLLM decoding with LoRA is not bitwise deterministic, every prompted baseline and extraction pipeline was run three times (both manager and QA model) so run-to-run decoding variance enters the bootstrap alongside training seeds. A difference is reported as significant only when its 95% interval excludes zero; for cross-method staleness claims we also require non-overlapping seed/run ranges. Held-out QA model and per-category comparisons are not corrected for multiple comparisons. Full per-seed tables, bootstrap intervals, and reproduction scripts are archived in the companion repository.

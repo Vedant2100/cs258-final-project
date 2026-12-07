@@ -6,7 +6,7 @@ We initially hypothesised that optimising downstream QA accuracy would teach the
 
 The budget sweep confirms that staleness is tied to retention rather than to RL itself: when the untrained model is given 1,024 tokens instead of 160, its superseded answers climb from 0.29 to 0.43–0.44 and its stale-only share enters the trained range. Any model that retains more of the stream without resolving dates retains more outdated values along with current ones.
 
-We also measured **late-stale overwrites**: when an older claim arrives *after* the current value while memory holds only the current one, how often does the manager overwrite it? Here seed-to-seed variance dwarfs differences between algorithms (GRPO seeds span 0.12–0.46; Figure 5, right). One seed learned to protect existing values while another learned the opposite, so no training method consistently prevents late-stale overwrites.
+We also measured **late-stale overwrites**: when an older claim arrives *after* the current value while memory holds only the current one, how often does the manager overwrite it? Here seed-to-seed variance is much larger than differences between algorithms (GRPO seeds span 0.12–0.46; Figure 5, right). One seed learned to protect existing values while another learned the opposite, so no training method consistently prevents late-stale overwrites.
 
 ## Interventions: Reward Variants and an Operations Interface
 
