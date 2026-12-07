@@ -1,27 +1,18 @@
 \subsection{What Works}
-The companion repository (\url{https://github.com/Vedant2100/cs258-final-project}) contains the complete, reproducible codebase behind every table and figure:
-\begin{itemize}
-\item deterministic multi-session episode generation with fixed data splits and automated leakage checks;
-\item the memory-manager and fixed QA-model loop served via vLLM~\cite{vllm} with alias normalization and exact-match scoring;
-\item training and evaluation scripts for GRPO, offline DPO, iterative DPO, RFT, the \texttt{SET/DEL/NOTE} operations manager, all five reward variants, and 160-token extraction pipelines;
-\item zero-shot adapters for FactConsolidation, LongMemEval, LoCoMo, and MemPoison, plus bootstrap scripts reproducing every reported interval;
-\item a packaged reward interface (\texttt{stalestream/env/reward.py}) compatible with Hugging Face TRL (Transformer Reinforcement Learning) and a one-command baseline runner verified end to end on a single GPU under pinned model revisions and a locked Python 3.12 / PyTorch 2.11 / vLLM 0.21 / TRL 1.17 environment.
-\end{itemize}
+The companion repository (\url{https://github.com/Vedant2100/cs258-final-project}) holds the code behind every table and figure. It includes the deterministic multi-session episode generator with fixed splits and leakage checks, the vLLM~\cite{vllm} memory-manager and QA-model loop with alias normalization, and training and evaluation scripts for GRPO, offline DPO, iterative DPO, RFT, the \texttt{SET/DEL/NOTE} operations manager, all five reward variants, and the 160-token extraction pipelines. It also includes zero-shot adapters for FactConsolidation, LongMemEval, LoCoMo, and MemPoison, bootstrap scripts reproducing every reported interval, a Hugging Face TRL-compatible reward interface (\texttt{stalestream/env/reward.py}), and a single-command baseline runner tested end to end on one GPU under pinned model revisions (Python 3.12, PyTorch 2.11, vLLM 0.21, TRL 1.17).
 
 \subsection{Known Issues and Bugs}
-\begin{itemize}
-\item \textbf{Decoding variation.} Greedy decoding with a LoRA adapter in vLLM is not bitwise deterministic across runs (shifting overall exact match by at most 0.010, well below the 0.052 main gap). Re-scoring saved memories with the fixed QA model flipped 0 of 256 answers, and we ran every prompted baseline and extraction pipeline three times so decoding noise enters all confidence intervals.
-\item \textbf{QA output parse failures.} Because the QA model answers all eight questions in one list, malformed outputs that fail to parse score zero. Our parser reads nearly every Qwen3-4B list on our benchmark but fails on 13--23\% of Qwen3-4B lists on LongMemEval; Phi-3.5 outputs fail to parse on 14--19\% of our benchmark episodes and 40--64\% on LongMemEval. All Phi-3.5 comparisons and LongMemEval sensitivity checks use only episodes parsed across every compared method.
-\item \textbf{Scorer alias bug.} The target answer ``North America'' carries the alias ``NA'', which the normalizer maps to ``unknown'' (affecting 3 of 2,400 fresh answers, at most 0.0013 EM). It was left unchanged so every method uses the same scorer.
-\item \textbf{Hardware and failed-job notes.} All runs used a single local node with two NVIDIA RTX 3090 (24\,GB) GPUs; a second cluster node could not run our locked CUDA 13 PyTorch build (driver limited to CUDA 12.9). Three evaluation jobs failed mid-run (running out of GPU memory on Phi-3.5 at 32k-token context, missing local model weights, and a shell-script bug that hid an error) and were rerun; no reported number comes from a failed job.
-\item \textbf{Open follow-up runs.} Longer GRPO runs (1,200 steps), group-size and LoRA-rank sweeps, models trained directly at 512--1,024 tokens, Dynamic-TempLAMA (temporal fact QA), training directly against injected false claims, and a Mem0~\cite{mem0} comparison remain queued and are not reported here.
-\end{itemize}
+Greedy decoding with a LoRA adapter in vLLM is not bitwise deterministic across runs, shifting overall EM by up to 0.010 (well under the 0.052 main gap). Re-scoring saved memories with the fixed QA model flipped 0 of 256 answers. Every prompted baseline and extraction pipeline was run three times so decoding noise is captured in the bootstrap intervals.
+
+QA output parsing is another caveat. The QA model outputs all eight answers in a single list, and unparseable responses score zero. Our parser reads nearly all Qwen3-4B outputs on our benchmark, fails on 13--23\% of Qwen3-4B outputs on LongMemEval, and fails on 14--19\% of Phi-3.5 outputs on our benchmark (40--64\% on LongMemEval). All Phi-3.5 comparisons and LongMemEval checks use only episodes parsed across all compared methods. Separately, a minor scorer bug maps the alias ``NA'' for ``North America'' to ``unknown'' (3 of 2,400 fresh answers, at most 0.0013 EM); we left it in place so every method is graded identically.
+
+All experiments ran on one local node with two NVIDIA RTX 3090 (24\,GB) GPUs, because a second cluster node had a CUDA 12.9 driver incompatible with our PyTorch CUDA 13 build. Three evaluation jobs failed mid-run (Phi-3.5 OOM at 32k context, missing local weights, and a shell script masking an exit code) and were rerun; no reported figure uses a failed job. Longer GRPO runs (1,200 steps), group-size and LoRA-rank sweeps, direct 512--1,024-token training, Dynamic-TempLAMA, training against injected false claims, and a Mem0~\cite{mem0} comparison remain queued for future runs.
 
 \subsection{Limitations}
 \input{gen/limitations.tex}
 
 \subsection{Compute and Resources}
-All reported experiments ran on a single local node equipped with two NVIDIA RTX 3090 (24\,GB) GPUs. Table~\ref{tab:gpu} summarizes total cluster job accounting (Slurm) across all 127 jobs (212.1 GPU-hours, including 10.8 GPU-hours in failed or canceled runs).
+Every run used the two-GPU RTX 3090 node. Table~\ref{tab:gpu} breaks down Slurm accounting across all 127 jobs, totaling 212.1 GPU-hours (including 10.8 GPU-hours from failed or canceled jobs).
 
 \begin{table}[t]
 \centering
