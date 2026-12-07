@@ -1,0 +1,19 @@
+{
+ "episodes": 300,
+ "regex_unbounded_equal": 300,
+ "llm_unbounded_equal": {
+  "full": 300,
+  "newest": 300
+ },
+ "round_trip_equal": 300,
+ "full_nolimit_equal": {
+  "full": 300,
+  "newest": 300,
+  "regex_symbolic": 300
+ },
+ "templates_unique": true,
+ "facts": 499,
+ "oracle_facts": 3759,
+ "oracle_round_trip_equal": 3759,
+ "pass": true
+}

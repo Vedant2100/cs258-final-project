@@ -1,0 +1,70 @@
+{
+ "tolerance_em": 0.0075,
+ "rule_arms": {
+  "oracle": {
+   "episodes": 300,
+   "memory_equal": 300,
+   "answers_equal": 300,
+   "em_new": 0.9796,
+   "em_stored": 0.9796,
+   "em_diff": 0.0,
+   "pass": true
+  },
+  "no_memory": {
+   "episodes": 300,
+   "memory_equal": 300,
+   "answers_equal": 300,
+   "em_new": 0.1267,
+   "em_stored": 0.1267,
+   "em_diff": 0.0,
+   "pass": true
+  },
+  "write_all": {
+   "episodes": 300,
+   "memory_equal": 300,
+   "answers_equal": 291,
+   "em_new": 0.2017,
+   "em_stored": 0.2004,
+   "em_diff": 0.0013,
+   "pass": true
+  },
+  "newest_wins": {
+   "em_new": 0.1879,
+   "stored": "not in the stored fresh file"
+  },
+  "symbolic": {
+   "em_new": 0.1875,
+   "stored": "not in the stored fresh file"
+  },
+  "bm25": {
+   "episodes": 300,
+   "memory_equal": 300,
+   "answers_equal": 297,
+   "em_new": 0.33,
+   "em_stored": 0.3292,
+   "em_diff": 0.0008,
+   "pass": true
+  }
+ },
+ "prompted": {
+  "prompted_1.7b": {
+   "em_new": 0.37,
+   "stored_runs": [
+    0.3658,
+    0.3683,
+    0.3713
+   ],
+   "pass": true
+  },
+  "prompted_1.7b_fit": {
+   "em_new": 0.3833,
+   "stored_runs": [
+    0.3833,
+    0.3833,
+    0.3817
+   ],
+   "pass": true
+  }
+ },
+ "pass": true
+}

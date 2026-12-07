@@ -1,0 +1,264 @@
+{
+ "variant": "grpo_stalepen0.25",
+ "val": {
+  "per_arm": {
+   "var_s0": {
+    "em": 0.4325,
+    "conflict_em": 0.2987,
+    "stable_em": 0.8733,
+    "stale_only": 0.3927,
+    "superseded": 0.351,
+    "unknown": 0.251,
+    "current_among_committed": 0.3992,
+    "late_stale_replaced": 0.432
+   },
+   "var_s1": {
+    "em": 0.4196,
+    "conflict_em": 0.2953,
+    "stable_em": 0.8633,
+    "stale_only": 0.3453,
+    "superseded": 0.327,
+    "unknown": 0.239,
+    "current_among_committed": 0.3876,
+    "late_stale_replaced": 0.271
+   },
+   "var_s2": {
+    "em": 0.4138,
+    "conflict_em": 0.2747,
+    "stable_em": 0.9167,
+    "stale_only": 0.3107,
+    "superseded": 0.294,
+    "unknown": 0.323,
+    "current_among_committed": 0.4062,
+    "late_stale_replaced": 0.329
+   },
+   "grpo_s0": {
+    "em": 0.435,
+    "conflict_em": 0.2947,
+    "stable_em": 0.91,
+    "stale_only": 0.3793,
+    "superseded": 0.359,
+    "unknown": 0.224,
+    "current_among_committed": 0.3802,
+    "late_stale_replaced": 0.457
+   },
+   "grpo_s1": {
+    "em": 0.4279,
+    "conflict_em": 0.2927,
+    "stable_em": 0.91,
+    "stale_only": 0.34,
+    "superseded": 0.327,
+    "unknown": 0.296,
+    "current_among_committed": 0.4162,
+    "late_stale_replaced": 0.119
+   },
+   "grpo_s2": {
+    "em": 0.4417,
+    "conflict_em": 0.3313,
+    "stable_em": 0.8933,
+    "stale_only": 0.3753,
+    "superseded": 0.381,
+    "unknown": 0.164,
+    "current_among_committed": 0.3959,
+    "late_stale_replaced": 0.329
+   },
+   "pen1_s0": {
+    "em": 0.3542,
+    "conflict_em": 0.234,
+    "stable_em": 0.64,
+    "stale_only": 0.2527,
+    "superseded": 0.249,
+    "unknown": 0.436,
+    "current_among_committed": 0.4149,
+    "late_stale_replaced": 0.167
+   },
+   "pen1_s1": {
+    "em": 0.2483,
+    "conflict_em": 0.1287,
+    "stable_em": 0.3467,
+    "stale_only": 0.1313,
+    "superseded": 0.149,
+    "unknown": 0.645,
+    "current_among_committed": 0.3634,
+    "late_stale_replaced": 0.044
+   },
+   "pen1_s2": {
+    "em": 0.1721,
+    "conflict_em": 0.0493,
+    "stable_em": 0.12,
+    "stale_only": 0.0213,
+    "superseded": 0.064,
+    "unknown": 0.825,
+    "current_among_committed": 0.28,
+    "late_stale_replaced": 0.045
+   },
+   "fit": {
+    "em": 0.3621,
+    "conflict_em": 0.2487,
+    "stable_em": 0.6267,
+    "stale_only": 0.304,
+    "superseded": 0.291,
+    "unknown": 0.333,
+    "current_among_committed": 0.3733,
+    "late_stale_replaced": 0.364
+   }
+  },
+  "b3_rule": "no consistent effect"
+ },
+ "fresh": {
+  "per_arm": {
+   "var_s0": {
+    "em": 0.4246,
+    "conflict_em": 0.288,
+    "stable_em": 0.8567,
+    "stale_only": 0.416,
+    "superseded": 0.362,
+    "unknown": 0.252,
+    "current_among_committed": 0.385,
+    "late_stale_replaced": 0.466
+   },
+   "var_s1": {
+    "em": 0.4217,
+    "conflict_em": 0.298,
+    "stable_em": 0.8267,
+    "stale_only": 0.3547,
+    "superseded": 0.349,
+    "unknown": 0.224,
+    "current_among_committed": 0.384,
+    "late_stale_replaced": 0.253
+   },
+   "var_s2": {
+    "em": 0.4229,
+    "conflict_em": 0.2767,
+    "stable_em": 0.9033,
+    "stale_only": 0.348,
+    "superseded": 0.339,
+    "unknown": 0.295,
+    "current_among_committed": 0.3929,
+    "late_stale_replaced": 0.373
+   },
+   "grpo_s0": {
+    "em": 0.4271,
+    "conflict_em": 0.2887,
+    "stable_em": 0.93,
+    "stale_only": 0.3827,
+    "superseded": 0.354,
+    "unknown": 0.247,
+    "current_among_committed": 0.3838,
+    "late_stale_replaced": 0.443
+   },
+   "grpo_s1": {
+    "em": 0.4442,
+    "conflict_em": 0.3027,
+    "stable_em": 0.92,
+    "stale_only": 0.3347,
+    "superseded": 0.319,
+    "unknown": 0.266,
+    "current_among_committed": 0.4128,
+    "late_stale_replaced": 0.127
+   },
+   "grpo_s2": {
+    "em": 0.4321,
+    "conflict_em": 0.3213,
+    "stable_em": 0.9,
+    "stale_only": 0.3593,
+    "superseded": 0.385,
+    "unknown": 0.163,
+    "current_among_committed": 0.3835,
+    "late_stale_replaced": 0.318
+   },
+   "pen1_s0": {
+    "em": 0.3779,
+    "conflict_em": 0.252,
+    "stable_em": 0.6567,
+    "stale_only": 0.258,
+    "superseded": 0.245,
+    "unknown": 0.411,
+    "current_among_committed": 0.4278,
+    "late_stale_replaced": 0.147
+   },
+   "pen1_s1": {
+    "em": 0.2775,
+    "conflict_em": 0.1593,
+    "stable_em": 0.4167,
+    "stale_only": 0.138,
+    "superseded": 0.157,
+    "unknown": 0.618,
+    "current_among_committed": 0.4162,
+    "late_stale_replaced": 0.007
+   },
+   "pen1_s2": {
+    "em": 0.1812,
+    "conflict_em": 0.068,
+    "stable_em": 0.12,
+    "stale_only": 0.0347,
+    "superseded": 0.087,
+    "unknown": 0.787,
+    "current_among_committed": 0.3192,
+    "late_stale_replaced": 0
+   },
+   "fit": {
+    "em": 0.3833,
+    "conflict_em": 0.2633,
+    "stable_em": 0.6833,
+    "stale_only": 0.3227,
+    "superseded": 0.302,
+    "unknown": 0.311,
+    "current_among_committed": 0.3817,
+    "late_stale_replaced": 0.354
+   }
+  },
+  "variant - core_grpo": {
+   "d": -0.0114,
+   "ci": [
+    -0.0293,
+    0.0065
+   ],
+   "n": 300
+  },
+  "variant - fit_terse": {
+   "d": 0.0403,
+   "ci": [
+    0.0203,
+    0.0606
+   ],
+   "n": 300
+  },
+  "variant - untrained": {
+   "d": 0.0546,
+   "ci": [
+    0.0344,
+    0.0737
+   ],
+   "n": 300
+  },
+  "variant - core_grpo (phi, parsed)": {
+   "d": -0.0033,
+   "ci": [
+    -0.0247,
+    0.0184
+   ],
+   "n": 152
+  },
+  "variant - fit_terse (phi, parsed)": {
+   "d": 0.0402,
+   "ci": [
+    0.0126,
+    0.0672
+   ],
+   "n": 168
+  },
+  "variant - untrained (phi, parsed)": {
+   "d": 0.0597,
+   "ci": [
+    0.0329,
+    0.0853
+   ],
+   "n": 171
+  },
+  "refs_note": "fit_terse and untrained: original + V12 reruns r1, r2 as pseudo-seeds (audit 2, G2)",
+  "b3_rule": "no consistent effect"
+ },
+ "b3_verdict_both_splits": "no consistent effect",
+ "em_cost": false
+}

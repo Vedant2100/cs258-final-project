@@ -1,0 +1,21 @@
+{
+ "arms": {
+  "oracle": {
+   "episodes": 300,
+   "memory_match": 300
+  },
+  "no_memory": {
+   "episodes": 300,
+   "memory_match": 300
+  },
+  "write_all": {
+   "episodes": 300,
+   "memory_match": 300
+  },
+  "bm25": {
+   "episodes": 300,
+   "memory_match": 300
+  }
+ },
+ "pass": true
+}

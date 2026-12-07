@@ -1,0 +1,95 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,NFSSFamily=ptm]
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../../figures/v12/}{../../figures/}}
+\input{gen/caps.tex}
+\begin{document}
+
+\title{StaleStream: Training a Small Memory Writer\\Against a Frozen Reader Under a 160-Token Budget}
+\author{\IEEEauthorblockN{Vedant Borkute}\IEEEauthorblockA{CS258 course project}}
+\maketitle
+
+\begin{abstract}
+\input{gen/abstract.tex}
+\end{abstract}
+
+\section{Introduction}
+\input{gen/intro.tex}
+\footnote{Section signs (\S) in parentheses point to the numbered sections of \texttt{RESULTS\_v4.md} in the code repository, which holds every table, interval and job id behind the numbers quoted here.}
+
+\subsection{Related work}
+\input{gen/related_work_supersede.tex}
+
+\section{Methodology}
+\input{gen/methods.tex}
+
+\section{Results}
+\subsection{Trained writers under a 160-token budget}
+\input{gen/claim_a.tex}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{main_em.png}
+\caption{\capone}
+\label{fig:main}
+\end{figure*}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{per_category.png}
+\caption{\captwo}
+\label{fig:cat}
+\end{figure}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{stale_split.png}
+\caption{\capthree}
+\label{fig:stale}
+\end{figure*}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{budget_sweep.png}
+\caption{\capfour}
+\label{fig:budget}
+\end{figure}
+
+\subsection{Staleness and conflict resolution}
+\input{gen/staleness.tex}
+
+\subsection{Transfer: other readers and other benchmarks}
+\input{gen/transfer.tex}
+
+\subsection{Post-report evaluations}
+\input{post_report.tex}
+
+\section{Code Status \& Resources Used}
+\input{code_status.tex}
+
+\section{Conclusion and Future Directions}
+\input{conclusion.tex}
+
+\nocite{*}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\appendix
+\section*{Appendix: additional results}
+These sections of the report drafts are moved here unchanged to shorten the main text.
+\subsection*{Trained writers}
+\input{gen/claim_a_app.tex}
+\subsection*{Staleness}
+\input{gen/staleness_app.tex}
+\subsection*{Transfer}
+\input{gen/transfer_app.tex}
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{grpo_health.png}
+\caption{\capfive}
+\label{fig:health}
+\end{figure*}
+
+\end{document}

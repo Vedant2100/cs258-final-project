@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stalestream"
+version = "0.1.0"
+description = "StaleStream: a benchmark and RL environment for bounded-memory writers under fact updates"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+  "transformers==4.57.6",
+  "requests==2.34.2",
+  "rank-bm25==0.2.2",
+  "numpy==2.3.5",
+]
+
+[project.optional-dependencies]
+gpu = [
+  "torch==2.11.0",
+  "vllm==0.21.0",
+  "trl==1.17.1",
+  "peft==0.21.2",
+  "datasets==5.0.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["stalestream*"]
+
+[tool.setuptools.package-data]
+stalestream = ["resources/*.json"]

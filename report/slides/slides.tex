@@ -1,0 +1,112 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{dove}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{booktabs}
+\graphicspath{{../../figures/v12/}{../../figures/}}
+\title{StaleStream: training a small memory writer with a frozen reader}
+\subtitle{CS258 final project}
+\author{Vedant Borkute}
+\date{December 2026}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Task}
+\begin{itemize}
+\item A \textbf{writer} (Qwen3-1.7B + LoRA) reads sessions one at a time and rewrites a memory of at most \textbf{160 tokens}. It sees only its old memory and the new session.
+\item Sessions hold dated claims from named sources. Facts change, an old value can arrive late, and one source is unreliable.
+\item After the last session a \textbf{frozen reader} (Qwen3-4B) answers 8 questions from the memory alone: 5 conflict, 1 stable, 1 multi-hop, 1 abstain.
+\item \textbf{Reward} = the reader's exact-match accuracy (EM) on those questions.
+\item Facts from MQuAKE; 2,000 training episodes, 300 validation, 300 fresh test episodes that no selection touched.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Methods and protocol}
+\begin{itemize}
+\item Trained: \textbf{GRPO} (on-policy, reader in the loop), \textbf{offline DPO}, \textbf{iterative DPO}, \textbf{RFT}.
+\item Reference: the same writer prompted (\texttt{untrained}), and with a length instruction tuned on validation (\texttt{fit\_terse}, EM 0.383, mean of three runs).
+\item Every trained method: 3 seeds. Prompted arms: 3 runs, used as seeds in the bootstrap.
+\item Comparisons: two-level bootstrap (seeds, then paired episodes), 95\% intervals; hypotheses preregistered before the first number.
+\item Held-out readers never used in training: Phi-3.5, Qwen3-32B-AWQ, Llama-3.1-8B.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Main result: gain over the tuned prompt}
+\begin{columns}
+\column{0.52\textwidth}
+\includegraphics[width=\linewidth]{main_em.png}
+\column{0.46\textwidth}
+\small
+Gain over \texttt{fit\_terse}, fresh episodes:\\[4pt]
+\begin{tabular}{lr}
+\toprule
+GRPO & +0.052 [+0.030, +0.075]\\
+offline DPO & +0.038 [+0.015, +0.060]\\
+iterative DPO & +0.033 [+0.014, +0.054]\\
+\bottomrule
+\end{tabular}\\[6pt]
+\begin{itemize}
+\item RFT does not beat the prompt.
+\item GRPO is not significantly above either DPO variant with the training reader or with Llama.
+\item GRPO's gain holds with all three held-out readers.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Where the gain comes from}
+\begin{columns}
+\column{0.55\textwidth}
+\includegraphics[width=\linewidth]{per_category.png}
+\column{0.43\textwidth}
+\begin{itemize}
+\item Mostly \textbf{stable facts}: GRPO +0.232 over \texttt{fit\_terse}.
+\item Conflict questions: +0.041.
+\item Abstain questions get worse for DPO ($-0.092$) and iterative DPO ($-0.106$); for GRPO ($-0.066$) the interval includes zero. Trained writers pass on the unreliable source's values.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Staleness}
+\begin{columns}
+\column{0.52\textwidth}
+\includegraphics[width=\linewidth]{stale_split.png}
+\column{0.46\textwidth}
+\small
+\begin{itemize}
+\item Trained writers keep \textbf{more} superseded values: fresh superseded answers 0.319--0.385 (GRPO) vs 0.297--0.302 (\texttt{fit\_terse}).
+\item \textbf{Stale penalty} in the reward: superseded answers fall (0.245 / 0.157 / 0.087), but so does conflict EM, and ``unknown'' rises to 0.41--0.79. Committed answers are not more often current.
+\item An \textbf{operations writer} (SET / DEL / NOTE) does not lower staleness.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Budget and transfer}
+\begin{columns}
+\column{0.5\textwidth}
+\includegraphics[width=\linewidth]{budget_sweep.png}
+\column{0.48\textwidth}
+\small
+\begin{itemize}
+\item With a larger cut, the untrained writer catches up with GRPO under the training reader.
+\item GRPO's gain holds on streams of up to 20 sessions without retraining.
+\item FactConsolidation full lists: every writer near the no-memory floor. LongMemEval and LoCoMo: training does not beat the prompted writer, and every memory stays far below full context. On LoCoMo the only gain over no memory is answering ``unknown'' on adversarial questions.
+\item An 8B prompted writer matches the trained 1.7B writer on conflict questions, not overall.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Takeaways}
+\begin{itemize}
+\item Reader-in-the-loop RL and preference training make a 1.7B writer keep more useful facts in 160 tokens than a tuned prompt.
+\item The gain is mostly retention of stable facts, and conflict accuracy improves little. Every reward change we tried traded stale answers for ``unknown''.
+\item The gains depend on a binding budget and on the synthetic data; they do not reach real chat benchmarks.
+\item Released as an environment: episode generator and dataset, a TRL-compatible reward, one-command baselines, and the training and evaluation scripts.
+\end{itemize}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,46 @@
+{
+ "step0": {
+  "v2_replay_ref_s0": {
+   "samples": 32,
+   "reward_match": 32
+  },
+  "v2_replay_saveat_s0": {
+   "samples": 32,
+   "reward_match": 32
+  }
+ },
+ "fresh": {
+  "grpo_s0": {
+   "episodes": 300,
+   "memory_from": "last raw output",
+   "memory_match": 300,
+   "reward_match": 300
+  },
+  "grpo_s1": {
+   "episodes": 300,
+   "memory_from": "last raw output",
+   "memory_match": 300,
+   "reward_match": 300
+  },
+  "grpo_s2": {
+   "episodes": 300,
+   "memory_from": "last raw output",
+   "memory_match": 300,
+   "reward_match": 300
+  },
+  "fit_terse": {
+   "episodes": 300,
+   "memory_from": "last raw output",
+   "memory_match": 300,
+   "reward_match": 300
+  },
+  "untrained": {
+   "episodes": 300,
+   "memory_from": "last raw output",
+   "memory_match": 300,
+   "reward_match": 300
+  }
+ },
+ "pass": true,
+ "memory_match_rate": 1.0
+}

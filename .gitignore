@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+data/
+runs/
+checkpoints/
+outputs/
+.cache/
+*.log
+build/
+*.egg-info/
+report/slides/slides.pdf

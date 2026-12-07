@@ -1,0 +1,302 @@
+{
+ "qwen3_4b": {
+  "arms": {
+   "RIL": {
+    "em": 0.4344,
+    "per_seed": [
+     0.4271,
+     0.4442,
+     0.4321
+    ],
+    "parse_fail": 0.0011,
+    "per_category": {
+     "abstain": 0.6956,
+     "conflict": 0.3042,
+     "multihop": 0.3422,
+     "stable": 0.9167
+    }
+   },
+   "SA": {
+    "em": 0.4183,
+    "per_seed": [
+     0.4562,
+     0.4367,
+     0.3621
+    ],
+    "parse_fail": 0.01,
+    "per_category": {
+     "abstain": 0.6556,
+     "conflict": 0.3173,
+     "multihop": 0.3356,
+     "stable": 0.7689
+    }
+   },
+   "fit_terse": {
+    "em": 0.3833,
+    "per_seed": [
+     0.3833
+    ],
+    "parse_fail": 0.0,
+    "per_category": {
+     "abstain": 0.7667,
+     "conflict": 0.2633,
+     "multihop": 0.3,
+     "stable": 0.6833
+    }
+   },
+   "untrained": {
+    "em": 0.3658,
+    "per_seed": [
+     0.3658
+    ],
+    "parse_fail": 0.0033,
+    "per_category": {
+     "abstain": 0.7933,
+     "conflict": 0.2353,
+     "multihop": 0.28,
+     "stable": 0.6767
+    }
+   }
+  },
+  "diffs": {
+   "RIL - SA": {
+    "d": 0.0161,
+    "ci": [
+     -0.0267,
+     0.0683
+    ],
+    "n": 300
+   },
+   "SA - fit_terse": {
+    "d": 0.035,
+    "ci": [
+     -0.0158,
+     0.0781
+    ],
+    "n": 300
+   },
+   "SA - untrained": {
+    "d": 0.0525,
+    "ci": [
+     0.0017,
+     0.0958
+    ],
+    "n": 300
+   },
+   "RIL - fit_terse": {
+    "d": 0.0511,
+    "ci": [
+     0.0292,
+     0.0739
+    ],
+    "n": 300
+   }
+  }
+ },
+ "qwen3_1.7b_crossed": {
+  "arms": {
+   "RIL": {
+    "em": 0.3957,
+    "per_seed": [
+     0.3908,
+     0.4042,
+     0.3921
+    ],
+    "parse_fail": 0.0,
+    "per_category": {
+     "abstain": 0.3967,
+     "conflict": 0.3038,
+     "multihop": 0.3689,
+     "stable": 0.8811
+    }
+   },
+   "SA": {
+    "em": 0.3858,
+    "per_seed": [
+     0.4058,
+     0.4083,
+     0.3433
+    ],
+    "parse_fail": 0.0,
+    "per_category": {
+     "abstain": 0.4156,
+     "conflict": 0.3184,
+     "multihop": 0.3322,
+     "stable": 0.7467
+    }
+   },
+   "fit_terse": {
+    "em": 0.3475,
+    "per_seed": [
+     0.3475
+    ],
+    "parse_fail": 0.0,
+    "per_category": {
+     "abstain": 0.5133,
+     "conflict": 0.2607,
+     "multihop": 0.3033,
+     "stable": 0.66
+    }
+   },
+   "untrained": {
+    "em": 0.3271,
+    "per_seed": [
+     0.3271
+    ],
+    "parse_fail": 0.0,
+    "per_category": {
+     "abstain": 0.5133,
+     "conflict": 0.242,
+     "multihop": 0.2633,
+     "stable": 0.63
+    }
+   }
+  },
+  "diffs": {
+   "RIL - SA": {
+    "d": 0.0099,
+    "ci": [
+     -0.0247,
+     0.05
+    ],
+    "n": 300
+   },
+   "SA - fit_terse": {
+    "d": 0.0383,
+    "ci": [
+     -0.0024,
+     0.0731
+    ],
+    "n": 300
+   },
+   "SA - untrained": {
+    "d": 0.0587,
+    "ci": [
+     0.0192,
+     0.0944
+    ],
+    "n": 300
+   },
+   "RIL - fit_terse": {
+    "d": 0.0482,
+    "ci": [
+     0.0257,
+     0.0706
+    ],
+    "n": 300
+   }
+  }
+ },
+ "phi3.5": {
+  "arms": {
+   "RIL": {
+    "em": 0.3449,
+    "per_seed": [
+     0.35,
+     0.3517,
+     0.3329
+    ],
+    "parse_fail": 0.1533,
+    "per_category": {
+     "abstain": 0.5256,
+     "conflict": 0.2464,
+     "multihop": 0.26,
+     "stable": 0.7411
+    }
+   },
+   "SA": {
+    "em": 0.3329,
+    "per_seed": [
+     0.3525,
+     0.3454,
+     0.3008
+    ],
+    "parse_fail": 0.1611,
+    "per_category": {
+     "abstain": 0.5278,
+     "conflict": 0.2538,
+     "multihop": 0.2478,
+     "stable": 0.6189
+    }
+   },
+   "fit_terse": {
+    "em": 0.2967,
+    "per_seed": [
+     0.2967
+    ],
+    "parse_fail": 0.1567,
+    "per_category": {
+     "abstain": 0.6,
+     "conflict": 0.204,
+     "multihop": 0.23,
+     "stable": 0.5233
+    }
+   },
+   "untrained": {
+    "em": 0.2683,
+    "per_seed": [
+     0.2683
+    ],
+    "parse_fail": 0.1933,
+    "per_category": {
+     "abstain": 0.56,
+     "conflict": 0.1827,
+     "multihop": 0.1967,
+     "stable": 0.4767
+    }
+   }
+  },
+  "diffs": {
+   "RIL - SA": {
+    "d": 0.0196,
+    "ci": [
+     -0.0274,
+     0.0714
+    ],
+    "n": 140
+   },
+   "SA - fit_terse": {
+    "d": 0.0443,
+    "ci": [
+     -0.0138,
+     0.0916
+    ],
+    "n": 172
+   },
+   "SA - untrained": {
+    "d": 0.0593,
+    "ci": [
+     0.0087,
+     0.1028
+    ],
+    "n": 163
+   },
+   "RIL - fit_terse": {
+    "d": 0.0474,
+    "ci": [
+     0.0194,
+     0.0757
+    ],
+    "n": 174
+   }
+  }
+ },
+ "stale_only_val": {
+  "RIL": [
+   0.3793,
+   0.34,
+   0.3753
+  ],
+  "SA": [
+   0.4173,
+   0.332,
+   0.422
+  ],
+  "fit_terse": [
+   0.304
+  ],
+  "untrained": [
+   0.268
+  ]
+ }
+}

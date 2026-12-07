@@ -1,0 +1,72 @@
+{
+ "since": "2026-11-01",
+ "total_gpu_h": 212.1,
+ "failed_or_cancelled_gpu_h": 10.8,
+ "items": {
+  "Stale penalty and reward variants (b3, b4a, b4b, lambda=1)": {
+   "gpu_h": 81.1,
+   "jobs": 17,
+   "failed_or_cancelled_gpu_h": 0.0
+  },
+  "Core training: GRPO (grid, seeds)": {
+   "gpu_h": 30.7,
+   "jobs": 4,
+   "failed_or_cancelled_gpu_h": 0.0
+  },
+  "Operations writer": {
+   "gpu_h": 18.0,
+   "jobs": 7,
+   "failed_or_cancelled_gpu_h": 0.0
+  },
+  "Reader-in-loop vs self-answer (b1)": {
+   "gpu_h": 16.5,
+   "jobs": 13,
+   "failed_or_cancelled_gpu_h": 0.1
+  },
+  "Transfer: FactConsolidation, LME, LoCoMo, v3r": {
+   "gpu_h": 15.4,
+   "jobs": 15,
+   "failed_or_cancelled_gpu_h": 8.3
+  },
+  "Baselines and pipelines": {
+   "gpu_h": 13.7,
+   "jobs": 4,
+   "failed_or_cancelled_gpu_h": 0.0
+  },
+  "Held-out readers (32B, Llama) and V12 reruns": {
+   "gpu_h": 8.8,
+   "jobs": 19,
+   "failed_or_cancelled_gpu_h": 0.0
+  },
+  "Budget sweep and S2 budgets": {
+   "gpu_h": 8.7,
+   "jobs": 5,
+   "failed_or_cancelled_gpu_h": 0.7
+  },
+  "Longer streams (E2)": {
+   "gpu_h": 7.8,
+   "jobs": 10,
+   "failed_or_cancelled_gpu_h": 0.9
+  },
+  "Core training: DPO, iterDPO, RFT, banks": {
+   "gpu_h": 6.8,
+   "jobs": 16,
+   "failed_or_cancelled_gpu_h": 0.0
+  },
+  "S1 writer-size gate": {
+   "gpu_h": 3.2,
+   "jobs": 3,
+   "failed_or_cancelled_gpu_h": 0.3
+  },
+  "Replay gates and probes": {
+   "gpu_h": 1.0,
+   "jobs": 9,
+   "failed_or_cancelled_gpu_h": 0.5
+  },
+  "Other": {
+   "gpu_h": 0.4,
+   "jobs": 5,
+   "failed_or_cancelled_gpu_h": 0.0
+  }
+ }
+}

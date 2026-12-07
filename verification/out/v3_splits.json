@@ -1,0 +1,130 @@
+{
+ "sizes": {
+  "train": 2000,
+  "val": 300,
+  "test": 300,
+  "fresh": 300
+ },
+ "pairs": {
+  "train-val": {
+   "primary_only": 0,
+   "with_hop2": 121,
+   "identical_episodes": 0,
+   "identical_statement_lines": 270
+  },
+  "train-test": {
+   "primary_only": 0,
+   "with_hop2": 111,
+   "identical_episodes": 0,
+   "identical_statement_lines": 271
+  },
+  "train-fresh": {
+   "primary_only": 0,
+   "with_hop2": 116,
+   "identical_episodes": 0,
+   "identical_statement_lines": 242
+  },
+  "val-test": {
+   "primary_only": 0,
+   "with_hop2": 43,
+   "identical_episodes": 0,
+   "identical_statement_lines": 186
+  },
+  "val-fresh": {
+   "primary_only": 0,
+   "with_hop2": 44,
+   "identical_episodes": 0,
+   "identical_statement_lines": 180
+  },
+  "test-fresh": {
+   "primary_only": 345,
+   "with_hop2": 489,
+   "identical_episodes": 0,
+   "identical_statement_lines": 213
+  }
+ },
+ "multihop_bridge_seen_vs_unseen_fresh": {
+  "n_multihop_bridge_seen_in_train": 251,
+  "n_multihop_bridge_unseen": 49,
+  "arms": {
+   "untrained": {
+    "seen_per_seed": [
+     0.275
+    ],
+    "unseen_per_seed": [
+     0.306
+    ],
+    "seen_mean": 0.275,
+    "unseen_mean": 0.306
+   },
+   "fit_terse": {
+    "seen_per_seed": [
+     0.275
+    ],
+    "unseen_per_seed": [
+     0.429
+    ],
+    "seen_mean": 0.275,
+    "unseen_mean": 0.429
+   },
+   "GRPO": {
+    "seen_per_seed": [
+     0.339,
+     0.351,
+     0.327
+    ],
+    "unseen_per_seed": [
+     0.408,
+     0.347,
+     0.327
+    ],
+    "seen_mean": 0.339,
+    "unseen_mean": 0.361
+   },
+   "DPO": {
+    "seen_per_seed": [
+     0.303,
+     0.367,
+     0.386
+    ],
+    "unseen_per_seed": [
+     0.469,
+     0.449,
+     0.367
+    ],
+    "seen_mean": 0.352,
+    "unseen_mean": 0.429
+   },
+   "iterDPO": {
+    "seen_per_seed": [
+     0.343,
+     0.303,
+     0.315
+    ],
+    "unseen_per_seed": [
+     0.388,
+     0.449,
+     0.306
+    ],
+    "seen_mean": 0.32,
+    "unseen_mean": 0.381
+   },
+   "RFT": {
+    "seen_per_seed": [
+     0.283,
+     0.271,
+     0.259
+    ],
+    "unseen_per_seed": [
+     0.449,
+     0.347,
+     0.429
+    ],
+    "seen_mean": 0.271,
+    "unseen_mean": 0.408
+   }
+  }
+ },
+ "fresh_primary_subjects_in_train_any_slot": 28,
+ "fresh_primary_subjects_in_train_primary": 0
+}

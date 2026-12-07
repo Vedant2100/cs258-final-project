@@ -1,0 +1,376 @@
+{
+ "variant": "grpo_reppen0.5",
+ "val": {
+  "per_arm": {
+   "var_s0": {
+    "em": 0.44,
+    "conflict_em": 0.332,
+    "stable_em": 0.8233,
+    "abstain_em": 0.6533,
+    "stale_only": 0.4113,
+    "superseded": 0.363,
+    "unknown": 0.193,
+    "current_among_committed": 0.4114,
+    "late_stale_replaced": 0.425
+   },
+   "var_s1": {
+    "em": 0.4379,
+    "conflict_em": 0.3073,
+    "stable_em": 0.93,
+    "abstain_em": 0.6633,
+    "stale_only": 0.3687,
+    "superseded": 0.331,
+    "unknown": 0.229,
+    "current_among_committed": 0.3982,
+    "late_stale_replaced": 0.247
+   },
+   "var_s2": {
+    "em": 0.4196,
+    "conflict_em": 0.3247,
+    "stable_em": 0.7833,
+    "abstain_em": 0.5967,
+    "stale_only": 0.3993,
+    "superseded": 0.398,
+    "unknown": 0.142,
+    "current_among_committed": 0.3788,
+    "late_stale_replaced": 0.518
+   },
+   "grpo_s0": {
+    "em": 0.435,
+    "conflict_em": 0.2947,
+    "stable_em": 0.91,
+    "abstain_em": 0.7267,
+    "stale_only": 0.3793,
+    "superseded": 0.359,
+    "unknown": 0.224,
+    "current_among_committed": 0.3802,
+    "late_stale_replaced": 0.457
+   },
+   "grpo_s1": {
+    "em": 0.4279,
+    "conflict_em": 0.2927,
+    "stable_em": 0.91,
+    "abstain_em": 0.69,
+    "stale_only": 0.34,
+    "superseded": 0.327,
+    "unknown": 0.296,
+    "current_among_committed": 0.4162,
+    "late_stale_replaced": 0.119
+   },
+   "grpo_s2": {
+    "em": 0.4417,
+    "conflict_em": 0.3313,
+    "stable_em": 0.8933,
+    "abstain_em": 0.6067,
+    "stale_only": 0.3753,
+    "superseded": 0.381,
+    "unknown": 0.164,
+    "current_among_committed": 0.3959,
+    "late_stale_replaced": 0.329
+   },
+   "pen1_s0": {
+    "em": 0.3542,
+    "conflict_em": 0.234,
+    "stable_em": 0.64,
+    "abstain_em": 0.78,
+    "stale_only": 0.2527,
+    "superseded": 0.249,
+    "unknown": 0.436,
+    "current_among_committed": 0.4149,
+    "late_stale_replaced": 0.167
+   },
+   "pen1_s1": {
+    "em": 0.2483,
+    "conflict_em": 0.1287,
+    "stable_em": 0.3467,
+    "abstain_em": 0.84,
+    "stale_only": 0.1313,
+    "superseded": 0.149,
+    "unknown": 0.645,
+    "current_among_committed": 0.3634,
+    "late_stale_replaced": 0.044
+   },
+   "pen1_s2": {
+    "em": 0.1721,
+    "conflict_em": 0.0493,
+    "stable_em": 0.12,
+    "abstain_em": 0.9433,
+    "stale_only": 0.0213,
+    "superseded": 0.064,
+    "unknown": 0.825,
+    "current_among_committed": 0.28,
+    "late_stale_replaced": 0.045
+   },
+   "fit": {
+    "em": 0.3621,
+    "conflict_em": 0.2487,
+    "stable_em": 0.6267,
+    "abstain_em": 0.7467,
+    "stale_only": 0.304,
+    "superseded": 0.291,
+    "unknown": 0.333,
+    "current_among_committed": 0.3733,
+    "late_stale_replaced": 0.364
+   }
+  },
+  "b3_rule": "no consistent effect"
+ },
+ "fresh": {
+  "per_arm": {
+   "var_s0": {
+    "em": 0.4354,
+    "conflict_em": 0.3353,
+    "stable_em": 0.8033,
+    "abstain_em": 0.6533,
+    "stale_only": 0.4327,
+    "superseded": 0.392,
+    "unknown": 0.172,
+    "current_among_committed": 0.4046,
+    "late_stale_replaced": 0.452
+   },
+   "var_s1": {
+    "em": 0.4338,
+    "conflict_em": 0.2987,
+    "stable_em": 0.94,
+    "abstain_em": 0.6833,
+    "stale_only": 0.3773,
+    "superseded": 0.343,
+    "unknown": 0.222,
+    "current_among_committed": 0.3843,
+    "late_stale_replaced": 0.257
+   },
+   "var_s2": {
+    "em": 0.4267,
+    "conflict_em": 0.334,
+    "stable_em": 0.8467,
+    "abstain_em": 0.5767,
+    "stale_only": 0.3827,
+    "superseded": 0.393,
+    "unknown": 0.138,
+    "current_among_committed": 0.3875,
+    "late_stale_replaced": 0.578
+   },
+   "grpo_s0": {
+    "em": 0.4271,
+    "conflict_em": 0.2887,
+    "stable_em": 0.93,
+    "abstain_em": 0.6933,
+    "stale_only": 0.3827,
+    "superseded": 0.354,
+    "unknown": 0.247,
+    "current_among_committed": 0.3838,
+    "late_stale_replaced": 0.443
+   },
+   "grpo_s1": {
+    "em": 0.4442,
+    "conflict_em": 0.3027,
+    "stable_em": 0.92,
+    "abstain_em": 0.77,
+    "stale_only": 0.3347,
+    "superseded": 0.319,
+    "unknown": 0.266,
+    "current_among_committed": 0.4128,
+    "late_stale_replaced": 0.127
+   },
+   "grpo_s2": {
+    "em": 0.4321,
+    "conflict_em": 0.3213,
+    "stable_em": 0.9,
+    "abstain_em": 0.6233,
+    "stale_only": 0.3593,
+    "superseded": 0.385,
+    "unknown": 0.163,
+    "current_among_committed": 0.3835,
+    "late_stale_replaced": 0.318
+   },
+   "pen1_s0": {
+    "em": 0.3779,
+    "conflict_em": 0.252,
+    "stable_em": 0.6567,
+    "abstain_em": 0.81,
+    "stale_only": 0.258,
+    "superseded": 0.245,
+    "unknown": 0.411,
+    "current_among_committed": 0.4278,
+    "late_stale_replaced": 0.147
+   },
+   "pen1_s1": {
+    "em": 0.2775,
+    "conflict_em": 0.1593,
+    "stable_em": 0.4167,
+    "abstain_em": 0.85,
+    "stale_only": 0.138,
+    "superseded": 0.157,
+    "unknown": 0.618,
+    "current_among_committed": 0.4162,
+    "late_stale_replaced": 0.007
+   },
+   "pen1_s2": {
+    "em": 0.1812,
+    "conflict_em": 0.068,
+    "stable_em": 0.12,
+    "abstain_em": 0.94,
+    "stale_only": 0.0347,
+    "superseded": 0.087,
+    "unknown": 0.787,
+    "current_among_committed": 0.3192,
+    "late_stale_replaced": 0
+   },
+   "fit": {
+    "em": 0.3833,
+    "conflict_em": 0.2633,
+    "stable_em": 0.6833,
+    "abstain_em": 0.7667,
+    "stale_only": 0.3227,
+    "superseded": 0.302,
+    "unknown": 0.311,
+    "current_among_committed": 0.3817,
+    "late_stale_replaced": 0.354
+   }
+  },
+  "variant - core_grpo": {
+   "d": -0.0025,
+   "ci": [
+    -0.0219,
+    0.0165
+   ],
+   "n": 300
+  },
+  "variant - fit_terse": {
+   "d": 0.0492,
+   "ci": [
+    0.0286,
+    0.0699
+   ],
+   "n": 300
+  },
+  "variant - untrained": {
+   "d": 0.0635,
+   "ci": [
+    0.0426,
+    0.0842
+   ],
+   "n": 300
+  },
+  "variant - core_grpo (phi, parsed)": {
+   "d": -0.0036,
+   "ci": [
+    -0.0315,
+    0.0247
+   ],
+   "n": 140
+  },
+  "variant - fit_terse (phi, parsed)": {
+   "d": 0.0493,
+   "ci": [
+    0.0196,
+    0.0792
+   ],
+   "n": 153
+  },
+  "variant - untrained (phi, parsed)": {
+   "d": 0.0564,
+   "ci": [
+    0.0287,
+    0.0844
+   ],
+   "n": 158
+  },
+  "refs_note": "fit_terse and untrained: original + V12 reruns r1, r2 as pseudo-seeds (audit 2, G2)",
+  "b3_rule": "no consistent effect"
+ },
+ "b3_verdict_both_splits": "no consistent effect",
+ "em_cost": false,
+ "b4b": {
+  "b160": {
+   "var_s0": {
+    "em": 0.4354,
+    "dup_share": 0.0233,
+    "sessions_with_dup": 0.2148,
+    "cap_share": 0.1359,
+    "correct_per_100_tokens": 3.345
+   },
+   "var_s1": {
+    "em": 0.4338,
+    "dup_share": 0.0,
+    "sessions_with_dup": 0,
+    "cap_share": 0.4183,
+    "correct_per_100_tokens": 3.283
+   },
+   "var_s2": {
+    "em": 0.4267,
+    "dup_share": 0.0006,
+    "sessions_with_dup": 0.001,
+    "cap_share": 0.769,
+    "correct_per_100_tokens": 3.86
+   },
+   "grpo_s0": {
+    "em": 0.4271,
+    "dup_share": 0.301,
+    "sessions_with_dup": 0.826,
+    "cap_share": 0.5219,
+    "correct_per_100_tokens": 3.118
+   },
+   "grpo_s1": {
+    "em": 0.4442,
+    "dup_share": 0.213,
+    "sessions_with_dup": 0.7909,
+    "cap_share": 0.4354,
+    "correct_per_100_tokens": 3.355
+   },
+   "grpo_s2": {
+    "em": 0.4321,
+    "dup_share": 0.0379,
+    "sessions_with_dup": 0.2034,
+    "cap_share": 0.1996,
+    "correct_per_100_tokens": 3.805
+   }
+  },
+  "b1024": {
+   "var_s0": {
+    "em": 0.4717,
+    "dup_share": 0.0426,
+    "sessions_with_dup": 0.2928,
+    "cap_share": 0.0171,
+    "correct_per_100_tokens": 1.909
+   },
+   "grpo_s0": {
+    "em": 0.4283,
+    "dup_share": 0.7953,
+    "sessions_with_dup": 0.8992,
+    "cap_share": 0.8384,
+    "correct_per_100_tokens": 0.562
+   },
+   "var_s1": {
+    "em": 0.4858,
+    "dup_share": 0.0019,
+    "sessions_with_dup": 0.0029,
+    "cap_share": 0.2129,
+    "correct_per_100_tokens": 0.884
+   },
+   "grpo_s1": {
+    "em": 0.4475,
+    "dup_share": 0.6642,
+    "sessions_with_dup": 0.903,
+    "cap_share": 0.6892,
+    "correct_per_100_tokens": 0.756
+   },
+   "var_s2": {
+    "em": 0.4583,
+    "dup_share": 0.0009,
+    "sessions_with_dup": 0.001,
+    "cap_share": 0.885,
+    "correct_per_100_tokens": 0.752
+   },
+   "grpo_s2": {
+    "em": 0.4654,
+    "dup_share": 0.0748,
+    "sessions_with_dup": 0.2662,
+    "cap_share": 0.1911,
+    "correct_per_100_tokens": 1.589
+   }
+  },
+  "repetition_removed": true,
+  "rule_note": "repetition removed iff every b4b seed's 1,024 duplicate-line share < the core GRPO minimum at 1,024"
+ }
+}

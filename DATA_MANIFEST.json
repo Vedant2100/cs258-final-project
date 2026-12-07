@@ -1,0 +1,143 @@
+{
+ "note": "sha256 of the BCC-generated data (2026-11-17). Data files are not in git; this lets any machine verify identity.",
+ "files": {
+  "data/episodes_v3_raw/meta.json": {
+   "sha256": "a44f095a66746f4e308e3fe64ead8f37987360d1b9e83a381f05bdc68cf55eb6",
+   "bytes": 309
+  },
+  "data/episodes_v3_raw/test.jsonl": {
+   "sha256": "b4ba8c163a03c7df6d4ab7df0809775d4e89b0c35067a43a570d5bbd568940c2",
+   "bytes": 2348795
+  },
+  "data/episodes_v3_raw/train_2s.jsonl": {
+   "sha256": "46e35f62f64f30129b72f6bc50ba2ab3b43cb40b121ccdc55809ffa9f1723be2",
+   "bytes": 15463762
+  },
+  "data/episodes_v3_raw/val.jsonl": {
+   "sha256": "7fcfe9c616d485ff4b0de4d434fd3b7d19893f935f1569ef7683efd93c1a9a39",
+   "bytes": 2365617
+  },
+  "data/episodes_v3_raw/value_aliases.json": {
+   "sha256": "3e5c5b1797ac6a79a3645464a2347b658e34b3eb9384111d6dd19e9a88e1602e",
+   "bytes": 166084
+  },
+  "data/episodes_v3/meta.json": {
+   "sha256": "a44f095a66746f4e308e3fe64ead8f37987360d1b9e83a381f05bdc68cf55eb6",
+   "bytes": 309
+  },
+  "data/episodes_v3/test.jsonl": {
+   "sha256": "3770e2a77fb5057bcd04cad8bf26efed8af260de6dd52d7153da6a9ed7a59c45",
+   "bytes": 2377945
+  },
+  "data/episodes_v3/train_2s.jsonl": {
+   "sha256": "fcb3162d7e3bea77adb13e85896e89fe1d2535afb87f1ac32b6fd363e8f11e56",
+   "bytes": 15623479
+  },
+  "data/episodes_v3/val.jsonl": {
+   "sha256": "2d409c4000bdce59a7af47a99b1f02e54ed2713d48a474a66a30a15ad18062b8",
+   "bytes": 2394668
+  },
+  "data/episodes_v3/value_aliases.json": {
+   "sha256": "3e5c5b1797ac6a79a3645464a2347b658e34b3eb9384111d6dd19e9a88e1602e",
+   "bytes": 166084
+  },
+  "data/episodes_v3_fresh_raw/meta.json": {
+   "sha256": "d9788a34cc7976bdb666da4159eaec371db151c87172899bc6b6d00ddb403b2c",
+   "bytes": 309
+  },
+  "data/episodes_v3_fresh_raw/test.jsonl": {
+   "sha256": "c98b9bded5efad01c047c4f7eb1acba9b3c795cf81ba961362f88e1544cdae75",
+   "bytes": 2312780
+  },
+  "data/episodes_v3_fresh_raw/value_aliases.json": {
+   "sha256": "3e5c5b1797ac6a79a3645464a2347b658e34b3eb9384111d6dd19e9a88e1602e",
+   "bytes": 166084
+  },
+  "data/episodes_v3_fresh/meta.json": {
+   "sha256": "d9788a34cc7976bdb666da4159eaec371db151c87172899bc6b6d00ddb403b2c",
+   "bytes": 309
+  },
+  "data/episodes_v3_fresh/test.jsonl": {
+   "sha256": "463fed4ace7a89885190fd0bbe9dfd1d2103013bff886c743da78ecb583048f3",
+   "bytes": 2341457
+  },
+  "data/episodes_v3_fresh/value_aliases.json": {
+   "sha256": "3e5c5b1797ac6a79a3645464a2347b658e34b3eb9384111d6dd19e9a88e1602e",
+   "bytes": 166084
+  },
+  "data/MQuAKE-CF-3k-v2.json": {
+   "sha256": "f82091cbb668cef8f2537f79f1768af1840184450b347ff8c344336090ddc71e",
+   "bytes": 15383628
+  },
+  "data/factconsolidation_6k_subjects.json": {
+   "sha256": "1ece1293b3a0f4aa9637907e41b412fc5a585729d950d10eb37ec9790137c718",
+   "bytes": 2575
+  },
+  "data/v3r/meta.json": {
+   "sha256": "a44f095a66746f4e308e3fe64ead8f37987360d1b9e83a381f05bdc68cf55eb6",
+   "bytes": 309
+  },
+  "data/v3r/test.jsonl": {
+   "sha256": "9775a68fdf5c748ffc943981627e3f5e50f2e38316f602d77c756d96151def7e",
+   "bytes": 2381276
+  },
+  "data/v3r/train_2s.jsonl": {
+   "sha256": "61a7687de957fce08b49d6ebbdb35f3ff0b63565e801ed670ae2a1b8067485b0",
+   "bytes": 15640893
+  },
+  "data/v3r/val.jsonl": {
+   "sha256": "1ae8c1dac2b9c41a086d344f07da86f5084c682c19f07ecfda707f9588cdab4a",
+   "bytes": 2396063
+  },
+  "data/v3r/value_aliases.json": {
+   "sha256": "3e5c5b1797ac6a79a3645464a2347b658e34b3eb9384111d6dd19e9a88e1602e",
+   "bytes": 166084
+  },
+  "data/v3r_fresh/meta.json": {
+   "sha256": "d9788a34cc7976bdb666da4159eaec371db151c87172899bc6b6d00ddb403b2c",
+   "bytes": 309
+  },
+  "data/v3r_fresh/test.jsonl": {
+   "sha256": "828a3c2e4490bd45e84c61c129fc777e232c8ffb2e497ba6ed6eca3d985ec6b3",
+   "bytes": 2342918
+  },
+  "data/v3r_fresh/value_aliases.json": {
+   "sha256": "3e5c5b1797ac6a79a3645464a2347b658e34b3eb9384111d6dd19e9a88e1602e",
+   "bytes": 166084
+  },
+  "data/v4/meta.json": {
+   "sha256": "b2c12727743357b55020fe99d0b51b9718b48b83638c98041d49454eb36b5cd4",
+   "bytes": 843
+  },
+  "data/v4/test.jsonl": {
+   "sha256": "2bf48e0d5a129508f97672f7af968c1cc08ab8edd60b0fb37f6d689f63738eb4",
+   "bytes": 3279952
+  },
+  "data/v4/train_2s.jsonl": {
+   "sha256": "881380acf03d0e142242ed3ab305618c67fe6cb5b2d8e2eb138ffab4107179d8",
+   "bytes": 21193385
+  },
+  "data/v4/val.jsonl": {
+   "sha256": "cd7c2016585a2d0fefbf150490920c6d4646a0e47946619187674546a756cd47",
+   "bytes": 3338556
+  },
+  "data/v4/value_aliases.json": {
+   "sha256": "1581110e797244bdd35182c0d67411b70a56ae8c6e0492a1156201c8a5ce4cba",
+   "bytes": 179157
+  },
+  "data/v4_fresh/meta.json": {
+   "sha256": "85b9e007a29db2fe51619514de696cf32ba352720734217df3db9e8712b8f654",
+   "bytes": 843
+  },
+  "data/v4_fresh/test.jsonl": {
+   "sha256": "1314e3322499c98f0193e1935feb09e555011622b00ba4da92f53b763de75633",
+   "bytes": 3292976
+  },
+  "data/v4_fresh/value_aliases.json": {
+   "sha256": "1581110e797244bdd35182c0d67411b70a56ae8c6e0492a1156201c8a5ce4cba",
+   "bytes": 179157
+  }
+ },
+ "note_v3r": "data/v3r and data/v3r_fresh: canonical core data, regenerated on Modal L40S at commit 641fbeb (2026-11-18), para_A per the Phase A rule.",
+ "note_v4": "data/v4 and data/v4_fresh: canonical core data (v4 preregistration), generated with seeds 2031 (main) / 2032 (fresh), abstain_i allowlist from abstain_pool.py, paraphrased on Modal L40S at commit 9b478b5; para_A per the Phase A rule."
+}

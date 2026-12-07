@@ -1,0 +1,14 @@
+{
+ "writer_default": 67,
+ "writer_fit_terse": 67,
+ "reader": 20,
+ "mismatch": 0,
+ "hidden_marker_hits": 0,
+ "questions_checked": 2100,
+ "questions_containing_own_gold": 17,
+ "visible_episode_keys": [
+  "episode_id",
+  "questions",
+  "sessions"
+ ]
+}

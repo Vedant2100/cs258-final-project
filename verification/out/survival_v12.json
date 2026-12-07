@@ -1,0 +1,144 @@
+{
+ "untrained": [
+  {
+   "survival_all": [
+    0.803,
+    0.787,
+    0.82
+   ],
+   "n_occ": 3689,
+   "median_tok_pos_all": 88,
+   "by_cat": {
+    "conflict": {
+     "survival": 0.716,
+     "median_rel_pos": 0.425
+    },
+    "multihop": {
+     "survival": 0.913,
+     "median_rel_pos": 0.368
+    },
+    "stable": {
+     "survival": 0.922,
+     "median_rel_pos": 0.351
+    }
+   }
+  },
+  {
+   "survival_all": [
+    0.803,
+    0.787,
+    0.819
+   ],
+   "n_occ": 3693,
+   "median_tok_pos_all": 88,
+   "by_cat": {
+    "conflict": {
+     "survival": 0.716,
+     "median_rel_pos": 0.426
+    },
+    "multihop": {
+     "survival": 0.912,
+     "median_rel_pos": 0.367
+    },
+    "stable": {
+     "survival": 0.924,
+     "median_rel_pos": 0.35
+    }
+   }
+  },
+  {
+   "survival_all": [
+    0.804,
+    0.789,
+    0.821
+   ],
+   "n_occ": 3690,
+   "median_tok_pos_all": 88.0,
+   "by_cat": {
+    "conflict": {
+     "survival": 0.718,
+     "median_rel_pos": 0.426
+    },
+    "multihop": {
+     "survival": 0.912,
+     "median_rel_pos": 0.366
+    },
+    "stable": {
+     "survival": 0.924,
+     "median_rel_pos": 0.352
+    }
+   }
+  }
+ ],
+ "fit_terse": [
+  {
+   "survival_all": [
+    0.878,
+    0.866,
+    0.892
+   ],
+   "n_occ": 3701,
+   "median_tok_pos_all": 77,
+   "by_cat": {
+    "conflict": {
+     "survival": 0.816,
+     "median_rel_pos": 0.466
+    },
+    "multihop": {
+     "survival": 0.953,
+     "median_rel_pos": 0.423
+    },
+    "stable": {
+     "survival": 0.96,
+     "median_rel_pos": 0.373
+    }
+   }
+  },
+  {
+   "survival_all": [
+    0.878,
+    0.866,
+    0.892
+   ],
+   "n_occ": 3704,
+   "median_tok_pos_all": 77.0,
+   "by_cat": {
+    "conflict": {
+     "survival": 0.816,
+     "median_rel_pos": 0.47
+    },
+    "multihop": {
+     "survival": 0.951,
+     "median_rel_pos": 0.423
+    },
+    "stable": {
+     "survival": 0.96,
+     "median_rel_pos": 0.377
+    }
+   }
+  },
+  {
+   "survival_all": [
+    0.877,
+    0.864,
+    0.891
+   ],
+   "n_occ": 3721,
+   "median_tok_pos_all": 77,
+   "by_cat": {
+    "conflict": {
+     "survival": 0.813,
+     "median_rel_pos": 0.475
+    },
+    "multihop": {
+     "survival": 0.957,
+     "median_rel_pos": 0.419
+    },
+    "stable": {
+     "survival": 0.958,
+     "median_rel_pos": 0.366
+    }
+   }
+  }
+ ]
+}

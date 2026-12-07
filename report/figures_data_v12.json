@@ -1,0 +1,198 @@
+{
+ "stale_val_3seed": {
+  "source": "RESULTS_v4.md \u00a72.8 table (val, unchanged CPU checks), per seed",
+  "metrics": [
+   "stale_only",
+   "superseded_answers",
+   "late_stale_replaced"
+  ],
+  "arms": {
+   "untrained": {
+    "stale_only": [
+     0.268
+    ],
+    "superseded_answers": [
+     0.253
+    ],
+    "late_stale_replaced": [
+     0.333
+    ]
+   },
+   "fit_terse": {
+    "stale_only": [
+     0.304
+    ],
+    "superseded_answers": [
+     0.291
+    ],
+    "late_stale_replaced": [
+     0.364
+    ]
+   },
+   "RFT": {
+    "stale_only": [
+     0.284,
+     0.268,
+     0.286
+    ],
+    "superseded_answers": [
+     0.267,
+     0.263,
+     0.279
+    ],
+    "late_stale_replaced": [
+     0.294,
+     0.346,
+     0.339
+    ]
+   },
+   "iterDPO": {
+    "stale_only": [
+     0.339,
+     0.347,
+     0.422
+    ],
+    "superseded_answers": [
+     0.309,
+     0.331,
+     0.397
+    ],
+    "late_stale_replaced": [
+     0.28,
+     0.328,
+     0.536
+    ]
+   },
+   "offline DPO": {
+    "stale_only": [
+     0.375,
+     0.361,
+     0.329
+    ],
+    "superseded_answers": [
+     0.356,
+     0.341,
+     0.305
+    ],
+    "late_stale_replaced": [
+     0.337,
+     0.399,
+     0.341
+    ]
+   },
+   "GRPO": {
+    "stale_only": [
+     0.379,
+     0.34,
+     0.375
+    ],
+    "superseded_answers": [
+     0.359,
+     0.327,
+     0.381
+    ],
+    "late_stale_replaced": [
+     0.457,
+     0.119,
+     0.329
+    ]
+   }
+  }
+ },
+ "budget_sweep_fresh": {
+  "source": "RESULTS_v4.md \u00a78.2 first table (fresh EM, Qwen3-4B reader), per seed for trained arms",
+  "budgets": [
+   160,
+   512,
+   1024
+  ],
+  "arms": {
+   "untrained": [
+    [
+     0.3658,
+     0.3683,
+     0.3713
+    ],
+    [
+     0.435,
+     0.4375,
+     0.4396
+    ],
+    [
+     0.4387,
+     0.4396,
+     0.4396
+    ]
+   ],
+   "fit_terse": [
+    [
+     0.3833,
+     0.3833,
+     0.3817
+    ],
+    [
+     0.4154,
+     0.4129,
+     0.4158
+    ],
+    [
+     0.4196,
+     0.4188,
+     0.42
+    ]
+   ],
+   "offline DPO": [
+    [
+     0.418,
+     0.433,
+     0.41
+    ],
+    [
+     0.429,
+     0.433,
+     0.428
+    ],
+    [
+     0.436,
+     0.432,
+     0.428
+    ]
+   ],
+   "iterDPO": [
+    [
+     0.425,
+     0.414,
+     0.409
+    ],
+    [
+     0.446,
+     0.451,
+     0.412
+    ],
+    [
+     0.444,
+     0.437,
+     0.418
+    ]
+   ],
+   "GRPO": [
+    [
+     0.427,
+     0.444,
+     0.432
+    ],
+    [
+     0.435,
+     0.444,
+     0.467
+    ],
+    [
+     0.428,
+     0.448,
+     0.465
+    ]
+   ]
+  },
+  "source_v12": "untrained and fit_terse: three runs at every budget (stalestream.fig4_v12)"
+ }
+}
