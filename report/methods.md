@@ -26,7 +26,7 @@ The writer is Qwen3-1.7B with a rank-16 LoRA adapter. The reader is Qwen3-4B, fr
 
 Training curves for GRPO and its stale-penalised variant are in Figure 5 (appendix). Two post-freeze variants of GRPO, also at three seeds, keep every hyperparameter of the selected GRPO configuration:
 
-- **stale-penalised GRPO:** during training only, a conflict answer that names a non-current value of the slot scores −1 instead of 0, and "unknown" is never penalised (λ = 1, fixed in advance, no sweep). Evaluation uses plain EM (RESULTS §2.9, §8.7).
+- **stale-penalised GRPO:** during training only, a conflict answer that names a non-current value of the slot scores −1 instead of 0, and "unknown" is never penalised (λ = 1, fixed in advance; weaker weights λ = 0.25 and 0.5 are reported in the appendix). Evaluation uses plain EM (RESULTS §2.9, §8.7).
 - **operations writer:** the writer emits `SET`, `DEL` and `NOTE` lines, which a fixed program applies to the stored memory, cut at 160 tokens like the free-form memory (RESULTS §8.3).
 
 Selection evaluated, on validation at seed 0, four GRPO configurations, five DPO and four RFT (each method's three learning rates plus its edge point or epoch point). Each method uses 9,600 reader-scored samples per seed; GRPO also generates both sessions of each rollout (RESULTS §8.5). Every trained method has three seeds (0, 1, 2) at its selected configuration. Banks were built per seed (895–914 RFT examples and 848–932 DPO pairs per seed).
