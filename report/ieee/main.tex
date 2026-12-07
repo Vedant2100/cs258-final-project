@@ -12,7 +12,7 @@
 \begin{document}
 
 \title{Training a Small Model to Maintain\\Memory When Facts Change}
-\author{\IEEEauthorblockN{Vedant Borkute}\IEEEauthorblockA{CS258 course project}}
+\author{\IEEEauthorblockN{Vedant Borkute}\IEEEauthorblockA{CS258 Course Project}}
 \maketitle
 
 \begin{abstract}
@@ -23,12 +23,12 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.96\textwidth]{task_loop.pdf}
-\caption{Task and reward loop. After each session of dated, sourced statements, a Qwen3-1.7B memory model rewrites a memory head-truncated to 160 tokens without seeing earlier sessions again. After the last session, a frozen Qwen3-4B QA model (the ``reader'') answers eight questions from the memory alone, and its exact-match accuracy is the training reward. In 37\% of conflict slots an older value arrives after the current one, and one source per episode is unreliable.}
+\caption{Task and reward loop. After each session of dated, sourced statements, a Qwen3-1.7B memory manager rewrites a memory head-truncated to 160 tokens without seeing earlier sessions again. After the final session, a frozen Qwen3-4B QA model (the ``reader'') answers eight questions solely from that memory, and its exact-match accuracy serves as the training reward.}
 \label{fig:task}
 \end{figure*}
-\input{gen/intro.tex}\unskip\footnote{Section signs (\S) in parentheses point to the numbered sections of \texttt{RESULTS\_v4.md} in the code repository, which holds every table, interval and job id behind the numbers quoted here.}
+\input{gen/intro.tex}
 
-\subsection{Related work}
+\subsection{Related Work}
 \input{gen/related_work_supersede.tex}
 
 \section{Methodology}
@@ -36,7 +36,7 @@
 \input{gen/methods.tex}
 
 \section{Results}
-\subsection{Trained memory models under a 160-token budget}
+\subsection{Main Results and Memory Budget}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.94\textwidth]{main_em.png}
@@ -58,7 +58,7 @@
 \end{figure}
 \input{gen/claim_a.tex}
 
-\subsection{Staleness and conflict resolution}
+\subsection{Staleness and Conflict-Resolution Interventions}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{stale_split.png}
@@ -69,55 +69,47 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{reward_variants.pdf}
-\caption{All six GRPO reward variants on fresh conflict questions (3-seed means; RESULTS \S8.7, \S9.3, \S9.5, \S9.6). Left: superseded and ``unknown'' rates trade off along a single caution axis. Right: the share of committed answers that are current stays flat at 0.38--0.40 across every variant.}
+\caption{All six GRPO reward variants on fresh conflict questions (3-seed means). Left: superseded and ``unknown'' rates trade off along a single caution axis. Right: accuracy among committed answers stays flat at 0.38--0.40 across every variant.}
 \label{fig:rewards}
 \end{figure*}
 \input{tables/reward_variants.tex}
 \input{gen/staleness.tex}
 
-\subsection{Transfer: other readers and other benchmarks}
+\subsection{Generalization and External Transfer}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{readers_and_size.pdf}
-\caption{Left: gain over \texttt{fit\_terse} across the training reader and three held-out readers from three model families (two-level 95\% CIs; RESULTS \S4, \S8.1, \S8.10, \S9.4). Right: prompted Qwen3 models from 0.6B to 8B against trained 1.7B GRPO on overall and conflict EM (S1, \S9.8).}
+\caption{Left: gain over the length-tuned prompt (\texttt{fit\_terse}) across the training QA model and three held-out QA models from three families (two-level 95\% CIs). Right: prompted Qwen3 memory managers from 0.6B to 8B against trained 1.7B GRPO on overall and conflict EM.}
 \label{fig:readers_size}
 \end{figure*}
-\input{gen/transfer.tex}
-
-\subsection{Post-report evaluations}
+\input{tables/heldout_readers.tex}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.94\textwidth]{transfer_benchmarks.pdf}
-\caption{Zero-shot transfer of the 160-token models to external benchmarks with the Qwen3-4B reader (dashed line = no-memory floor; RESULTS \S4.1, \S8.6, \S9.9, \S9.10). Training adds no gain over \texttt{fit\_terse} on FactConsolidation-6k, LongMemEval-500, or LoCoMo.}
+\caption{Zero-shot transfer of the 160-token memory managers to external benchmarks with the frozen Qwen3-4B QA model (dashed line = no-memory floor). Training adds no gain over \texttt{fit\_terse} on FactConsolidation-6k, LongMemEval-500, or LoCoMo.}
 \label{fig:transfer}
 \end{figure*}
 \input{tables/external_transfer.tex}
-\input{post_report.tex}
+\input{gen/transfer.tex}
 
-\section{Code Status \& Resources Used}
+\section{Implementation, Limitations, and Compute}
 \input{code_status.tex}
 
 \section{Conclusion and Future Directions}
 \input{conclusion.tex}
 
-\nocite{*}
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
 \appendix
-\section*{Additional results}
-These sections of the report drafts are moved here unchanged to shorten the main text.
-\subsection*{Trained memory models}
+\section*{Supplementary Diagnostics}
 \input{gen/claim_a_app.tex}
-\subsection*{Staleness}
 \input{gen/staleness_app.tex}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.82\textwidth]{grpo_health.png}
+\includegraphics[width=0.88\textwidth]{grpo_health.png}
 \caption{\capfive}
 \label{fig:health}
 \end{figure*}
-\subsection*{Transfer}
-\input{gen/transfer_app.tex}
 
 \end{document}

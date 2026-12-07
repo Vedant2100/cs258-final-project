@@ -87,7 +87,7 @@
   <!-- Reward & Training Box -->
   <rect x="200" y="178" width="290" height="90" rx="6" fill="#eef4fd" stroke="#1d5fc4" stroke-width="1.6"/>
   <text x="345" y="200" text-anchor="middle" class="title accent">Exact-Match Reward (EM ∈ [0, 1])</text>
-  <text x="345" y="218" text-anchor="middle" class="small">9,600 reader-scored memories / seed × 3 seeds</text>
+  <text x="345" y="218" text-anchor="middle" class="small">9,600 QA-scored memories / seed × 3 seeds</text>
   <text x="345" y="236" text-anchor="middle" class="small">GRPO (on-policy), Offline DPO, iterDPO, RFT</text>
   <text x="345" y="254" text-anchor="middle" class="sub">Held-out QA models: Phi-3.5, Qwen3-32B, Llama-3.1-8B</text>
 
