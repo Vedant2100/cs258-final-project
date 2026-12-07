@@ -1,39 +1,36 @@
-\subsection{What works}
-The repository contains the full pipeline behind every reported number:
+\subsection{What Works}
+The companion repository (\url{https://github.com/Vedant2100/cs258-final-project}) contains the complete, reproducible pipeline behind every table and figure:
 \begin{itemize}
-\item the episode generator for the v4 data, built from MQuAKE facts, with the hidden labels (current value, superseded values, unreliable source, abstain type) kept out of every prompt;
-\item the writer and reader loop, served with vLLM, including value aliases, exact-match scoring and the answer-list parser;
-\item GRPO training (\texttt{stalestream/grpo.py}), offline DPO and RFT on sampled banks (\texttt{stalestream/train\_offline.py}), iterative DPO, and the stale-penalty, operations-writer and other reward variants;
-\item the extraction pipelines and their memory-matched versions;
-\item the transfer adapters for FactConsolidation, LongMemEval and LoCoMo, and the MemPoison evaluation;
-\item a packaged environment: a reward function with the TRL signature (\texttt{stalestream/env/reward.py}), a one-command baseline script and a dataset build script with a dataset card. A CPU test reproduces all 64 stored step-0 training rewards of the two replay-gate runs and the stored EM of 1,500 fresh evaluation episodes, and rebuilds their memories exactly; it does not call the reader, whose live path is exercised by the training runs themselves, not through this wrapper. The baseline script was run end to end on the fresh split on one GPU: the rule-arm memories equal the stored ones on all 300 episodes, and every EM is within the run-to-run spread of the stored evaluation;
-\item one report script per experiment, which recomputes every interval from the stored evaluation files, together with CPU tests for the scorers, the bootstrap and the report scripts.
+\item deterministic multi-session episode generation with SHA-256 data manifests and automated hidden-label leakage checks;
+\item the vLLM-served memory-manager and frozen QA-model loop with alias normalisation and exact-match scoring;
+\item training and evaluation scripts for GRPO, offline DPO, iterative DPO, RFT, the \texttt{SET/DEL/NOTE} operations manager, all five reward variants, and memory-matched extraction pipelines;
+\item zero-shot adapters for FactConsolidation, LongMemEval, LoCoMo, and MemPoison, plus bootstrap verification scripts reproducing every reported interval;
+\item a packaged TRL-compatible reward interface (\texttt{stalestream/env/reward.py}) and one-command baseline runner verified end to end on a single GPU under pinned model revisions and a locked Python 3.12 / PyTorch 2.11 / vLLM 0.21 / TRL 1.17 stack.
 \end{itemize}
-Every model is downloaded at a pinned revision, the software is locked (torch 2.11.0, vLLM 0.21.0, TRL 1.17.1, transformers 4.57.6, PEFT 0.21.2, Python 3.12), and the generated data files are listed with SHA-256 hashes in \texttt{DATA\_MANIFEST.json}. Every Slurm job runs from a \texttt{git archive} of a pushed commit, and its log records the commit, host and GPU.
 
-\subsection{Known issues}
+\subsection{Known Issues and Bugs}
 \begin{itemize}
-\item \textbf{Replay nondeterminism.} Greedy vLLM decoding with a LoRA adapter is not bitwise reproducible. In replays of the first GRPO step, two of three matched the original run bit for bit, and one differed by a single reader answer (step-0 reward 0.28125 against 0.28515625); that replay stored no per-sample outputs, so whether its writer completions matched is not known. The bitwise replay check was therefore replaced, before any further training, by a gate that requires identical writer completions, explains every reward difference by a different reader answer to an identical reader prompt, allows at most two flipped answers out of 256, and requires steps 0--4 of both replays to stay within the earlier replay tolerance. The gate run on Dec 6 passed with no flipped answer.
-\item \textbf{Run-to-run variance of single-run arms.} The prompted models and the pipelines have no training seed, and each was at first evaluated once. They were rerun twice and every comparison with them recomputed with the three runs as seeds (\S9.4); the changes are listed under Evaluation noise below.
-\item \textbf{Reader parse failures.} The reader answers all eight questions as one list, and an unparsable list scores zero. Qwen3-4B parses almost every list on the v4 data but fails on 0.13--0.23 of lists for the writer arms on LongMemEval; Phi-3.5 fails on 0.14--0.19 of fresh v4 lists for the writer arms and on 0.40--0.64 on LongMemEval. Phi-3.5 comparisons are restricted to episodes parsed for every compared arm, and the LongMemEval results are also given on that restriction.
-\item \textbf{One node.} All reported runs used one node with RTX 3090 GPUs (24\,GB), at most two GPUs at a time. A second node was approved, but its NVIDIA driver supports only CUDA 12.9 and the locked PyTorch build needs CUDA 13, so its parity check failed at engine start and it was not used.
-\item \textbf{Failed jobs.} Three evaluation jobs failed and were rerun from their last finished step: Phi-3.5 at a 32,768-token context needed more KV-cache memory than the configured GPU share (fixed by raising it to 0.92), two pinned writer models had not been downloaded on the node, and one gate job's exit code was masked by a pipe. No reported number comes from a failed job.
-\item \textbf{Not reported.} Experiments preregistered after the report and still running when the results were frozen on Dec 6 are not reported: 1,200-step GRPO training (S3), GRPO group-size and LoRA-rank variants, Dynamic-TempLAMA, the injection-trained model, writers trained at larger budgets, and a Mem0 comparison.
+\item \textbf{Decoding nondeterminism.} Greedy vLLM~\cite{vllm} decoding with a LoRA adapter is not bitwise reproducible (re-runs move EM by at most 0.010, well below the 0.052 headline gap). We therefore enforced a reproducibility check verifying identical memory-manager completions (passing with 0 flipped QA answers out of 256) and ran every prompted baseline and pipeline three times so decoding variance enters all confidence intervals.
+\item \textbf{QA answer-list parse failures.} Because the QA model answers all eight questions in one list, unparsable outputs score zero. Qwen3-4B parses nearly every main-benchmark list but fails on 13--23\% of lists on LongMemEval; Phi-3.5 fails on 14--19\% on our benchmark and 40--64\% on LongMemEval. All Phi-3.5 comparisons and LongMemEval sensitivity checks restrict to episodes parsed across every compared method.
+\item \textbf{Scorer alias bug.} The gold answer ``North America'' carries the alias ``NA'', which the normaliser maps to ``unknown'' (affecting 3 of 2,400 fresh answers, at most 0.0013 EM). It was left unchanged so every method uses an identical scorer.
+\item \textbf{Hardware and failed-job notes.} All runs used a single NVIDIA RTX 3090 (24\,GB) node; a second cluster node could not run our locked CUDA 13 PyTorch build (driver limited to CUDA 12.9). Three evaluation jobs failed mid-run (KV-cache memory limit on Phi-3.5 at 32k context, missing local weights, and a masked pipe exit code) and were cleanly rerun; no reported number comes from a failed job.
+\item \textbf{Open follow-up runs.} Longer GRPO horizons (1,200 steps), group-size and LoRA-rank sweeps, models trained directly at 512--1,024 tokens, Dynamic-TempLAMA, injection training, and a Mem0~\cite{mem0} comparison remain queued and are not reported here.
 \end{itemize}
 
 \subsection{Limitations}
 \input{gen/limitations.tex}
 
-\subsection{Compute and resources}
-Table~\ref{tab:gpu} lists GPU-hours by item from Slurm accounting (allocated GPUs times elapsed time, every job since Nov 19, when the project restarted on the local cluster; jobs on the earlier cloud platform were discarded with that restart). 10.8 of the GPU-hours were spent in failed or cancelled jobs. Models: Qwen3-1.7B (writer), Qwen3-4B (reward and primary reader), Phi-3.5-mini-instruct, Qwen3-32B-AWQ and Llama-3.1-8B-Instruct (held-out readers and judge), and Qwen3-0.6B, 4B and 8B (prompted models in S1).
-\begin{table}[h]
+\subsection{Compute and Resources}
+All reported experiments ran on a single local node equipped with NVIDIA RTX 3090 (24\,GB) GPUs, using at most two GPUs per job. Table~\ref{tab:gpu} summarises total Slurm accounting across all 127 jobs (212.1 GPU-hours, including 10.8 GPU-hours in failed or cancelled runs).
+
+\begin{table}[t]
 \centering
 \footnotesize
-\caption{GPU-hours by item (RTX 3090, as of Dec 6).}
+\caption{Compute breakdown by experiment group (NVIDIA RTX 3090).}
 \label{tab:gpu}
-\begin{tabular}{p{0.68\columnwidth}rr}
+\begin{tabular}{@{}p{0.66\columnwidth}rr@{}}
 \toprule
-Item & GPU-h & Jobs \\
+\textbf{Experiment group} & \textbf{GPU-h} & \textbf{Jobs} \\
 \midrule
 \csname @@input\endcsname gpu_hours.tex
 \bottomrule

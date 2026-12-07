@@ -42,6 +42,7 @@ def inline(s):
 
 def fmt(s):
     s = esc(s)
+    s = re.sub(r"\[@([a-zA-Z0-9_,-]+)\]", r"\\cite{\1}", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\\emph{\1}", s)
     s = re.sub(r'"([^"]+)"', r"``\1''", s)

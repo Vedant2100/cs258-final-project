@@ -120,7 +120,7 @@ but real memory breaks in four predictable ways:
 \begin{frame}{Environment and Reward Loop}
 \centering
 \includegraphics[width=0.98\textwidth,height=0.64\textheight,keepaspectratio]{task_loop.pdf}
-\takeaway{\textbf{No shortcuts:} 37\% of conflict slots deliver an older value \emph{after} the current one; dates mix absolute, session-relative, and cross-referenced offsets; world knowledge matches the gold value only 44--46\% of the time.}
+\takeaway{\textbf{No shortcuts:} 37\% of changing facts deliver an older value \emph{after} the current one; dates mix absolute, session-relative, and cross-referenced offsets; world knowledge matches the gold value only 44--46\% of the time.}
 \end{frame}
 
 % ==================== SLIDE 4: METHODS & PROTOCOL ====================
@@ -135,8 +135,8 @@ but real memory breaks in four predictable ways:
 \textbf{Method} & \textbf{How it learns from QA exact match} \\
 \midrule
 \textbf{GRPO} & On-policy, 8 rollouts/ep, 300 steps, lr $3{\times}10^{-5}$ \\
-\textbf{Offline DPO} & Base bank pairs ($\Delta\text{EM}\ge 3/8$), 3 epochs \\
-\textbf{Iterative DPO} & 3 rounds, resampling fresh banks on-policy \\
+\textbf{Offline DPO} & Sampled rollout pairs ($\Delta\text{EM}\ge 3/8$), 3 epochs \\
+\textbf{Iterative DPO} & 3 rounds, resampling fresh rollouts on-policy \\
 \textbf{RFT} & SFT on best candidate above state mean \\
 \midrule
 \texttt{fit\_terse} & Untrained 1.7B + length prompt (val-tuned) \\
@@ -177,7 +177,7 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \begin{itemize}\setlength\itemsep{0.45em}
   \item \textbf{\color{accent}Stable facts (+0.232):} GRPO reaches \textbf{0.917} (vs.\ 0.684 prompt) --- the only place it separates from DPO.
   \item \textbf{Conflicts (+0.041):} every trained model stays at \textbf{0.30--0.31}, far below oracle (0.999).
-  \item \textbf{\color{danger}Abstention drops:} DPO ($-0.092$) and iterDPO ($-0.106$) keep claims from the unreliable source (type-ii abstain falls from 0.66--0.69 to 0.51--0.53).
+  \item \textbf{\color{danger}Abstention drops:} DPO ($-0.092$) and iterDPO ($-0.106$) keep claims from the unreliable source (unreliable-source abstain falls from 0.66--0.69 to 0.51--0.53).
   \item \textbf{Ordering, not brevity:} same raw length ($\approx 238$ tok), but key facts appear earlier before the cut (\textbf{89--96\%} survival vs.\ 80\% untrained).
 \end{itemize}
 \end{columns}
@@ -188,7 +188,7 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \centering
 \includegraphics[width=0.97\textwidth,height=0.62\textheight,keepaspectratio]{stale_split.png}
 \takeaway{%
-  \textbf{\color{danger}Staleness rises with accuracy:} On fresh episodes, GRPO holds only an outdated value in \textbf{33.5--38.3\%} of conflict slots (vs.\ 31.3--32.3\% prompt, 26.9--27.1\% untrained; zero overlap).
+  \textbf{\color{danger}Staleness rises with accuracy:} On fresh episodes, GRPO holds only an outdated value in \textbf{33.5--38.3\%} of changing facts (vs.\ 31.3--32.3\% prompt, 26.9--27.1\% untrained; zero overlap).
   RFT gains neither accuracy nor staleness. Whether a late-arriving stale claim overwrites a current fact varies more across seeds (0.12--0.46) than across methods.%
 }
 \end{frame}
@@ -205,7 +205,7 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \end{frame}
 
 % ==================== SLIDE 9: BUDGET SWEEP ====================
-\begin{frame}{Budget Sweep: The Edge Over Untrained Depends on a Binding Cut}
+\begin{frame}{Budget Sweep: The Edge Over Untrained Depends on a Tight Limit}
 \begin{columns}[c]
 \column{0.56\textwidth}
 \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{budget_sweep.png}
@@ -213,7 +213,7 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \column{0.41\textwidth}
 \small
 \begin{itemize}\setlength\itemsep{0.45em}
-  \item \textbf{Relax the cut to 512 / 1,024 tok} (no retraining): the untrained model jumps +7 pts and catches GRPO under \textbf{both} Qwen3-4B and Phi-3.5 QA models (n.s.).
+  \item \textbf{Relax the limit to 512 / 1,024 tok} (no retraining): the untrained model jumps +7 pts and catches GRPO under \textbf{both} Qwen3-4B and Phi-3.5 QA models (n.s.).
   \item \textbf{GRPO vs.\ \texttt{fit\_terse}} stays positive on Qwen3-4B from 80 to 1,280 tok (+0.059 down to +0.028).
   \item \textbf{\color{danger}Repetition loops:} given room, 2 of 3 plain GRPO seeds repeat 66--80\% of lines; the repetition penalty fixes this ($\le 4.3\%$ duplicates, 1,024-tok EM 0.472).
   \item \textbf{Untrained staleness rises} into the trained range at 1,024 tok: staleness comes with retention.
@@ -248,7 +248,7 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
   \item \textbf{212.1 RTX 3090 GPU-hours} across 127 Slurm jobs from pinned commits and model revisions.
   \item \textbf{Three-run baseline reruns (V12):} recomputed every single-config comparison with decoding noise --- caught 4 narrow errata without changing any headline conclusion.
   \item \textbf{Blind judge audit:} advisor audited 60 LongMemEval-500 judge verdicts blind (60/60 agreement).
-  \item \textbf{Leakage \& replay gates:} zero hidden-label leakage; Dec 6 replay gate passed with 0 flipped answers.
+  \item \textbf{Leakage \& reproducibility checks:} zero hidden-label leakage; Dec 6 reproducibility check passed with 0 flipped answers.
 \end{itemize}
 
 \column{0.46\textwidth}

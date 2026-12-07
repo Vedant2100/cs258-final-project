@@ -2,7 +2,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.6pt}
-\caption{Longer streams, larger prompted models (S1), and zero-shot external benchmarks (Qwen3-4B reader, 160-token memory unless noted; 3 seeds for trained models, 3 runs for prompted baselines; RESULTS \S4, \S7, \S8.8, \S9.4, \S9.8--\S9.10).}
+\caption{Longer multi-session streams, larger prompted memory managers, and zero-shot external benchmarks (frozen Qwen3-4B QA model, 160-token memory unless noted; 3 seeds for trained models, 3 runs for prompted baselines).}
 \label{tab:transfer_summary}
 \begin{tabular}{@{}llcccccp{0.23\textwidth}@{}}
 \toprule
@@ -12,8 +12,8 @@
 12-session streams & EM & --- & --- & 0.263 & \textbf{0.323} & 0.290 / --- & GRPO +0.060 [+0.042, +0.078] vs.\ \texttt{fit} \\
 20-session streams & EM & --- & --- & 0.226 & \textbf{0.291} & 0.250 / --- & GRPO +0.065; beats cut oracle (0.235) \\
 \midrule
-S1: 0.6B / 4B / 8B terse & Overall EM & --- & --- & 0.285 / 0.378 / 0.385 & \textbf{0.434} (1.7B) & --- & 1.7B GRPO beats 8B terse (+0.049) \\
-S1: 0.6B / 4B / 8B terse & Conflict EM & --- & --- & 0.179 / 0.270 / 0.307 & 0.304 (1.7B) & --- & 8B terse matches 1.7B GRPO (+0.003) \\
+Prompted 0.6B / 4B / 8B terse & Overall EM & --- & --- & 0.285 / 0.378 / 0.385 & \textbf{0.434} (1.7B) & --- & 1.7B GRPO beats 8B terse (+0.049) \\
+Prompted 0.6B / 4B / 8B terse & Conflict EM & --- & --- & 0.179 / 0.270 / 0.307 & 0.304 (1.7B) & --- & 8B terse matches 1.7B GRPO (+0.003) \\
 \midrule
 FactConsolidation-6k & Unseen EM & 0.014 & 0.043 & 0.043 & 0.024 & 0.057 / 0.029 & Full ctx 0.300; all at floor \\
 FactConsolidation matched & Unseen EM & --- & 0.143 & --- & 0.219 (n.s.) & 0.233 / 0.262 & DPO +0.090, iterDPO +0.119; GRPO n.s. \\
