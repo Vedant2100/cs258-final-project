@@ -4,7 +4,7 @@
 
 To keep roles unambiguous throughout the paper, we use five standard terms:
 
-- **Memory manager (writer):** the small model (Qwen3-1.7B with a rank-16 LoRA adapter) that reads one session at a time and rewrites a bounded free-text memory of at most 160 tokens.
+- **Memory manager (writer):** the small model (Qwen3-1.7B with a rank-16 Low-Rank Adaptation, LoRA, adapter) that reads one session at a time and rewrites a bounded free-text memory of at most 160 tokens.
 - **QA model (reader):** the separate, frozen question-answering model (Qwen3-4B during training, plus three held-out models at test time) that answers questions solely from the final memory. Its exact-match accuracy is the training reward.
 - **Length-tuned prompt** (`fit_terse`): the untrained 1.7B memory manager prompted with a validation-selected brevity instruction ("about 160 tokens; no commentary or notes"). It serves as our primary reference for gains beyond output formatting.
 - **Conflict fact & staleness:** a fact whose value changes across sessions; the correct value is the one with the latest valid date. A memory is **stale-only** for a conflict fact if it stores an outdated or discredited value without the current one; a **superseded answer** is one where the QA model outputs an older value.
@@ -22,7 +22,7 @@ We use 2,000 training, 300 validation (all model and prompt selection), 300 test
 
 All trained methods start from Qwen3-1.7B [@qwen3] with rank-16 LoRA [@lora], optimise the same frozen Qwen3-4B QA exact-match reward, and consume the same 9,600 scored memories per seed (three seeds each). Table I lists each method's hyperparameters, all selected on validation at seed 0:
 
-- **GRPO** [@grpo]: on-policy group-relative RL (8 rollouts per episode, 300 steps, no KL penalty).
+- **GRPO** [@grpo]: on-policy group-relative RL (8 rollouts per episode, 300 steps, no Kullback–Leibler (KL) penalty).
 - **Offline DPO** [@dpo]: preference optimisation on pairs drawn from a pool of sampled base-model rollouts whose episode exact match differs by at least 3/8.
 - **Iterative DPO** [@onlinedpo]: three rounds of DPO, each sampling a fresh rollout pool from the current policy to test whether offline drift explains any gap to GRPO.
 - **RFT:** supervised fine-tuning on the highest-scoring candidate in the rollout pool whenever it beats the episode mean.
