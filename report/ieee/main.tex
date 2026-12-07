@@ -23,7 +23,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.96\textwidth]{task_loop.pdf}
-\caption{Task and reward loop. After each session of dated, sourced statements, a Qwen3-1.7B memory manager rewrites a memory head-truncated to 160 tokens without seeing earlier sessions again. After the final session, a frozen Qwen3-4B QA model (the ``reader'') answers eight questions solely from that memory, and its exact-match accuracy serves as the training reward.}
+\caption{Task and reward loop. After each session of dated, sourced statements, a Qwen3-1.7B memory manager rewrites a memory head-truncated to 160 tokens without seeing earlier sessions again. After the final session, a frozen Qwen3-4B QA model (the ``reader'') answers eight questions solely from that memory, and its exact-match accuracy is the training reward.}
 \label{fig:task}
 \end{figure*}
 \input{gen/intro.tex}

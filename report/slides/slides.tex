@@ -46,7 +46,7 @@
 
 \setbeamertemplate{footline}{%
   \begin{beamercolorbox}[wd=\paperwidth,ht=0.35cm,dp=0.18cm,leftskip=0.75cm,rightskip=0.75cm]{footline}%
-    \textcolor{muted}{CS 258 Final Project --- Maintaining Agent Memory When Facts Change}%
+    \textcolor{muted}{CS 258 Final Project \textbar\ Maintaining Agent Memory When Facts Change}%
     \hfill%
     \textcolor{muted}{\insertframenumber\ / \inserttotalframenumber}%
   \end{beamercolorbox}%
@@ -175,10 +175,10 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \column{0.41\textwidth}
 \small
 \begin{itemize}\setlength\itemsep{0.45em}
-  \item \textbf{\color{accent}Stable facts (+0.232):} GRPO reaches \textbf{0.917} (vs.\ 0.684 prompt) --- the only place it separates from DPO.
+  \item \textbf{\color{accent}Stable facts (+0.232):} GRPO reaches \textbf{0.917} (vs.\ 0.684 prompt), the only category where it separates from DPO.
   \item \textbf{Conflicts (+0.041):} every trained model stays at \textbf{0.30--0.31}, far below oracle (0.999).
   \item \textbf{\color{danger}Abstention drops:} DPO ($-0.092$) and iterDPO ($-0.106$) keep claims from the unreliable source (unreliable-source abstain falls from 0.66--0.69 to 0.51--0.53).
-  \item \textbf{Ordering, not brevity:} same raw length ($\approx 238$ tok), but key facts appear earlier before the 160-token limit (\textbf{89--96\%} survival vs.\ 80\% untrained).
+  \item \textbf{Ordering over brevity:} same raw length ($\approx 238$ tok), but useful facts appear earlier before the 160-token limit (\textbf{89--96\%} survival vs.\ 80\% untrained).
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -194,11 +194,11 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \end{frame}
 
 % ==================== SLIDE 8: INTERVENTIONS ====================
-\begin{frame}{Six Staleness Interventions: Caution, Not Resolution}
+\begin{frame}{Six Staleness Interventions: Caution Instead of Resolution}
 \centering
 \includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{reward_variants.pdf}
 \takeaway{%
-  \textbf{All five conflict fixes fail to improve resolution:} Stale penalties ($\lambda{=}0.25, 0.5, 1.0$) and ``unknown'' credit (+0.25) trade stale answers for abstention, leaving committed accuracy flat at \textbf{38--40\%}.
+  \textbf{All five conflict fixes fail to improve resolution:} Stale penalties ($\lambda{=}0.25, 0.5, 1.0$) and ``unknown'' credit (+0.25) trade stale answers for abstention. Committed accuracy stays flat at \textbf{38--40\%}.
   Explicit \texttt{SET/DEL/NOTE} edits make staleness \emph{worse} (0.41 vs.\ 0.36).
   \textbf{\color{ok}Only the repetition penalty (0.5) succeeds:} cuts duplicate lines to $\le 4.3\%$ even at 1,024 tokens at zero EM cost ($-0.002$).%
 }
@@ -226,7 +226,7 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \centering
 \includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{readers_and_size.pdf}
 \takeaway{%
-  \textbf{Holds across QA models, scale, and length:} GRPO beats \texttt{fit\_terse} across all 4 QA models (3 families; DPO drops out on Phi-3.5), beats prompted Qwen3 models up to \textbf{8B} overall (+0.049) while matching 8B on conflicts, and holds full lead on \textbf{8 / 12 / 20-session} streams (+0.061 / +0.060 / +0.065), beating the truncated oracle at 20 sessions (0.291 vs.\ 0.235).%
+  \textbf{Holds across QA models, scale, and length:} GRPO beats \texttt{fit\_terse} across all 4 QA models (3 families; DPO drops out on Phi-3.5), beats prompted Qwen3 models up to \textbf{8B} overall (+0.049) while matching 8B on conflicts, and holds its lead on \textbf{8 / 12 / 20-session} streams (+0.061 / +0.060 / +0.065). At 20 sessions it beats the truncated oracle (0.291 vs.\ 0.235).%
 }
 \end{frame}
 
@@ -277,8 +277,8 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \textbf{Main Takeaways}
 \small
 \begin{enumerate}\setlength\itemsep{0.42em}
-  \item \textbf{RL and DPO help modestly (+3--5 pts)} under a tight 160-token budget; GRPO is most robust across QA models and 20-session streams, and matches a prompted 8B model on conflicts.
-  \item \textbf{What is learned is retention, not resolution.} Stable facts jump +23 pts while conflicts barely move (+4 pts) and staleness rises.
+  \item \textbf{RL and DPO help modestly (+3--5 pts)} under a tight 160-token budget; GRPO is the most consistent across QA models and 20-session streams, and matches a prompted 8B model on conflicts.
+  \item \textbf{Training teaches retention over resolution.} Stable facts jump +23 pts while conflicts barely move (+4 pts) and staleness rises.
   \item \textbf{Accuracy-only rewards cannot separate ``kept right'' from ``kept everything''.} Every penalty we tried bought abstention instead of resolution.
   \item \textbf{Format matters:} gains depend on a binding budget and synthetic fact statements, and do not transfer to chat transcripts.
 \end{enumerate}
