@@ -15,7 +15,7 @@ Task \& splits & 2,000 train (2 sess), 300 val, 300 test, 300 fresh (3--4 sess, 
 \textbf{RFT} & SFT on best rollout candidate above state mean, 2 ep, lr $1{\times}10^{-4}$ & Simple positive-only rejection-sampling fine-tuning baseline. \\
 \midrule
 \texttt{untrained} / \texttt{fit\_terse} & Base Qwen3-1.7B prompt / + val-tuned length instruction (3 runs each) & \texttt{fit\_terse} (EM 0.383) is the main bar for ``gain beyond format''. \\
-Extraction pipelines & Qwen3-1.7B / 4B / 32B extractor + deterministic resolver (3 runs) & Unbounded between-session list (ceiling 0.768) vs.\ 160-tok state-matched variants. \\
+Extraction pipelines & Qwen3-1.7B / 4B / 32B extractor + deterministic resolver (3 runs) & Full claim list with no token limit (0.768) vs.\ 160-token variants. \\
 \bottomrule
 \end{tabular}
 \end{table*}

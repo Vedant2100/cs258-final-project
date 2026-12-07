@@ -1,6 +1,6 @@
 # Figures
 
-**Figure 1** (`figures/main_em.png`). Left: overall exact match on 300 fresh test episodes with the frozen Qwen3-4B QA model (bars show 3-seed means for trained models and 3-run means for prompted baselines and the unbounded 32B pipeline; dots show individual seeds or runs; oracle and no memory are single runs). Right: difference from the length-tuned prompt (`fit_terse`, 0.383) with two-level 95% bootstrap confidence intervals.
+**Figure 1** (`figures/main_em.png`). Left: overall exact match on 300 fresh test episodes with the frozen Qwen3-4B QA model (bars show 3-seed means for trained models and 3-run means for prompted baselines and the 32B pipeline with no memory limit; dots show individual seeds or runs; oracle and no memory are single runs). Right: difference from the length-tuned prompt (`fit_terse`, 0.383) with two-level 95% bootstrap confidence intervals.
 
 **Figure 2** (`figures/per_category.png`). Exact match by question category on the 300 fresh episodes (Qwen3-4B QA model; 3-seed means for trained models, 3-run means for prompted baselines). Each episode contains five conflict questions and one each of stable, multi-hop, and abstain.
 

@@ -140,7 +140,7 @@ but real memory breaks in four predictable ways:
 \textbf{RFT} & Rejection-sampling fine-tuning on best rollout above episode mean \\
 \midrule
 \texttt{fit\_terse} & Untrained 1.7B + length-tuned prompt \\
-Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
+Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 \bottomrule
 \end{tabular}
 
@@ -162,7 +162,7 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \includegraphics[width=0.96\textwidth,height=0.63\textheight,keepaspectratio]{main_em.png}
 \takeaway{%
   \textbf{160-token fresh EM (Qwen3-4B):} GRPO \textbf{0.434} (+0.052), offline DPO \textbf{0.421} (+0.038), iterDPO \textbf{0.416} (+0.033) beat \texttt{fit\_terse} (0.383); RFT (0.372) does not.
-  GRPO vs.\ DPO is not significant (+0.014). Held to 160 tokens, GRPO beats 1.7B pipelines (+0.102) and a full-record 32B pipeline (0.347).%
+  GRPO vs.\ DPO is not significant (+0.014). Held to 160 tokens, GRPO beats 1.7B pipelines (+0.102) and a 32B pipeline keeping dates/sources (0.347).%
 }
 \end{frame}
 
@@ -280,7 +280,7 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
   \item \textbf{RL and DPO help modestly (+3--5 pts)} under a tight 160-token budget; GRPO is the most consistent across QA models and 20-session streams, and matches a prompted 8B model on conflicts.
   \item \textbf{Training teaches retention over resolution.} Stable facts jump +23 pts while conflicts barely move (+4 pts) and staleness rises.
   \item \textbf{Accuracy-only rewards cannot separate ``kept right'' from ``kept everything''.} Every penalty we tried bought abstention instead of resolution.
-  \item \textbf{Format matters:} gains depend on a binding budget and synthetic fact statements, and do not transfer to chat transcripts.
+  \item \textbf{Format matters:} gains depend on a tight 160-token limit and synthetic fact statements, and do not transfer to chat transcripts.
 \end{enumerate}
 
 \column{0.44\textwidth}
