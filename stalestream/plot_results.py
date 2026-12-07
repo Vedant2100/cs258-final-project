@@ -55,8 +55,8 @@ def main():
                      va="center", fontsize=8, color=INK)
     ax1.set_yticks(range(len(arms)), [LABEL[x] for x in arms], fontsize=9, color=INK)
     ax1.set_xlim(0, 1.08)
-    ax1.set_xlabel("exact match, v4 fresh (dots: seeds)", fontsize=8, color=MUTED)
-    ax1.set_title("Overall EM by arm", loc="left", fontsize=10, color=INK)
+    ax1.set_xlabel("exact match, fresh test split (dots: seeds / runs)", fontsize=8, color=MUTED)
+    ax1.set_title("Overall exact match by method", loc="left", fontsize=10, color=INK)
     style(ax1)
 
     key = f"vs_{a.ref}"
@@ -87,8 +87,8 @@ def main():
         ax.bar(xs, ys, width=w - 0.02, color=CAT_COLORS[j], label=c)
     ax.set_xticks(range(len(sel)), [LABEL[x] for x in sel], fontsize=9, color=INK)
     ax.set_ylim(0, 1.0)
-    ax.set_ylabel("EM, v4 fresh (3-seed mean for trained arms)", fontsize=8, color=MUTED)
-    ax.set_title("EM by question category", loc="left", fontsize=10, color=INK)
+    ax.set_ylabel("exact match, fresh test split (3-seed / 3-run mean)", fontsize=8, color=MUTED)
+    ax.set_title("Exact match by question category", loc="left", fontsize=10, color=INK)
     ax.legend(frameon=False, fontsize=8, ncol=4, loc="upper left")
     style(ax)
     ax.grid(True, axis="y", color=GRID, lw=0.6)

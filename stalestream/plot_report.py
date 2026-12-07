@@ -12,7 +12,7 @@ from pathlib import Path
 INK, MUTED, GRID, SURF = "#1f1f1e", "#5e5d59", "#e5e4df", "#fcfcfb"
 COLORS = {"untrained": "#a8a69c", "fit_terse": "#5e5d59", "RFT": "#eda100", "iterDPO": "#1baf7a",
           "offline DPO": "#eb6834", "GRPO": "#2a78d6"}
-TITLES = {"stale_only": "stale-only conflict slots", "superseded_answers": "answers giving a superseded value",
+TITLES = {"stale_only": "stale-only conflict facts", "superseded_answers": "answers giving a superseded value",
           "late_stale_replaced": "late stale value replaced the current one"}
 
 
@@ -43,8 +43,8 @@ def stale_figure(d, out, plt):
         ax.set_xlim(0.0, 0.6)
         style(ax)
     axes[0].set_yticks(range(len(arms)), arms, fontsize=9, color=INK)
-    fig.text(0.5, 0.01, "validation split, 1,500 conflict slots per arm; dots are seeds, black tick the 3-seed mean, "
-             "line the seed range (untrained and fit_terse have no training seed)", ha="center", fontsize=8, color=MUTED)
+    fig.text(0.5, 0.01, "validation split, 1,500 conflict facts per method; dots are seeds, black tick is the 3-seed mean, "
+             "line is the seed range (untrained and fit_terse have no training seed)", ha="center", fontsize=8, color=MUTED)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(out, dpi=150)
 
@@ -69,9 +69,9 @@ def budget_figure(d, out, plt):
     ax.set_xscale("log", base=2)
     ax.set_xticks(xs, [str(x) for x in xs])
     ax.set_xlim(140, 1700)
-    ax.set_xlabel("stored-memory budget in tokens (writers trained at 160)", fontsize=8, color=MUTED)
-    ax.set_ylabel("EM, v4 fresh (Qwen3-4B reader)", fontsize=8, color=MUTED)
-    ax.set_title("EM when the cut is relaxed (no retraining)", loc="left", fontsize=10, color=INK)
+    ax.set_xlabel("stored-memory budget in tokens (models trained at 160)", fontsize=8, color=MUTED)
+    ax.set_ylabel("exact match, fresh test split (Qwen3-4B QA model)", fontsize=8, color=MUTED)
+    ax.set_title("Exact match when the token limit is relaxed (no retraining)", loc="left", fontsize=10, color=INK)
     style(ax, "y")
     ax.legend(frameon=False, fontsize=8, loc="lower right")
     fig.tight_layout()
