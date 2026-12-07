@@ -4,7 +4,7 @@
 
 To keep roles unambiguous throughout the paper, we use five standard terms:
 
-- **Memory manager (writer):** the small model (Qwen3-1.7B with a rank-16 Low-Rank Adaptation, LoRA, adapter) that reads one session at a time and rewrites a bounded free-text memory of at most 160 tokens.
+- **Memory manager (writer):** the small model (Qwen3-1.7B [@qwen3] with a rank-16 Low-Rank Adaptation, LoRA [@lora], adapter) that reads one session at a time and rewrites a bounded free-text memory of at most 160 tokens.
 - **QA model (reader):** the separate, frozen question-answering model (Qwen3-4B during training, plus three held-out models at test time) that answers questions solely from the final memory. Its exact-match accuracy is the training reward.
 - **Length-tuned prompt** (`fit_terse`): the untrained 1.7B memory manager prompted with a validation-selected brevity instruction ("about 160 tokens; no commentary or notes"). It serves as our primary reference for gains beyond output formatting.
 - **Conflict fact & staleness:** a fact whose value changes across sessions; the correct value is the one with the latest valid date. A memory is **stale-only** for a conflict fact if it stores an outdated or discredited value without the current one; a **superseded answer** is one where the QA model outputs an older value.
@@ -25,7 +25,7 @@ All trained methods start from Qwen3-1.7B [@qwen3] with rank-16 LoRA [@lora], op
 - **GRPO** [@grpo]: on-policy group-relative RL (8 rollouts per episode, 300 steps, no Kullback–Leibler (KL) penalty).
 - **Offline DPO** [@dpo]: preference optimisation on pairs drawn from a pool of sampled base-model rollouts whose episode exact match differs by at least 3/8.
 - **Iterative DPO** [@onlinedpo]: three rounds of DPO, each sampling a fresh rollout pool from the current policy to test whether offline drift explains any gap to GRPO.
-- **RFT:** supervised fine-tuning on the highest-scoring candidate in the rollout pool whenever it beats the episode mean.
+- **RFT** [@rft]: supervised fine-tuning on the highest-scoring candidate in the rollout pool whenever it beats the episode mean.
 
 Non-trained references include the **untrained** prompt, the **length-tuned prompt** (`fit_terse`), and **extraction pipelines** in which a 1.7B, 4B, or 32B model extracts structured claims resolved by deterministic date/alias/audit rules. Because standard pipelines retain every extracted claim until the episode ends, we also evaluate **state-matched pipelines** restricted to a 160-token carried memory between sessions (either storing dates and sources so rules still apply, or plain fact sentences only). Finally, we test five GRPO reward variants (stale penalties at λ = 0.25, 0.5, and 1.0; +0.25 credit for answering "unknown" on conflicts; and a 0.5 duplicate-line penalty) and an **operations manager** that edits memory via explicit `SET`, `DEL`, and `NOTE` commands.
 
