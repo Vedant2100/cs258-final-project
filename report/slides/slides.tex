@@ -97,7 +97,7 @@ but real memory breaks in four predictable ways:
   \item \textbf{Facts change:} old values must be superseded, not just appended.
   \item \textbf{Arrival order lies:} stale claims can arrive \emph{after} newer ones (37\% of our conflicts).
   \item \textbf{Sources disagree:} an unreliable source should be distrusted once caught.
-  \item \textbf{Space runs out:} a fixed 160-token budget forces triage.
+  \item \textbf{Space runs out:} a fixed 160-token budget forces the model to drop details.
 \end{itemize}
 
 \column{0.45\textwidth}
@@ -145,7 +145,7 @@ Pipelines & LLM extractor + rules (unbounded vs.\ 160 tok) \\
 \end{tabular}
 
 \column{0.40\textwidth}
-\textbf{Evaluation Guardrails}
+\textbf{Evaluation Protocol}
 \begin{itemize}\setlength\itemsep{0.4em}
   \item \textbf{3 seeds} per trained method; \textbf{3 runs} for every prompted baseline and pipeline.
   \item \textbf{300 fresh episodes} untouched by any tuning or prompt selection.
