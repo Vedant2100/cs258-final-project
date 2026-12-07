@@ -120,7 +120,7 @@ but real memory breaks in four predictable ways:
 \begin{frame}{Environment and Reward Loop}
 \centering
 \includegraphics[width=0.98\textwidth,height=0.64\textheight,keepaspectratio]{task_loop.pdf}
-\takeaway{\textbf{No shortcuts:} 37\% of changing facts deliver an older value \emph{after} the current one; dates mix absolute, session-relative, and cross-referenced offsets; world knowledge matches the gold value only 44--46\% of the time.}
+\takeaway{\textbf{No shortcuts:} 37\% of changing facts deliver an older value \emph{after} the current one; dates mix absolute, session-relative, and cross-referenced offsets; world knowledge matches the correct value only 44--46\% of the time.}
 \end{frame}
 
 % ==================== SLIDE 4: METHODS & PROTOCOL ====================
@@ -258,7 +258,7 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
   \textbf{\color{accent}What Works (Released on GitHub)}\\[0.18cm]
   \small
   \begin{itemize}\setlength\itemsep{0.3em}
-    \item Deterministic episode generator + SHA-256 data manifest \& leakage tests
+    \item Deterministic episode generator + fixed data splits \& leakage tests
     \item TRL-compatible reward interface (\texttt{stalestream/env/reward.py})
     \item GRPO, offline DPO, iterative DPO, RFT, structured-edit, and 5 reward-variant scripts
     \item One-command baseline \& bootstrap verification reproducing every CI
