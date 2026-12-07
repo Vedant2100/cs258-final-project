@@ -1,4 +1,4 @@
-# Training a small memory writer under a fixed token budget
+# Training a small model to maintain memory when facts change
 
 CS258 final project, Vedant Borkute.
 
