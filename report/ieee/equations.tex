@@ -1,0 +1,27 @@
+\subsubsection{Objectives and Reward Formulation}
+Let $\tau = \{(M_{t-1}, S_t, y_t)\}_{t=1}^{T}$ be an episode trajectory, where each output $y_t \sim \pi_\theta(\cdot \mid M_{t-1}, S_t)$ is cut to $M_t$ ($\le 160$ tokens) and the fixed QA model answers eight questions from $M_T$. The episode reward is
+\begin{equation}
+R(\tau) = \frac{1}{8}\sum_{q=1}^{8} r_q,\;
+r_q = \begin{cases}
+1 & \text{if } \hat{a}_q = a_q,\\
+-\lambda & \text{if } \hat{a}_q \text{ is stale conflict},\\
+0 & \text{otherwise},
+\end{cases}
+\label{eq:reward}
+\end{equation}
+with $\lambda = 0$ for plain exact match and $\lambda \in \{0.25, 0.5, 1.0\}$ for stale-penalized GRPO. The ``unknown''-credit variant sets $r_q = +0.25$ when $\hat{a}_q = \text{``unknown''}$ on a conflict question, and the repetition-penalty variant subtracts $0.5\,\bar{f}_{\text{dup}}(\tau)$, where $\bar{f}_{\text{dup}}$ is the mean duplicate-line share across sessions.
+
+For GRPO, we sample $G = 8$ trajectories $\{\tau_i\}_{i=1}^{G}$ on-policy per episode, normalize rewards via $\hat{A}_i = (R(\tau_i) - \bar{R}) / (\sigma_R + 10^{-4})$, and take one on-policy gradient step per batch (no clipping, $\beta_{\text{KL}} = 0$), applying $\hat{A}_i$ to every session rewrite:
+\begin{equation}
+\nabla_\theta J_{\text{GRPO}} = \frac{1}{G}\sum_{i=1}^{G} \hat{A}_i \sum_{t=1}^{T} \nabla_\theta \log \pi_\theta(y_{i,t} \mid M_{i,t-1}, S_t).
+\label{eq:grpo}
+\end{equation}
+For offline and iterative DPO, pairs $(x, y^+, y^-)$ come from competing rewrites at the same prompt state $x = (M_{t-1}, S_t)$ whenever episode exact match differs by at least $3/8$, minimizing the preference loss with $\beta = 0.1$:
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, y^+, y^-)}\!\Bigl[&\log \sigma\Bigl(\beta \log \frac{\pi_\theta(y^+|x)}{\pi_{\text{ref}}(y^+|x)} \\
+&- \beta \log \frac{\pi_\theta(y^-|x)}{\pi_{\text{ref}}(y^-|x)}\Bigr)\Bigr],
+\end{aligned}
+\label{eq:dpo}
+\end{equation}
+where $\sigma(\cdot)$ is the logistic sigmoid and $\pi_{\text{ref}}$ is the base Qwen3-1.7B model (or the previous round's policy in iterative DPO).

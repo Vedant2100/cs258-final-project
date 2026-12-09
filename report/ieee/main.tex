@@ -4,6 +4,7 @@
 \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
@@ -36,6 +37,7 @@
 \section{Methodology}
 \input{tables/arms_setup.tex}
 \input{gen/methods.tex}
+\input{equations.tex}
 
 \section{Results}
 \subsection{Main Results and Memory Budget}
@@ -46,12 +48,6 @@
 \label{fig:main}
 \end{figure*}
 \input{tables/main_results.tex}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{per_category.png}
-\caption{\captwo}
-\label{fig:cat}
-\end{figure}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{budget_sweep.png}
@@ -100,15 +96,15 @@
 \section{Code Status \& Resources Used}
 \input{code_status.tex}
 
-\section{Conclusion and Future Directions}
-\input{conclusion.tex}
-
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{grpo_health.png}
+\includegraphics[width=0.84\textwidth]{grpo_health.png}
 \caption{\capfive}
 \label{fig:health}
 \end{figure*}
+
+\section{Conclusion and Future Directions}
+\input{conclusion.tex}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
