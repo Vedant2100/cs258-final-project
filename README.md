@@ -46,6 +46,10 @@ The scripts in `scripts/core/` expect `S` to point to a work directory holding `
 
 Every run used RTX 3090 GPUs (24 GB). Training used two of them; `scripts/run_baselines.sh` needs one.
 
+## AI tool usage
+
+AI coding and writing assistants were used to help draft experiment/analysis scripts, plotting code, LaTeX formatting, and prose edits. All problem formulation, benchmark and reward design, experimental decisions, GPU runs, debugging, and verification of every reported number against the saved logs were directed and carried out by the author.
+
 ## License
 
 MIT (`LICENSE`). The episode facts come from MQuAKE-CF-3k-v2, also MIT; see `DATASET_CARD.md`.
