@@ -58,11 +58,11 @@ Primary-slot subjects are disjoint between train, validation and test, and betwe
 
 ## Rebuilding
 
-`python scripts/build_hf_dataset.py --data DATA --out OUT` converts the staged generator output to this layout. It first checks every input file's sha256 against `DATA_MANIFEST.json`. Generating the episodes from scratch (`scripts/core/data_v4.sh`) needs one GPU for the paraphrase and judge steps.
+`python scripts/build_hf_dataset.py --data DATA --out OUT` converts the staged generator output to this layout. Generating the episodes from scratch (`scripts/core/data_v4.sh`) needs one GPU for the paraphrase and judge steps.
 
 ## Source data and license
 
-The facts are derived from MQuAKE-CF-3k-v2 (Zhong et al., 2023), file `datasets/MQuAKE-CF-3k-v2.json` of https://github.com/princeton-nlp/MQuAKE at commit `fb43dadc2d8cd19d08ce81c63d957b59deb3f3cd` (sha256 `f82091cbb668cef8f2537f79f1768af1840184450b347ff8c344336090ddc71e`, identical to the copy used here). That repository's `LICENSE` file at the same commit reads:
+The facts are derived from MQuAKE-CF-3k-v2 (Zhong et al., 2023), file `datasets/MQuAKE-CF-3k-v2.json` of https://github.com/princeton-nlp/MQuAKE at commit `fb43dadc2d8cd19d08ce81c63d957b59deb3f3cd`. That repository's `LICENSE` file at the same commit reads:
 
 > MIT License
 >
@@ -72,4 +72,4 @@ StaleStream v4 is released under the MIT License as well. No text from LoCoMo or
 
 ## Limitations
 
-The statements are templated facts and short chatter. They are not conversations, and writers trained on them did not transfer to LoCoMo or LongMemEval in our experiments. The facts are counterfactual edits from MQuAKE, so a reader's prior knowledge can conflict with the gold answer. Answers are scored by exact match after normalisation, with aliases.
+The statements are templated facts and short chatter. They are not conversations, and writers trained on them did not transfer to LoCoMo or LongMemEval in our experiments. The facts are counterfactual edits from MQuAKE, so a reader's prior knowledge can conflict with the updated answer. Answers are scored by exact match after normalisation, with aliases.

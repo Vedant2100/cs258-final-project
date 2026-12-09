@@ -20,7 +20,7 @@ All results are on 300 fresh test episodes that no model or prompt selection use
 
 - `stalestream/`: the Python package: episode generator, writer, reader, rewards, GRPO / DPO / iterative DPO / RFT training, baselines, and the analysis scripts that produce every table.
 - `stalestream/env/reward.py`: `MemoryReward`, a reward function with the TRL `reward_funcs` signature.
-- `scripts/build_hf_dataset.py`: converts the generator output into the dataset layout described in `DATASET_CARD.md`, after checking every input file against `DATA_MANIFEST.json`.
+- `scripts/build_hf_dataset.py`: converts the generator output into the dataset layout described in `DATASET_CARD.md`.
 - `scripts/run_baselines.sh`: one command for all baselines on one GPU.
 - `scripts/core/`: the training and evaluation commands behind each reported run.
 - `verification/`: the checks behind the report (CPU unless stated), with their outputs in `verification/out/`.

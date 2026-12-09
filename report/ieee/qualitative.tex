@@ -1,0 +1,28 @@
+Inspecting the stored memories and training traces clarifies how exact-match training changes what the manager writes, and why conflict resolution does not follow. Figure~\ref{fig:task} illustrates the benchmark input format: each session delivers dated, sourced facts (including out-of-order updates and an Audit-Desk reliability flag), and any text emitted past token 160 is cut off before the next session or QA step.
+
+Across the 300 fresh episodes, trained models do not produce visibly cleaner conflict edits than \texttt{fit\_terse}. Instead, five qualitative output patterns account for both the accuracy gain and the failure modes (Table~\ref{tab:qualitative}). First, plain GRPO keeps nearly the same raw output length as the untrained model (238 vs.\ 240 tokens, truncated in 81\% of sessions), yet packs compact fact lines earlier so that 89--96\% of its correct values land ahead of token 160 (vs.\ 80\% untrained and 88\% for \texttt{fit\_terse}). Second, almost no method writes versioned history: memories holding both an old and a current value alongside recency markers (such as ``as of'', ``updated'', ``now'', ``was'', or ``previously'') occur on at most 1.3\% of conflict slots across every arm. Compared with \texttt{fit\_terse}, GRPO moves roughly 9 percentage points of conflict slots out of missing-altogether, placing about 3 points into current-only memory and about 8 points into stale-only memory (where QA exact match is near zero).
+
+The modified rewards and edit grammar expose three sharper failure modes. Under the strongest stale-answer penalty ($\lambda{=}1.0$), Seed~2 avoids stale penalties by opening every memory with a verbose Markdown preamble (\texttt{"Here is the full revised compact memory as of \ldots"} with bold section headers), hitting the 256-token generation cap on every training step after step 100 so actual facts fall past token 160; fresh EM collapses to 0.181 and conflict ``unknown'' responses jump to 78.7\%. Under plain GRPO, raising the cutoff from 160 to 320--1,024 tokens exposes tail repetition loops in Seeds~0 and 1 that the 160-token cutoff previously hid: once room opens up, both seeds repeat earlier fact lines until hitting the generation cap (66--80\% duplicate lines at 1,024 tokens), dragging density down to 0.85 correct values per 100 stored tokens. Adding the $-0.5$ duplicate-line penalty removes the repeated lines ($\le$4.3\% duplicates at 1,024 tokens), though Seed~2 still fills the generation cap in 89\% of sessions with non-repeating text. Finally, under the deterministic \texttt{SET}/\texttt{DEL}/\texttt{NOTE} command grammar, RL learns to avoid destructive edits (0.02--0.09 \texttt{DEL} calls and 0.8--1.3 slot-update \texttt{SET} calls per session vs.\ 0.33 and 1.7 untrained) and instead appends 5.2--7.7 free-text \texttt{NOTE} lines per session (vs.\ 0.9 untrained), which the renderer places after slots where the 160-token cutoff strips them away.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Qualitative memory behaviors and failure modes observed across training traces and 300 fresh test episodes.}
+\label{tab:qualitative}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+\textbf{Pattern} & \textbf{Where observed} & \textbf{Observed memory behavior} & \textbf{Measured effect} \\
+\midrule
+Front-loading under cutoff & Plain GRPO, 160 tokens & Raw length stays near untrained (238 vs.\ 240 tokens; 81\% cut), but short fact lines move ahead of token 160 & 89--96\% of written correct values survive cut; stable EM 0.917 \\
+\addlinespace[3pt]
+Silent stale retention & GRPO, DPO, iterDPO (160 tokens) & Versioned pairs with recency tags (``as of'', ``updated'', ``previously'') appear on $\le$1.3\% of conflicts; outdated values replace or persist without dates & Stale-only conflicts rise (+8 pts over \texttt{fit\_terse}); discredited claims echoed on 80--86\% of source-abstention errors \\
+\addlinespace[3pt]
+Filler preamble collapse & Stale penalty $\lambda{=}1.0$, Seed 2 & Opens every memory with a Markdown preamble (\texttt{"Here is the full revised compact memory as of \ldots"}, bold headers), hitting the 256-token cap after step 100 & Facts displaced past token 160; fresh EM 0.181, conflict ``unknown'' 78.7\% \\
+\addlinespace[3pt]
+Cutoff-hidden tail loops & Plain GRPO, Seeds 0--1 at 320--1,024 tokens & Once the 160-token cut is relaxed, seeds repeat earlier fact lines until the generation cap (66--84\% of sessions at cap at 1,024 tokens) & 45--59\% dup.\ lines at 320, 66--80\% at 1,024; density drops to 0.85 vals/100 tok.\ (fixed by $-0.5$ dup.\ penalty to $\le$4.3\%) \\
+\addlinespace[3pt]
+Command-grammar evasion & \texttt{SET}/\texttt{DEL}/\texttt{NOTE} ops-GRPO & Issues fewer slot updates (0.8--1.3 vs.\ 1.7 untrained) and near-zero \texttt{DEL} (0.02--0.09 vs.\ 0.33), spending budget on 5.2--7.7 \texttt{NOTE} lines/session & Notes rendered after slots are cut at token 160; val stale-only rises to 0.405 vs.\ 0.365 free-text GRPO \\
+\bottomrule
+\end{tabular}
+\end{table*}
