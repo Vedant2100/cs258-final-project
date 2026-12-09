@@ -1,0 +1,113 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,Scale=0.84]
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
+
+% Classic academic palette (muted IEEE / NeurIPS tones)
+\definecolor{policyfill}{HTML}{EEF4FA}
+\definecolor{policystroke}{HTML}{23527C}
+\definecolor{fixedfill}{HTML}{F4F4F2}
+\definecolor{fixedstroke}{HTML}{555555}
+\definecolor{memfill}{HTML}{FFFFFF}
+\definecolor{memstroke}{HTML}{666666}
+\definecolor{rewfill}{HTML}{FBF6EC}
+\definecolor{rewstroke}{HTML}{8C5A1B}
+\definecolor{groupbg}{HTML}{FAFAFA}
+\definecolor{groupborder}{HTML}{CCCCCC}
+\definecolor{muted}{HTML}{555555}
+\definecolor{ink}{HTML}{1A1A1A}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize\color{ink},
+  >=Stealth,
+  arr/.style={->, line width=0.85pt, draw=ink!85, shorten >=1.5pt, shorten <=1.5pt},
+  dasharr/.style={->, line width=0.85pt, dashed, draw=policystroke, shorten >=1.5pt, shorten <=1.5pt},
+  box/.style={
+    rectangle, rounded corners=2.5pt, draw, line width=0.8pt,
+    align=center, inner sep=6.5pt, minimum height=46pt
+  },
+  doc/.style={
+    rectangle, rounded corners=2pt, draw=fixedstroke, line width=0.7pt,
+    fill=white, align=left, inner sep=6pt
+  },
+  mem/.style={
+    rectangle, rounded corners=2pt, draw=memstroke, line width=0.75pt, densely dashed,
+    fill=memfill, align=center, inner sep=6pt, minimum height=44pt
+  },
+  lbl/.style={font=\scriptsize\color{muted}, align=center}
+]
+
+% --- Stage (a): Recurrent Session Loop ---
+\node[doc, text width=3.95cm] (session) {
+  \textbf{Session $S_t$} \hfill {\scriptsize\color{muted}($t = 1,\dots,T$)}\\[3pt]
+  {\scriptsize\ttfamily
+  2022-11 (Src-A): HQ is Oslo\\
+  2023-06 (Src-B): HQ is Bergen\\
+  2022-08 (Src-A): HQ is Troms\o\\[-0.5pt]
+  Audit-Desk: Src-D is false}\\[2.5pt]
+  {\scriptsize\itshape\color{muted}Discarded after step $t$}
+};
+
+\node[box, fill=policyfill, draw=policystroke, right=0.85cm of session, text width=2.9cm] (writer) {
+  \textbf{\color{policystroke}Memory Manager $\pi_\theta$}\\[2.5pt]
+  {\scriptsize Qwen3-1.7B + LoRA}\\
+  {\scriptsize rewrites text memory}
+};
+
+\node[mem, right=0.8cm of writer, text width=2.05cm] (mem) {
+  \textbf{Memory $M_t$}\\[2pt]
+  {\scriptsize Truncated at}\\
+  {\scriptsize $\le 160$ tokens}
+};
+
+% Recurrent memory feedback loop above writer -> mem
+\draw[arr] (mem.north) -- ++(0,0.44) -| node[pos=0.25, above=1.5pt, lbl] {Carry $M_t$ to next session ($t < T$)} (writer.north);
+
+% --- Stage (b): Final QA & RL Reward ---
+\node[box, fill=fixedfill, draw=fixedstroke, right=1.55cm of mem, text width=2.95cm] (reader) {
+  \textbf{Fixed QA Model}\\[2.5pt]
+  {\scriptsize Qwen3-4B (weights fixed)}\\
+  {\scriptsize answers 8 questions}\\
+  {\scriptsize from $M_T$ alone}
+};
+
+\node[box, fill=rewfill, draw=rewstroke, right=0.85cm of reader, text width=3.0cm] (reward) {
+  \textbf{\color{rewstroke}Exact-Match Reward}\\[2pt]
+  {\scriptsize $R = \frac{1}{8}\sum_{q=1}^{8}\mathbb{I}[\hat{a}_q = a_q]$}\\[2pt]
+  {\scriptsize\color{muted}5 conflict, 1 stable,}\\
+  {\scriptsize\color{muted}1 multi-hop, 1 abstain}
+};
+
+% Main forward arrows
+\draw[arr] (session.east) -- (writer.west);
+\draw[arr] (writer.east) -- (mem.west);
+\draw[arr] (mem.east) -- node[above=2pt, lbl] {Final $M_T$} (reader.west);
+\draw[arr] (reader.east) -- node[above=2pt, lbl] {$\hat{a}_{1:8}$} (reward.west);
+
+% RL policy update feedback arc underneath
+\draw[dasharr] (reward.south) -- ++(0,-0.68) -| node[pos=0.28, below=2pt, font=\scriptsize\color{policystroke}] {Policy update on $\theta$ during training (GRPO / offline DPO / iterative DPO / RFT)} (writer.south);
+
+% Subtle background stage groupings (pixel-aligned top and bottom)
+\begin{scope}[on background layer]
+  \coordinate (topY) at ($(writer.north)+(0,1.02)$);
+  \coordinate (botY) at (session.south);
+  \coordinate (topA) at (mem.center |- topY);
+  \coordinate (botA) at (mem.center |- botY);
+  \coordinate (topB) at (reader.center |- topY);
+  \coordinate (botB) at (reader.center |- botY);
+
+  \node[rectangle, rounded corners=3.5pt, draw=groupborder, line width=0.6pt, fill=groupbg,
+        fit=(session)(writer)(mem)(topA)(botA), inner sep=8pt] (stageA) {};
+  \node[anchor=north west, font=\scriptsize\bfseries\color{muted}] at ($(stageA.north west)+(4pt,-3pt)$) {(a) Sequential memory rewrite};
+
+  \node[rectangle, rounded corners=3.5pt, draw=groupborder, line width=0.6pt, fill=groupbg,
+        fit=(reader)(reward)(topB)(botB), inner sep=8pt] (stageB) {};
+  \node[anchor=north west, font=\scriptsize\bfseries\color{muted}] at ($(stageB.north west)+(4pt,-3pt)$) {(b) End-of-episode evaluation};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
