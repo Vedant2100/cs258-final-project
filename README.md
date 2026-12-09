@@ -4,7 +4,7 @@ CS258 final project, Vedant Borkute.
 
 This project asks whether a small model can learn to keep a useful memory across sessions when the memory is short. A memory manager ("writer", Qwen3-1.7B fine-tuned with a lightweight LoRA adapter) reads one session at a time and rewrites a memory of at most 160 tokens. It never sees earlier sessions again. After the last session, a separate, fixed Qwen3-4B QA model ("reader") answers eight questions from the memory alone, and its exact-match accuracy (EM) is the reward. Facts change over time, an old value can arrive after the new one, and one source per episode is unreliable.
 
-The report is `report/pdf/report.pdf` and the slides are `report/pdf/slides.pdf`. Every number in them is in `RESULTS_v4.md`, which also records each correction made after the first results.
+The report is `report/pdf/report.pdf`, the slides are `report/pdf/slides.pdf`, and the generated StaleStream v4 splits (`train`, `validation`, `test`, `test_fresh`, plus `value_aliases.json`) are published on Hugging Face at https://huggingface.co/datasets/Artemis2100/stalestream-v4. Every number in the report is in `RESULTS_v4.md`, which also records each correction made after the first results.
 
 ## Main results
 
@@ -35,7 +35,14 @@ pip install -e .            # CPU: package, dataset builder, analysis
 pip install -e '.[gpu]'     # GPU: adds torch, vLLM, TRL, PEFT
 ```
 
-The scripts in `scripts/core/` expect `S` to point to a work directory holding `data/` (the generated episodes and `MQuAKE-CF-3k-v2.json`) and the models at the revisions pinned in the scripts. They write to `$S/runs/`. Generated data, model outputs and checkpoints are not in this repository. `scripts/core/data_v4.sh` regenerates the episodes and needs one GPU for the paraphrase and judge steps.
+To load the released benchmark splits directly from Hugging Face:
+
+```python
+from datasets import load_dataset
+ds = load_dataset("Artemis2100/stalestream-v4")
+```
+
+The scripts in `scripts/core/` expect `S` to point to a work directory holding `data/` (the generated episodes and `MQuAKE-CF-3k-v2.json`) and the models at the revisions pinned in the scripts. They write to `$S/runs/`. Model outputs and checkpoints are not committed to this repository; the generated episode splits are hosted on Hugging Face (`Artemis2100/stalestream-v4`), and `scripts/core/data_v4.sh` can also regenerate them on one GPU.
 
 Every run used RTX 3090 GPUs (24 GB). Training used two of them; `scripts/run_baselines.sh` needs one.
 
