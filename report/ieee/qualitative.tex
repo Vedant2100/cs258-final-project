@@ -20,7 +20,7 @@ Long preamble under penalty & Stale penalty $\lambda{=}1.0$, Seed 2 & Opens ever
 \addlinespace[3pt]
 Repeated lines at wider caps & Plain GRPO, Seeds 0--1 at 320--1,024 tokens & Once the cutoff is relaxed, seeds repeat earlier fact lines until the generation cap (66--84\% of sessions at cap at 1,024 tokens) & 45--59\% duplicate lines at 320, 66--80\% at 1,024 ($\le$4.3\% with dup.\ penalty); density drops to 0.85 values/100 tokens \\
 \addlinespace[3pt]
-Avoids edits, piles up notes & SET/DEL/NOTE ops-GRPO & Issues fewer slot updates (0.8--1.3 vs.\ 1.7 untrained) and near-zero DEL (0.02--0.09 vs.\ 0.33), spending budget on 5.2--7.7 NOTE lines/session & Notes rendered after slots are cut off; validation stale-only rises to 0.405 vs.\ 0.365 free-text GRPO \\
+Avoids edits, accumulates notes & SET/DEL/NOTE ops-GRPO & Issues fewer slot updates (0.8--1.3 vs.\ 1.7 untrained) and near-zero DEL (0.02--0.09 vs.\ 0.33), spending budget on 5.2--7.7 NOTE lines/session & Notes rendered after slots are cut off; validation stale-only rises to 0.405 vs.\ 0.365 free-text GRPO \\
 \bottomrule
 \end{tabular}
 \end{table*}
