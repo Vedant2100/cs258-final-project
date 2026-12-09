@@ -40,7 +40,7 @@
 <line x1="821.5" y1="62" x2="821.5" y2="305" stroke="#2a78d6" stroke-width="1" stroke-dasharray="4,3" opacity="0.7"/>
 <line x1="625" y1="62" x2="625" y2="305" stroke="#c3c2b7" stroke-width="1.2"/>
 <line x1="625" y1="305" x2="925" y2="305" stroke="#c3c2b7" stroke-width="1.2"/>
-<text x="775.0" y="343" text-anchor="middle" class="axis">current / (current + superseded)</text>
+<text x="775.0" y="343" text-anchor="middle" class="axis">current / (1 − unknown)</text>
 <text x="155" y="86.2" text-anchor="end" class="label-bold">Plain GRPO (λ = 0)</text>
 <rect x="165" y="69.8" width="193.7" height="11.5" rx="1.5" fill="#eb6834"/>
 <text x="363.7" y="80.2" class="val">0.353</text>

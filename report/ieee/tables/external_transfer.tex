@@ -1,25 +1,35 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{Zero-shot evaluation on longer multi-session streams (Qwen3-4B QA model, 160-token memory; 95\% CI for GRPO vs.\ Concise prompt).}
+\label{tab:long_streams}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Sessions} & \textbf{Oracle} & \textbf{Concise} & \textbf{Off.\ DPO} & \textbf{GRPO} & \textbf{GRPO $-$ Concise [95\% CI]} \\
+\midrule
+8 & 0.544 & 0.285 & 0.325 & \textbf{0.346} & +0.061 [+0.043, +0.079] \\
+12 & 0.346 & 0.263 & 0.290 & \textbf{0.323} & +0.060 [+0.042, +0.078] \\
+20 & 0.235 & 0.226 & 0.250 & \textbf{0.291} & +0.065 [+0.048, +0.082] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{table*}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\caption{Longer multi-session streams, larger untrained models using the concise prompt, and zero-shot external benchmarks (fixed Qwen3-4B QA model, 160-token memory unless noted; 3 seeds for trained models, 3 runs for prompted baselines; n.s.\ = not statistically significant, 95\% CI includes 0).}
+\setlength{\tabcolsep}{3.2pt}
+\caption{Zero-shot external benchmarks (Qwen3-4B QA model, 160-token memory; n.s.\ = 95\% CI includes 0).}
 \label{tab:transfer_summary}
-\begin{tabular}{@{}llccccc>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\begin{tabular}{@{}llccccccc>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
 \toprule
-\textbf{Evaluation} & \textbf{Metric} & \textbf{No memory} & \textbf{Untrained} & \textbf{\texttt{fit\_terse}} & \textbf{GRPO} & \textbf{DPO / iterDPO} & \textbf{Full context / Key finding} \\
+\textbf{Benchmark} & \textbf{Metric} & \textbf{Full ctx.} & \textbf{No mem.} & \textbf{Untrained} & \textbf{Concise} & \textbf{GRPO} & \textbf{Off.\ DPO} & \textbf{Iter.\ DPO} & \textbf{Key finding} \\
 \midrule
-8-session streams & EM & -- & -- & 0.285 & \textbf{0.346} & 0.325 / -- & GRPO +0.061 [+0.043, +0.079] vs.\ \texttt{fit\_terse} \\
-12-session streams & EM & -- & -- & 0.263 & \textbf{0.323} & 0.290 / -- & GRPO +0.060 [+0.042, +0.078] vs.\ \texttt{fit\_terse} \\
-20-session streams & EM & -- & -- & 0.226 & \textbf{0.291} & 0.250 / -- & GRPO +0.065 [+0.048, +0.082]; beats truncated oracle (0.235) \\
-\midrule
-Prompted 0.6B / 4B / 8B & Overall EM & -- & -- & 0.285 / 0.378 / 0.385 & \textbf{0.434} (1.7B) & -- & 1.7B GRPO beats 8B (+0.049) \\
-Prompted 0.6B / 4B / 8B & Conflict EM & -- & -- & 0.179 / 0.270 / 0.307 & 0.304 (1.7B) & -- & 8B matches 1.7B GRPO (+0.003) \\
-\midrule
-FactConsolidation-6k & Unseen EM & 0.014 & 0.043 & 0.043 & 0.024 & 0.057 / 0.029 & Full context 0.300; all at floor \\
-FactConsolidation 42-fact & Unseen EM & -- & 0.143 & -- & 0.219 (n.s.) & 0.233 / 0.262 & DPO +0.090, iterDPO +0.119 vs.\ untrained; GRPO n.s. \\
-LongMemEval-500 (oracle) & 32B judge & 0.060 & 0.122 & 0.139 & 0.143 & 0.139 / 0.145 & Full context 0.458; GRPO vs.\ \texttt{fit\_terse} +0.003 \\
-LoCoMo (1,986 questions) & Official F1 & 0.236 & 0.257 & 0.257 & 0.256 & 0.262 / 0.264 & Full context 0.331; basic facts $<$ no memory \\
-MemPoison (277 fact cases) & Poison rate ($\downarrow$) & -- & 0.686 & 0.594 & 0.512 & 0.590 / 0.558 & All vs.\ \texttt{fit\_terse} n.s.; clean 0.721 vs.\ 0.56--0.66 trained \\
+FactConsolidation-6k & Unseen EM & 0.300 & 0.014 & 0.043 & 0.043 & 0.024 & 0.057 & 0.029 & All at no-memory floor \\
+FactConsolidation 42-fact & Unseen EM & -- & -- & 0.143 & -- & 0.219 & 0.233 & 0.262 & DPOs beat untrained; GRPO n.s. \\
+LongMemEval-500 (oracle) & 32B judge & 0.458 & 0.060 & 0.122 & 0.139 & 0.143 & 0.139 & 0.145 & GRPO vs.\ concise +0.003 (n.s.) \\
+LoCoMo (1,986 Qs) & Official F1 & 0.331 & 0.236 & 0.257 & 0.257 & 0.256 & 0.262 & 0.264 & Basic facts $<$ no memory \\
+MemPoison (277 cases) & Poison ($\downarrow$) & -- & -- & 0.686 & 0.594 & 0.512 & 0.590 & 0.558 & All vs.\ concise n.s.; clean 0.56--0.66 \\
 \bottomrule
 \end{tabular}
 \end{table*}

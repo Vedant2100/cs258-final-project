@@ -48,14 +48,14 @@
 \subsection{Main Results and Memory Budget}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.88\textwidth]{main_em.png}
+\includegraphics[width=0.92\textwidth]{main_em.pdf}
 \caption{\capone}
 \label{fig:main}
 \end{figure*}
 \input{tables/main_results.tex}
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.96\columnwidth]{budget_sweep.png}
+\includegraphics[width=0.98\columnwidth]{budget_sweep.pdf}
 \caption{\capfour}
 \label{fig:budget}
 \end{figure}
@@ -64,15 +64,15 @@
 \subsection{Staleness and Conflict-Resolution Interventions}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{stale_split.png}
+\includegraphics[width=0.92\textwidth]{stale_split.pdf}
 \caption{\capthree}
 \label{fig:stale}
 \end{figure*}
 \input{tables/staleness_ops.tex}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{reward_variants.pdf}
-\caption{Plain GRPO and five modified rewards on fresh conflict questions (3-seed means). Left: outdated answers drop only as ``unknown'' responses rise, tracing a single trade-off curve. Right: accuracy among answered conflict questions stays flat at 0.38--0.40 across every variant.}
+\includegraphics[width=0.90\textwidth]{reward_variants.pdf}
+\caption{Plain GRPO and five modified rewards on fresh conflict questions (3-seed means). Left: outdated answers drop only as ``unknown'' responses rise, trading off one-for-one. Right: accuracy among non-``unknown'' conflict answers stays flat at 0.38--0.40 across every variant.}
 \label{fig:rewards}
 \end{figure*}
 \input{tables/reward_variants.tex}
@@ -81,15 +81,15 @@
 \subsection{Generalization and External Transfer}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{readers_and_size.pdf}
-\caption{Left: gain over the concise prompt (\texttt{fit\_terse}) across the training QA model and three held-out QA models from three families (two-level 95\% CIs). Right: untrained Qwen3 models from 0.6B to 8B using the same concise prompt compared against trained 1.7B GRPO on overall and conflict EM.}
+\includegraphics[width=0.90\textwidth]{readers_and_size.pdf}
+\caption{Left: gain over the concise prompt across the training QA model and three held-out QA models from three families (95\% CIs). Right: untrained Qwen3 models (0.6B--8B, concise prompt) vs.\ trained 1.7B GRPO on overall and conflict EM.}
 \label{fig:readers_size}
 \end{figure*}
 \input{tables/heldout_readers.tex}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.88\textwidth]{transfer_benchmarks.pdf}
-\caption{Zero-shot transfer of the memory managers to external benchmarks with the fixed Qwen3-4B QA model (dashed line = no-memory floor). Training adds no gain over \texttt{fit\_terse} on FactConsolidation-6k, LongMemEval-500, or LoCoMo.}
+\includegraphics[width=0.92\textwidth]{transfer_benchmarks.pdf}
+\caption{Zero-shot transfer to external benchmarks (Qwen3-4B QA model; dashed line = no-memory floor). Training adds no gain over the concise prompt on FactConsolidation-6k, LongMemEval-500, or LoCoMo.}
 \label{fig:transfer}
 \end{figure*}
 \input{tables/external_transfer.tex}
@@ -103,7 +103,7 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.68\textwidth]{grpo_health.png}
+\includegraphics[width=0.78\textwidth]{grpo_health.png}
 \caption{\capfive}
 \label{fig:health}
 \end{figure*}

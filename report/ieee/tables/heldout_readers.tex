@@ -2,16 +2,18 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
-\caption{Gains over the concise prompt (\texttt{fit\_terse}) on the fresh split across the training QA model and three held-out QA models from three model families (two-level 95\% bootstrap CIs).}
+\caption{Fresh-split exact-match differences across the training QA model and three held-out QA models from three families (95\% bootstrap CIs; Phi-3.5 restricted per pair to mutually parsed episodes).}
 \label{tab:readers}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-\textbf{Comparison} & \textbf{Qwen3-4B (training)} & \textbf{Phi-3.5 (parsed eps.)} & \textbf{Qwen3-32B-AWQ} & \textbf{Llama-3.1-8B} \\
+\textbf{Comparison} & \textbf{Qwen3-4B (training)} & \textbf{Phi-3.5 (pairwise parsed)} & \textbf{Qwen3-32B-AWQ} & \textbf{Llama-3.1-8B} \\
 \midrule
+\multicolumn{5}{@{}l}{\emph{vs.\ Concise prompt}} \\
 GRPO & +0.052 [+0.030, +0.075] & +0.050 [+0.022, +0.078] & +0.064 [+0.043, +0.086] & +0.044 [+0.025, +0.064] \\
 Offline DPO & +0.038 [+0.015, +0.060] & +0.023 [$-$0.006, +0.053] & +0.036 [+0.014, +0.056] & +0.027 [+0.005, +0.049] \\
 Iterative DPO & +0.033 [+0.014, +0.054] & +0.001 [$-$0.030, +0.030] & +0.038 [+0.018, +0.057] & +0.028 [+0.008, +0.048] \\
 \midrule
+\multicolumn{5}{@{}l}{\emph{GRPO vs.\ DPO}} \\
 GRPO $-$ Offline DPO & +0.014 [$-$0.008, +0.035] & +0.027 [$-$0.002, +0.056] & +0.029 [+0.009, +0.049] & +0.018 [$-$0.004, +0.038] \\
 GRPO $-$ Iterative DPO & +0.018 [$-$0.001, +0.039] & +0.042 [+0.013, +0.070] & +0.026 [+0.009, +0.045] & +0.017 [$-$0.003, +0.036] \\
 \bottomrule

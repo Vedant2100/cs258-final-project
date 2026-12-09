@@ -8,7 +8,7 @@ Greedy decoding with a LoRA adapter in vLLM is not bitwise deterministic across 
 
 QA output parsing is another caveat. On StaleStream, the QA model outputs all eight answers in a single list; if bracketed list parsing fails, the parser falls back to line splitting (missing entries score zero). List parsing succeeds on nearly all Qwen3-4B outputs on our benchmark, but fails on 14--19\% of Phi-3.5 outputs (40--64\% on LongMemEval), so all Phi-3.5 comparisons use only episodes parsed across every compared method. On LongMemEval with Qwen3-4B, list parsing fails on 13--23\% of outputs; headline scores cover all 500 questions via the fallback parser, and parsed-only checks give the same conclusion. Separately, a minor scorer bug maps the alias ``NA'' for ``North America'' to ``unknown'' (3 of 2,400 fresh answers, at most 0.0013 EM); we left it in place so every method is graded identically.
 
-All experiments ran on one local node with two NVIDIA RTX 3090 (24\,GB) GPUs, because a second cluster node had a CUDA 12.9 driver incompatible with our PyTorch CUDA 13 build. Three evaluation jobs failed mid-run (Phi-3.5 out-of-memory at 32k context, missing local weights, and a shell script masking an exit code) and were rerun; no reported figure uses a failed job. Longer GRPO runs (1,200 steps), group-size and LoRA-rank sweeps, direct 512--1,024-token training, Dynamic-TempLAMA, training against injected false claims, and a Mem0~\cite{mem0} comparison remain queued for future runs.
+All experiments ran on one local node with two NVIDIA RTX 3090 (24\,GB) GPUs, because a second cluster node had a CUDA 12.9 driver incompatible with our PyTorch CUDA 13 build. Three evaluation jobs failed mid-run (Phi-3.5 out-of-memory at 32k context, missing local weights, and a shell script masking an exit code) and were rerun; no reported figure uses a failed job.
 
 \subsection{Limitations}
 \input{gen/limitations.tex}
@@ -23,7 +23,7 @@ AI coding and writing assistants were used to help draft experiment/analysis scr
 \footnotesize
 \caption{Compute breakdown by experiment group (NVIDIA RTX 3090).}
 \label{tab:gpu}
-\begin{tabular}{@{}p{0.66\columnwidth}rr@{}}
+\begin{tabular}{@{}p{0.71\columnwidth}rr@{}}
 \toprule
 \textbf{Experiment group} & \textbf{GPU-h} & \textbf{Jobs} \\
 \midrule

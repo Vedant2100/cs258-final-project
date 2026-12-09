@@ -2,7 +2,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.4pt}
-\caption{Conflict-fact staleness on validation (1,500 conflict facts/method; stale-only share and outdated-answer share) and operations-manager comparison (3-seed ranges for trained models; 1 run on valid.\ and 3-run ranges on fresh for prompted baselines).}
+\caption{Conflict-fact staleness ranges across seeds on validation (1,500 conflict facts; single validation run for prompted baselines) and fresh episodes.}
 \label{tab:staleness_ops}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
@@ -12,13 +12,10 @@ GRPO (free-text) & 0.427--0.444 & 0.340--0.379 & 0.327--0.381 & 0.335--0.383 \\
 Offline DPO & 0.410--0.433 & 0.329--0.375 & 0.305--0.356 & -- \\
 Iterative DPO & 0.409--0.425 & 0.339--0.422 & 0.309--0.397 & -- \\
 RFT & 0.368--0.375 & 0.268--0.286 & 0.263--0.279 & -- \\
-\texttt{fit\_terse} & 0.382--0.383 & 0.304 & 0.291 & 0.313--0.323 \\
-\texttt{untrained} & 0.366--0.371 & 0.268 & 0.253 & 0.269--0.271 \\
+Concise prompt & 0.382--0.383 & 0.304 & 0.291 & 0.313--0.323 \\
+Untrained & 0.366--0.371 & 0.268 & 0.253 & 0.269--0.271 \\
 \midrule
-Ops (\texttt{SET/DEL/NOTE}) & 0.401--0.427 & \textbf{0.389--0.414} & -- & -- \\
+Ops (SET/DEL/NOTE) & 0.401--0.427 & \textbf{0.389--0.414} & -- & -- \\
 \bottomrule
 \end{tabular}
-\vspace{2pt}
-\par\raggedright\scriptsize
-\emph{Ops edits/session (trained vs.\ untrained):} updates 0.8--1.3 vs.\ 1.7; deletes 0.02--0.09 vs.\ 0.33; free-text \texttt{NOTE} lines 5.2--7.7 vs.\ 0.9.
 \end{table}

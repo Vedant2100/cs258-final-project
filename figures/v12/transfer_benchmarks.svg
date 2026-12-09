@@ -14,12 +14,12 @@
 <text x="94" y="82.0" text-anchor="end" class="label-bold">Full context</text>
 <text x="94" y="114.0" text-anchor="end" class="label">GRPO</text>
 <text x="94" y="146.0" text-anchor="end" class="label">Offline DPO</text>
-<text x="94" y="178.0" text-anchor="end" class="label">iterDPO</text>
-<text x="94" y="210.0" text-anchor="end" class="label">fit_terse</text>
+<text x="94" y="178.0" text-anchor="end" class="label">Iterative DPO</text>
+<text x="94" y="210.0" text-anchor="end" class="label">Concise prompt</text>
 <text x="94" y="242.0" text-anchor="end" class="label">Untrained</text>
 <text x="94" y="274.0" text-anchor="end" class="label">No memory</text>
 <text x="104.0" y="25" class="title">FactConsolidation-6k</text>
-<text x="104.0" y="42" class="subtitle">unseen slice (n=70), EM</text>
+<text x="104.0" y="42" class="subtitle">unseen Qs (n=70), EM</text>
 <line x1="104.0" y1="62" x2="104.0" y2="286" stroke="#e5e4df" stroke-width="1"/>
 <text x="104.0" y="302" text-anchor="middle" class="axis">0.0</text>
 <line x1="207.5" y1="62" x2="207.5" y2="286" stroke="#e5e4df" stroke-width="1"/>

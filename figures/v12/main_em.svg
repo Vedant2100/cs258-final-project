@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Liberation Sans', Helvetica, Arial, sans-serif; fill: #1f1f1e; }
+  .title { font-size: 13.5px; font-weight: 600; fill: #1f1f1e; }
+  .axis { font-size: 11px; fill: #5e5d59; }
+  .label { font-size: 11.5px; fill: #1f1f1e; }
+  .label-bold { font-size: 11.5px; font-weight: 600; fill: #1f1f1e; }
+  .val { font-size: 10.5px; fill: #1f1f1e; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+  .val-bold { font-size: 10.5px; font-weight: 600; fill: #1f1f1e; font-variant-numeric: tabular-nums; }
+</style>
+<rect width="960" height="330" fill="#ffffff"/>
+<text x="122.0" y="25" class="title">Overall exact match</text>
+<line x1="122.0" y1="44.0" x2="122.0" y2="286.0" stroke="#e5e4df" stroke-width="1"/>
+<text x="122.0" y="302.0" text-anchor="middle" class="axis">0.0</text>
+<line x1="190.8" y1="44.0" x2="190.8" y2="286.0" stroke="#e5e4df" stroke-width="1"/>
+<text x="190.8" y="302.0" text-anchor="middle" class="axis">0.2</text>
+<line x1="259.6" y1="44.0" x2="259.6" y2="286.0" stroke="#e5e4df" stroke-width="1"/>
+<text x="259.6" y="302.0" text-anchor="middle" class="axis">0.4</text>
+<line x1="328.4" y1="44.0" x2="328.4" y2="286.0" stroke="#e5e4df" stroke-width="1"/>
+<text x="328.4" y="302.0" text-anchor="middle" class="axis">0.6</text>
+<line x1="397.2" y1="44.0" x2="397.2" y2="286.0" stroke="#e5e4df" stroke-width="1"/>
+<text x="397.2" y="302.0" text-anchor="middle" class="axis">0.8</text>
+<line x1="466.0" y1="44.0" x2="466.0" y2="286.0" stroke="#e5e4df" stroke-width="1"/>
+<text x="466.0" y="302.0" text-anchor="middle" class="axis">1.0</text>
+<line x1="122.0" y1="44.0" x2="122.0" y2="286.0" stroke="#c3c2b7" stroke-width="1.2"/>
+<line x1="122.0" y1="286.0" x2="488.0" y2="286.0" stroke="#c3c2b7" stroke-width="1.2"/>
+<text x="294.0" y="322" text-anchor="middle" class="axis">Exact match (fresh split)</text>
+<text x="112.0" y="61.4" text-anchor="end" class="label">Oracle</text>
+<rect x="122.0" y="49.4" width="337.1" height="16" rx="2" fill="#a8a69c"/>
+<text x="466.1" y="61.4" class="val">0.980</text>
+<text x="112.0" y="88.3" text-anchor="end" class="label">32B pipeline</text>
+<rect x="122.0" y="76.3" width="264.2" height="16" rx="2" fill="#a8a69c"/>
+<text x="393.2" y="88.3" class="val">0.768</text>
+<text x="112.0" y="115.2" text-anchor="end" class="label-bold">GRPO</text>
+<rect x="122.0" y="103.2" width="149.3" height="16" rx="2" fill="#2a78d6"/>
+<circle cx="268.9" cy="111.2" r="2.6" fill="#1f1f1e"/>
+<circle cx="274.7" cy="111.2" r="2.6" fill="#1f1f1e"/>
+<circle cx="270.6" cy="111.2" r="2.6" fill="#1f1f1e"/>
+<text x="281.7" y="115.2" class="val-bold">0.434</text>
+<text x="112.0" y="142.1" text-anchor="end" class="label">Offline DPO</text>
+<rect x="122.0" y="130.1" width="144.8" height="16" rx="2" fill="#2a78d6"/>
+<circle cx="265.8" cy="138.1" r="2.6" fill="#1f1f1e"/>
+<circle cx="271.0" cy="138.1" r="2.6" fill="#1f1f1e"/>
+<circle cx="263.0" cy="138.1" r="2.6" fill="#1f1f1e"/>
+<text x="278.0" y="142.1" class="val">0.421</text>
+<text x="112.0" y="169.0" text-anchor="end" class="label">Iterative DPO</text>
+<rect x="122.0" y="157.0" width="143.1" height="16" rx="2" fill="#2a78d6"/>
+<circle cx="268.2" cy="165.0" r="2.6" fill="#1f1f1e"/>
+<circle cx="264.4" cy="165.0" r="2.6" fill="#1f1f1e"/>
+<circle cx="262.7" cy="165.0" r="2.6" fill="#1f1f1e"/>
+<text x="275.2" y="169.0" class="val">0.416</text>
+<text x="112.0" y="195.9" text-anchor="end" class="label">RFT</text>
+<rect x="122.0" y="183.9" width="128.0" height="16" rx="2" fill="#2a78d6"/>
+<circle cx="251.0" cy="191.9" r="2.6" fill="#1f1f1e"/>
+<circle cx="250.7" cy="191.9" r="2.6" fill="#1f1f1e"/>
+<circle cx="248.6" cy="191.9" r="2.6" fill="#1f1f1e"/>
+<text x="258.0" y="195.9" class="val">0.372</text>
+<text x="112.0" y="222.8" text-anchor="end" class="label">Concise prompt</text>
+<rect x="122.0" y="210.8" width="131.8" height="16" rx="2" fill="#a8a69c"/>
+<circle cx="253.9" cy="218.8" r="2.6" fill="#1f1f1e"/>
+<circle cx="253.9" cy="218.8" r="2.6" fill="#1f1f1e"/>
+<circle cx="253.3" cy="218.8" r="2.6" fill="#1f1f1e"/>
+<text x="260.9" y="222.8" class="val">0.383</text>
+<text x="112.0" y="249.7" text-anchor="end" class="label">Untrained</text>
+<rect x="122.0" y="237.7" width="126.6" height="16" rx="2" fill="#a8a69c"/>
+<circle cx="247.8" cy="245.7" r="2.6" fill="#1f1f1e"/>
+<circle cx="248.7" cy="245.7" r="2.6" fill="#1f1f1e"/>
+<circle cx="249.7" cy="245.7" r="2.6" fill="#1f1f1e"/>
+<text x="256.7" y="249.7" class="val">0.368</text>
+<text x="112.0" y="276.6" text-anchor="end" class="label">No memory</text>
+<rect x="122.0" y="264.6" width="43.7" height="16" rx="2" fill="#a8a69c"/>
+<text x="172.7" y="276.6" class="val">0.127</text>
+<text x="615.0" y="25" class="title">Difference vs. concise prompt</text>
+<line x1="631.5" y1="44.0" x2="631.5" y2="286.0" stroke="#e5e4df" stroke-width="1"/>
+<text x="631.5" y="302.0" text-anchor="middle" class="axis">-0.04</text>
+<line x1="697.4" y1="44.0" x2="697.4" y2="286.0" stroke="#1f1f1e" stroke-width="1.2"/>
+<text x="697.4" y="302.0" text-anchor="middle" class="axis">0</text>
+<line x1="763.4" y1="44.0" x2="763.4" y2="286.0" stroke="#e5e4df" stroke-width="1"/>
+<text x="763.4" y="302.0" text-anchor="middle" class="axis">+0.04</text>
+<line x1="829.3" y1="44.0" x2="829.3" y2="286.0" stroke="#e5e4df" stroke-width="1"/>
+<text x="829.3" y="302.0" text-anchor="middle" class="axis">+0.08</text>
+<line x1="615.0" y1="44.0" x2="615.0" y2="286.0" stroke="#c3c2b7" stroke-width="1.2"/>
+<line x1="615.0" y1="286.0" x2="920.0" y2="286.0" stroke="#c3c2b7" stroke-width="1.2"/>
+<text x="767.5" y="322" text-anchor="middle" class="axis">Δ EM vs. concise prompt (95% CI)</text>
+<text x="605.0" y="72.2" text-anchor="end" class="label-bold">GRPO</text>
+<line x1="746.9" y1="68.2" x2="820.4" y2="68.2" stroke="#2a78d6" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="782.7" cy="68.2" r="4.5" fill="#2a78d6"/>
+<text x="827.4" y="72.2" class="val-bold">+0.052 [+0.030, +0.075]</text>
+<text x="605.0" y="120.6" text-anchor="end" class="label">Offline DPO</text>
+<line x1="722.0" y1="116.6" x2="796.5" y2="116.6" stroke="#2a78d6" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="759.9" cy="116.6" r="4.5" fill="#2a78d6"/>
+<text x="803.5" y="120.6" class="val">+0.038 [+0.015, +0.060]</text>
+<text x="605.0" y="169.0" text-anchor="end" class="label">Iterative DPO</text>
+<line x1="720.0" y1="165.0" x2="785.8" y2="165.0" stroke="#2a78d6" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="752.3" cy="165.0" r="4.5" fill="#2a78d6"/>
+<text x="792.8" y="169.0" class="val">+0.033 [+0.014, +0.054]</text>
+<text x="605.0" y="217.4" text-anchor="end" class="label">RFT</text>
+<line x1="650.4" y1="213.4" x2="709.8" y2="213.4" stroke="#8e8c84" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="679.8" cy="213.4" r="4.5" fill="#8e8c84"/>
+<text x="716.8" y="217.4" class="val">-0.011 [-0.029, +0.007]</text>
+<text x="605.0" y="265.8" text-anchor="end" class="label">Untrained</text>
+<line x1="640.9" y1="261.8" x2="706.7" y2="261.8" stroke="#8e8c84" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="673.9" cy="261.8" r="4.5" fill="#8e8c84"/>
+<text x="713.7" y="265.8" class="val">-0.014 [-0.034, +0.006]</text>
+</svg>

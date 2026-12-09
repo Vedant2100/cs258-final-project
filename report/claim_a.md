@@ -12,7 +12,7 @@ Trained models did not learn to write shorter notes. GRPO emits about 238 raw to
 
 ## Effect of the memory limit (budget sweep)
 
-Next, we evaluated the trained models without retraining at 512 and 1,024 tokens (Fig. 3), plus a broader sweep from 80 to 1,280 tokens. Given more room, the base untrained model gains roughly 0.07 EM (reaching 0.438–0.440) and catches up: at 512 and 1,024 tokens, GRPO no longer beats the untrained model significantly under either Qwen3-4B or Phi-3.5-mini. Against the concise prompt, GRPO keeps a smaller lead at wider budgets simply because that prompt asks the model to stay brief.
+Next, we evaluated the trained models without retraining at 512 and 1,024 tokens (Fig. 3), plus a broader sweep from 80 to 1,280 tokens. Given more room, the base untrained model gains roughly 0.07 EM (reaching 0.437–0.439) and catches up: at 512 and 1,024 tokens, GRPO no longer beats the untrained model significantly under either Qwen3-4B or Phi-3.5-mini. Against the concise prompt, GRPO keeps a smaller lead at wider budgets simply because that prompt asks the model to stay brief.
 
 Wider budgets also exposed a repetition bug in plain GRPO. Once the cutoff opens up, two of its three seeds duplicate 45–59% of their lines at 320 tokens and 66–80% at 1,024 tokens (the third seed stays at 7.5%). Those loops went unnoticed at 160 tokens because the cutoff stripped them off, and at 1,024 tokens they drag GRPO's density down to 0.85 correct values per 100 stored tokens, compared to 2.0–2.1 for DPO.
 

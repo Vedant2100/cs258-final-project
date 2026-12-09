@@ -15,10 +15,10 @@ import json
 from pathlib import Path
 
 COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
-PANELS = [("reward_std", "within-group reward spread (sd)"), ("mean_completion_tokens", "raw memory length (tokens)"),
-          ("frac_truncated", "fraction of sessions truncated"), ("frac_tokens_discarded", "fraction of tokens discarded"),
-          ("frac_zero_adv_groups", "fraction of zero-advantage groups"),
-          ("frac_questions_penalized", "penalized questions (stale-penalty run)")]
+PANELS = [("reward_std", "Batch reward spread (sd)"), ("mean_completion_tokens", "Raw memory length (tokens)"),
+          ("frac_truncated", "Fraction of sessions truncated"), ("frac_tokens_discarded", "Fraction of tokens discarded"),
+          ("frac_zero_adv_groups", "Fraction of zero-advantage groups"),
+          ("frac_questions_penalized", "Penalized questions (stale-penalty)")]
 
 
 def smooth(v, w):
@@ -42,10 +42,9 @@ def main():
     for spec in a.run:
         label, path = spec.split("=", 1)
         runs.append((label, [json.loads(l) for l in open(path)]))
-    fig, axes = plt.subplots(2, 3, figsize=(13, 7), facecolor="#fcfcfb")
+    fig, axes = plt.subplots(2, 3, figsize=(12, 6.2), facecolor="#ffffff")
     for ax, (key, title) in zip(axes.flat, PANELS):
-        ax.set_facecolor("#fcfcfb")
-        ends = []
+        ax.set_facecolor("#ffffff")
         seen = {}
         for label, rows in runs:
             dashed = "penalty" in label
@@ -57,15 +56,6 @@ def main():
             xs, ys = zip(*pts)
             ys = smooth(list(ys), a.smooth)
             ax.plot(xs, ys, color=color, lw=2, ls="--" if dashed else "-", label=label)
-            ends.append([ys[-1], xs[-1], label])
-        lo, hi = ax.get_ylim()
-        gap = (hi - lo) * 0.06
-        ends.sort()
-        for i in range(1, len(ends)):
-            ends[i][0] = max(ends[i][0], ends[i - 1][0] + gap)
-        for y, x, label in ends:
-            ax.annotate(label, (x, y), xytext=(4, 0), textcoords="offset points", fontsize=7, color="#3d3d3a",
-                        va="center", annotation_clip=False)
         ax.set_title(title, fontsize=10, color="#1f1f1e", loc="left")
         ax.set_xlabel("step", fontsize=8, color="#5e5d59")
         ax.tick_params(labelsize=8, colors="#5e5d59")
@@ -74,11 +64,9 @@ def main():
             ax.spines[s].set_visible(False)
         for s in ("left", "bottom"):
             ax.spines[s].set_color("#c3c2b7")
-        ax.set_xlim(right=ax.get_xlim()[1] * 1.12)
     handles, labels = axes.flat[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.955), ncol=len(labels), frameon=False, fontsize=9)
-    fig.suptitle(f"GRPO 3e-5 training health (moving average over {a.smooth} steps)", y=0.995, fontsize=11, color="#1f1f1e")
-    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.99), ncol=len(labels), frameon=False, fontsize=9)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     a.out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(a.out, dpi=150)
     print(a.out)
