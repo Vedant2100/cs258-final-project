@@ -23,7 +23,7 @@ configs:
 
 # StaleStream v4
 
-StaleStream is a synthetic benchmark and training environment for memory writers. A writer reads a stream of sessions one at a time and keeps a memory of at most 160 tokens. At each session it sees only its previous memory and the new session. After the last session, a frozen reader answers eight questions from the memory alone. The reward for an episode is the reader's exact-match accuracy over the eight questions, with value aliases.
+StaleStream is a synthetic benchmark and training environment for memory managers. A manager reads a stream of sessions one at a time and keeps a memory of at most 160 tokens. At each session it sees only its previous memory and the new session. After the last session, a separate, fixed QA model answers eight questions from the memory alone. The reward for an episode is the QA model's exact-match accuracy over the eight questions, with value aliases.
 
 ## Splits
 
@@ -41,7 +41,7 @@ All results in the accompanying report use `test_fresh`, which no model or promp
 - `episode_id`: string.
 - `sessions`: list of sessions, each a list of lines. A session opens with its date line and holds about 12 statements: dated claims attributed to named sources, plus unrelated chatter lines.
 - `questions`: the eight questions asked after the last session.
-- `answers`: the gold answers. The abstention question's answer is `unknown`.
+- `answers`: the expected answers. The abstention question's answer is `unknown`.
 - `categories`: one per question. Each episode has five `conflict` questions, one `stable`, one `multihop` and one `abstain`.
 
 `value_aliases.json` maps each answer value to the surface forms that count as correct.
