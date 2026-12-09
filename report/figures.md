@@ -2,7 +2,7 @@
 
 <!-- Note: caps.py reads Figure 1..5 below into \capone..\capfive, which appear as Figs. 2, 3, 5, 4, and 9 in report/ieee/main.tex. -->
 
-**Figure 1** (`figures/main_em.png`). Left: overall exact match on 300 fresh test episodes with the fixed Qwen3-4B QA model (bars show 3-seed means for trained models and 3-run means for prompted baselines and the 32B pipeline with no memory limit; dots show individual seeds or runs; oracle and no memory are single runs). Right: difference from the brevity prompt (`fit_terse`, 0.383) with two-level 95% bootstrap confidence intervals.
+**Figure 1** (`figures/main_em.png`). Left: overall exact match on 300 fresh test episodes with the fixed Qwen3-4B QA model (bars show 3-seed means for trained models and 3-run means for prompted baselines and the 32B pipeline with no memory limit; dots show individual seeds or runs; oracle and no memory are single runs). Right: difference from the concise prompt (`fit_terse`, 0.383) with two-level 95% bootstrap confidence intervals.
 
 **Figure 2** (`figures/per_category.png`). Exact match by question category on the 300 fresh episodes (Qwen3-4B QA model; 3-seed means for trained models, 3-run means for prompted baselines). Each episode contains five conflict questions and one each of stable, multi-hop, and abstain.
 

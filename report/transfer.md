@@ -2,13 +2,13 @@
 
 ## Held-out QA models
 
-We re-scored the saved memories with three held-out QA models from three different families: Phi-3.5-mini [@phi3], Qwen3-32B-AWQ (4-bit quantized) [@qwen3], and Llama-3.1-8B-Instruct [@llama3] (Figure 7 left, Table V). Phi-3.5 outputs an unparseable answer list on 14–19% of episodes, so its column is restricted to episodes parsed across every compared method.
+We re-scored the saved memories with three held-out QA models from three different families: Phi-3.5-mini [@phi3], Qwen3-32B-AWQ (4-bit quantized) [@qwen3], and Llama-3.1-8B-Instruct [@llama3] (Fig. 7 left, Table V). Phi-3.5 outputs an unparseable answer list on 14–19% of episodes, so its column is restricted to episodes parsed across every compared method.
 
 GRPO beats `fit_terse` under all four QA models (+0.044 to +0.064). Offline DPO and iterative DPO hold under Qwen3-32B and Llama-3.1-8B, then lose significance under Phi-3.5. Only Qwen3-32B separates GRPO significantly from both DPO variants; on Qwen3-4B and Llama-3.1-8B they remain within noise.
 
 ## Larger prompted memory managers
 
-We also ran untrained Qwen3 models at 0.6B, 4B, and 8B parameters (three runs each) using the same `fit_terse` prompt and memory cap (Figure 7 right, Table VI). Scaling the untrained model helps on conflicts: prompted 8B reaches 0.307 on conflict questions, matching trained 1.7B GRPO at 0.304 (+0.003, not significant). Overall, trained 1.7B GRPO still stays 4.9 points ahead of prompted 8B (0.434 vs. 0.385). Larger untrained models show the same retention-staleness tradeoff, with stale-only share rising from 0.19 at 0.6B to 0.36 at 8B.
+We also ran untrained Qwen3 models at 0.6B, 4B, and 8B parameters (three runs each) using the same `fit_terse` prompt and memory cap (Fig. 7 right, Table VI). Scaling the untrained model helps on conflicts: prompted 8B reaches 0.307 on conflict questions, matching trained 1.7B GRPO at 0.304 (+0.003, not significant). Overall, trained 1.7B GRPO still stays 0.049 EM ahead of prompted 8B (0.434 vs. 0.385). Larger untrained models show the same retention-staleness tradeoff, with stale-only share rising from 0.19 at 0.6B to 0.36 at 8B.
 
 ## Longer multi-session streams
 
@@ -16,7 +16,7 @@ Without retraining, we evaluated the 2-session models on episodes of 8, 12, and 
 
 ## Zero-shot transfer to external benchmarks
 
-We tested all trained models without retraining on four external benchmarks covering long fact lists, real multi-session dialogue, and memory poisoning (Figure 8, Table VI). None of our in-benchmark gains carry over.
+We tested all trained models without retraining on four external benchmarks covering long fact lists, real multi-session dialogue, and memory poisoning (Fig. 8, Table VI). None of our in-benchmark gains carry over.
 
 On FactConsolidation (MemoryAgentBench) [@memoryagentbench], compressing the 6,000-token (455 facts) and 32,000-token (2,310 facts) lists into our short memory puts every model at the no-memory floor: 0.02–0.06 EM on unseen subjects (entities excluded from our training split), versus 0.300 with the full list in context. On a smaller 42-fact slice, offline DPO (+0.090) and iterative DPO (+0.119) beat the untrained model on unseen subjects, whereas GRPO (+0.076) is not significant once the untrained baseline is run three times. FactConsolidation uses arrival order as recency and does not test date reasoning.
 

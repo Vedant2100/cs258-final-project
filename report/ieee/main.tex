@@ -81,14 +81,14 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{readers_and_size.pdf}
-\caption{Left: gain over the brevity prompt (\texttt{fit\_terse}) across the training QA model and three held-out QA models from three families (two-level 95\% CIs). Right: untrained Qwen3 models from 0.6B to 8B using the same brevity prompt compared against trained 1.7B GRPO on overall and conflict EM.}
+\caption{Left: gain over the concise prompt (\texttt{fit\_terse}) across the training QA model and three held-out QA models from three families (two-level 95\% CIs). Right: untrained Qwen3 models from 0.6B to 8B using the same concise prompt compared against trained 1.7B GRPO on overall and conflict EM.}
 \label{fig:readers_size}
 \end{figure*}
 \input{tables/heldout_readers.tex}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.94\textwidth]{transfer_benchmarks.pdf}
-\caption{Zero-shot transfer of the 160-token memory managers to external benchmarks with the fixed Qwen3-4B QA model (dashed line = no-memory floor). Training adds no gain over \texttt{fit\_terse} on FactConsolidation-6k, LongMemEval-500, or LoCoMo.}
+\caption{Zero-shot transfer of the memory managers to external benchmarks with the fixed Qwen3-4B QA model (dashed line = no-memory floor). Training adds no gain over \texttt{fit\_terse} on FactConsolidation-6k, LongMemEval-500, or LoCoMo.}
 \label{fig:transfer}
 \end{figure*}
 \input{tables/external_transfer.tex}
@@ -103,6 +103,13 @@
 \section{Conclusion and Future Directions}
 \input{conclusion.tex}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{grpo_health.png}
+\caption{\capfive}
+\label{fig:health}
+\end{figure*}
+
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
@@ -110,11 +117,5 @@
 \section*{Supplementary Diagnostics}
 \input{gen/claim_a_app.tex}
 \input{gen/staleness_app.tex}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.88\textwidth]{grpo_health.png}
-\caption{\capfive}
-\label{fig:health}
-\end{figure*}
 
 \end{document}

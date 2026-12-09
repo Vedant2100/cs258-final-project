@@ -7,14 +7,14 @@
 \toprule
 \textbf{Method / Component} & \textbf{Configuration} & \textbf{Role and details} \\
 \midrule
-Task \& splits & 2,000 train (2 sess), 300 val, 300 test, 300 fresh (3--4 sess, $\approx$12 lines/sess) & MQuAKE edited facts, paraphrased; 37\% late-arriving stale claims; 1 unreliable source; 8 Qs/ep.\ (5 conflict, 1 stable, 1 multi-hop, 1 abstain); cut at 160 tok. \\
+Task \& splits & 2,000 train (2 sessions), 300 validation, 300 test, 300 fresh (3--4 sessions, $\approx$12 lines/session) & MQuAKE edited facts, paraphrased; 37\% late-arriving stale claims; 1 unreliable source; 8 questions/episode (5 conflict, 1 stable, 1 multi-hop, 1 abstain); cut at 160 tokens. \\
 \midrule
 \textbf{GRPO} & On-policy, 8 rollouts/ep., 4 ep./step, 300 steps, lr $3{\times}10^{-5}$, no KL & Primary RL method; reward = fixed Qwen3-4B QA model exact match (EM). \\
 \textbf{Offline DPO} & Pool of 9,600 base rollouts, pairs $\Delta\text{EM}\ge 3/8$, $\beta{=}0.1$, 3 epochs, lr $5{\times}10^{-5}$ & Offline preference baseline on the same scored-sample budget. \\
 \textbf{Iterative DPO} & 3 rounds $\times$ 200 ep., fresh pool per round, $\beta{=}0.1$, lr $5{\times}10^{-5}$ & On-policy preference baseline testing whether DPO's gap is offline drift. \\
 \textbf{RFT} & SFT on best rollout above episode mean, 2 epochs, lr $1{\times}10^{-4}$ & Simple positive-only rejection-sampling fine-tuning baseline. \\
 \midrule
-\texttt{untrained} / \texttt{fit\_terse} & Base Qwen3-1.7B prompt / + brevity prompt (3 runs each) & \texttt{fit\_terse} (EM 0.383) is the main bar for ``gain beyond format''. \\
+\texttt{untrained} / \texttt{fit\_terse} & Base Qwen3-1.7B prompt / + concise prompt (3 runs each) & \texttt{fit\_terse} (EM 0.383) is the main bar for ``gain beyond format''. \\
 Extraction pipelines & Qwen3-1.7B / 4B / 32B extractor + deterministic resolver (3 runs) & Full claim list with no token limit (0.768) vs.\ 160-token variants. \\
 \bottomrule
 \end{tabular}
