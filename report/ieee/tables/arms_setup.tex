@@ -2,22 +2,22 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{5pt}
-\caption{Training methods and baselines (all trained methods use Qwen3-1.7B + rank-16 LoRA across 3 seeds on 9,600 QA-scored memories per seed; prompted baselines and pipelines use 3 runs each).}
+\caption{Training methods and baselines (all trained methods use Qwen3-1.7B + LoRA $r{=}16$, $\alpha{=}32$ across 3 seeds on 9,600 QA-scored memories per seed, rollout cap 256 tokens; prompted baselines and pipelines use 3 runs each).}
 \label{tab:setup}
 \begin{tabular}{@{}lllcl@{}}
 \toprule
 \textbf{Method} & \textbf{Type} & \textbf{Rollout / Run Budget} & \textbf{LR} & \textbf{Key Setting / Objective} \\
 \midrule
-\textbf{GRPO} & On-policy RL & 8 rollouts/ep., 4 ep./step, 300 steps & $3{\times}10^{-5}$ & Group-normalized EM (Eq.~\ref{eq:grpo}), $\beta_{\text{KL}}{=}0$ \\
-\textbf{Offline DPO} & Offline preference & 9,600 base rollouts, 3 epochs & $5{\times}10^{-5}$ & Pairs $\Delta\text{EM}\ge 3/8$, $\beta{=}0.1$ (Eq.~\ref{eq:dpo}) \\
-\textbf{Iterative DPO} & On-policy preference & 3 rounds $\times$ 200 ep., resampled & $5{\times}10^{-5}$ & Round-wise DPO, $\beta{=}0.1$ (Eq.~\ref{eq:dpo}) \\
+\textbf{GRPO} & On-policy RL & 8 rollouts/ep., 4 ep./step, 300 steps & $3{\times}10^{-5}$ & Group-normalized EM (Eq.~(\ref{eq:grpo})), $\beta_{\text{KL}}{=}0$ \\
+\textbf{Offline DPO} & Offline preference & 9,600 base rollouts (600 ep.), 3 epochs & $5{\times}10^{-5}$ & Pairs $\Delta\text{EM}\ge 3/8$, $\beta{=}0.1$ (Eq.~(\ref{eq:dpo})) \\
+\textbf{Iterative DPO} & On-policy preference & 3 rounds $\times$ 200 ep., 1 epoch/round & $5{\times}10^{-5}$ & Resampled per round, $\beta{=}0.1$ (Eq.~(\ref{eq:dpo})) \\
 \textbf{RFT} & Supervised (SFT) & 9,600 base rollouts, 2 epochs & $1{\times}10^{-4}$ & Best rollout per episode above group mean \\
 \midrule
 \texttt{untrained} / \texttt{fit\_terse} & Prompted 1.7B & 3 runs each (greedy decoding) & -- & Base prompt / concise prompt (0.383 ref.) \\
-Extraction pipelines & JSON + Python rules & 3 runs each (1.7B, 4B, 32B) & -- & Unlimited claim list (0.768) vs.\ 160-token cap \\
+Extraction pipelines & JSON + Python rules & 3 runs each (1.7B, 32B) & -- & Unlimited claim list (0.768) vs.\ 160-token cap \\
 \bottomrule
 \end{tabular}
 \vspace{2pt}
 \par\raggedright\scriptsize
-\emph{Task splits:} 2,000 train (2 sessions), 300 validation, 300 test, and 300 fresh (3--4 sessions, $\approx$12 statements/session; 8 questions/episode: 5 conflict, 1 stable, 1 multi-hop, 1 abstain; memory cut at 160 tokens).
+\emph{Task splits:} 2,000 train (2 sessions), 300 validation, 300 dev-test, and 300 untouched fresh episodes (3--4 sessions, $\approx$12 statements/session; 8 questions/episode: 5 conflict, 1 stable, 1 multi-hop, 1 abstain; memory cut at 160 tokens).
 \end{table*}

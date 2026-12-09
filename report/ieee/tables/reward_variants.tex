@@ -2,7 +2,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.6pt}
-\caption{Plain GRPO and five modified rewards on fresh episodes (3-seed means under Qwen3-4B and parsed Phi-3.5 QA models). None raises accuracy among conflict questions the QA model actually answers (rather than replying ``unknown'').}
+\caption{Plain GRPO and five modified rewards on fresh episodes (3-seed means under Qwen3-4B and parsed Phi-3.5 QA models). Outcome summarizes the conflict-resolution pass/fail criterion; no variant raises accuracy among conflict questions the QA model actually answers (rather than replying ``unknown'').}
 \label{tab:reward_variants}
 \begin{tabular}{@{}llccccc@{}}
 \toprule
@@ -11,8 +11,8 @@
 Plain GRPO ($\lambda{=}0$) & Reference & -- & -- & 0.353 & 0.225 & 0.393 \\
 Stale penalty $\lambda{=}0.25$ & No consistent effect & $-$0.011 [$-$0.029, +0.007] & $-$0.003 [$-$0.025, +0.018] & 0.350 & 0.257 & 0.387 \\
 Stale penalty $\lambda{=}0.5$ & No consistent effect & $-$0.016 [$-$0.039, +0.010] & $-$0.044 [$-$0.073, $-$0.016] & 0.322 & 0.292 & 0.400 \\
-Stale penalty $\lambda{=}1.0$ & Caution (abstention) & $-$0.155 (mean 0.279) & $-$0.146 [$-$0.230, $-$0.069] & 0.163 & 0.605 & 0.388 \\
-``Unknown'' credit $+0.25$ & No consistent effect & $-$0.034 [$-$0.063, $-$0.004] & $-$0.041 [$-$0.070, $-$0.009] & 0.314 & 0.314 & 0.383 \\
+Stale penalty $\lambda{=}1.0$ & Caution (abstention) & $-$0.155 (seeds 0.181--0.378) & $-$0.146 [$-$0.230, $-$0.069] & 0.163 & 0.605 & 0.388 \\
+``Unknown'' credit $+0.25$ & Lower EM; no conflict gain & $-$0.034 [$-$0.063, $-$0.004] & $-$0.041 [$-$0.070, $-$0.009] & 0.314 & 0.314 & 0.383 \\
 Repetition penalty $0.5$ & Loops removed, no EM cost & $-$0.002 [$-$0.022, +0.017] & $-$0.004 [$-$0.032, +0.025] & 0.376 & 0.177 & 0.392 \\
 \bottomrule
 \end{tabular}

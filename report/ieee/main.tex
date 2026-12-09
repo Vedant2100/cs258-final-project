@@ -12,6 +12,11 @@
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../../figures/v12/}{../../figures/}}
 \input{gen/caps.tex}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
 \begin{document}
 
 \title{Training a Small Model to Maintain\\Memory When Facts Change}
@@ -43,14 +48,14 @@
 \subsection{Main Results and Memory Budget}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.94\textwidth]{main_em.png}
+\includegraphics[width=0.88\textwidth]{main_em.png}
 \caption{\capone}
 \label{fig:main}
 \end{figure*}
 \input{tables/main_results.tex}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{budget_sweep.png}
+\includegraphics[width=0.96\columnwidth]{budget_sweep.png}
 \caption{\capfour}
 \label{fig:budget}
 \end{figure}
@@ -59,14 +64,14 @@
 \subsection{Staleness and Conflict-Resolution Interventions}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{stale_split.png}
+\includegraphics[width=0.86\textwidth]{stale_split.png}
 \caption{\capthree}
 \label{fig:stale}
 \end{figure*}
 \input{tables/staleness_ops.tex}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{reward_variants.pdf}
+\includegraphics[width=0.86\textwidth]{reward_variants.pdf}
 \caption{Plain GRPO and five modified rewards on fresh conflict questions (3-seed means). Left: outdated answers drop only as ``unknown'' responses rise, tracing a single trade-off curve. Right: accuracy among answered conflict questions stays flat at 0.38--0.40 across every variant.}
 \label{fig:rewards}
 \end{figure*}
@@ -76,14 +81,14 @@
 \subsection{Generalization and External Transfer}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{readers_and_size.pdf}
+\includegraphics[width=0.86\textwidth]{readers_and_size.pdf}
 \caption{Left: gain over the concise prompt (\texttt{fit\_terse}) across the training QA model and three held-out QA models from three families (two-level 95\% CIs). Right: untrained Qwen3 models from 0.6B to 8B using the same concise prompt compared against trained 1.7B GRPO on overall and conflict EM.}
 \label{fig:readers_size}
 \end{figure*}
 \input{tables/heldout_readers.tex}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.94\textwidth]{transfer_benchmarks.pdf}
+\includegraphics[width=0.88\textwidth]{transfer_benchmarks.pdf}
 \caption{Zero-shot transfer of the memory managers to external benchmarks with the fixed Qwen3-4B QA model (dashed line = no-memory floor). Training adds no gain over \texttt{fit\_terse} on FactConsolidation-6k, LongMemEval-500, or LoCoMo.}
 \label{fig:transfer}
 \end{figure*}
@@ -98,7 +103,7 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.84\textwidth]{grpo_health.png}
+\includegraphics[width=0.68\textwidth]{grpo_health.png}
 \caption{\capfive}
 \label{fig:health}
 \end{figure*}

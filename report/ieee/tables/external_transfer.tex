@@ -4,22 +4,22 @@
 \setlength{\tabcolsep}{2.2pt}
 \caption{Longer multi-session streams, larger untrained models using the concise prompt, and zero-shot external benchmarks (fixed Qwen3-4B QA model, 160-token memory unless noted; 3 seeds for trained models, 3 runs for prompted baselines; n.s.\ = not statistically significant, 95\% CI includes 0).}
 \label{tab:transfer_summary}
-\begin{tabular}{@{}llcccccp{0.24\textwidth}@{}}
+\begin{tabular}{@{}llccccc>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
 \toprule
 \textbf{Evaluation} & \textbf{Metric} & \textbf{No memory} & \textbf{Untrained} & \textbf{\texttt{fit\_terse}} & \textbf{GRPO} & \textbf{DPO / iterDPO} & \textbf{Full context / Key finding} \\
 \midrule
 8-session streams & EM & -- & -- & 0.285 & \textbf{0.346} & 0.325 / -- & GRPO +0.061 [+0.043, +0.079] vs.\ \texttt{fit\_terse} \\
 12-session streams & EM & -- & -- & 0.263 & \textbf{0.323} & 0.290 / -- & GRPO +0.060 [+0.042, +0.078] vs.\ \texttt{fit\_terse} \\
-20-session streams & EM & -- & -- & 0.226 & \textbf{0.291} & 0.250 / -- & GRPO +0.065; beats cut oracle (0.235) \\
+20-session streams & EM & -- & -- & 0.226 & \textbf{0.291} & 0.250 / -- & GRPO +0.065 [+0.048, +0.082]; beats truncated oracle (0.235) \\
 \midrule
 Prompted 0.6B / 4B / 8B & Overall EM & -- & -- & 0.285 / 0.378 / 0.385 & \textbf{0.434} (1.7B) & -- & 1.7B GRPO beats 8B (+0.049) \\
 Prompted 0.6B / 4B / 8B & Conflict EM & -- & -- & 0.179 / 0.270 / 0.307 & 0.304 (1.7B) & -- & 8B matches 1.7B GRPO (+0.003) \\
 \midrule
 FactConsolidation-6k & Unseen EM & 0.014 & 0.043 & 0.043 & 0.024 & 0.057 / 0.029 & Full context 0.300; all at floor \\
-FactConsolidation 42-fact & Unseen EM & -- & 0.143 & -- & 0.219 (n.s.) & 0.233 / 0.262 & DPO +0.090, iterDPO +0.119; GRPO n.s. \\
+FactConsolidation 42-fact & Unseen EM & -- & 0.143 & -- & 0.219 (n.s.) & 0.233 / 0.262 & DPO +0.090, iterDPO +0.119 vs.\ untrained; GRPO n.s. \\
 LongMemEval-500 (oracle) & 32B judge & 0.060 & 0.122 & 0.139 & 0.143 & 0.139 / 0.145 & Full context 0.458; GRPO vs.\ \texttt{fit\_terse} +0.003 \\
 LoCoMo (1,986 questions) & Official F1 & 0.236 & 0.257 & 0.257 & 0.256 & 0.262 / 0.264 & Full context 0.331; basic facts $<$ no memory \\
-MemPoison (277 fact cases) & Poison rate ($\downarrow$) & -- & 0.686 & 0.594 & 0.512 (n.s.) & 0.590 / 0.558 & Clean 0.721 (\texttt{fit\_terse}) vs.\ 0.56--0.66 trained \\
+MemPoison (277 fact cases) & Poison rate ($\downarrow$) & -- & 0.686 & 0.594 & 0.512 & 0.590 / 0.558 & All vs.\ \texttt{fit\_terse} n.s.; clean 0.721 vs.\ 0.56--0.66 trained \\
 \bottomrule
 \end{tabular}
 \end{table*}

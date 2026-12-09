@@ -1,5 +1,5 @@
-\subsubsection{Objectives and Reward Formulation}
-Let $\tau = \{(M_{t-1}, S_t, y_t)\}_{t=1}^{T}$ be an episode trajectory, where each output $y_t \sim \pi_\theta(\cdot \mid M_{t-1}, S_t)$ is cut to $M_t$ ($\le 160$ tokens) and the fixed QA model answers eight questions from $M_T$. The episode reward is
+\subsubsection{POMDP Formulation and Training Objectives}
+We cast multi-session memory management as a finite-horizon, undiscounted ($\gamma{=}1$) partially observable Markov decision process (POMDP). Starting from an empty memory $M_0 = \emptyset$, at session $t \in \{1,\dots,T\}$ ($T{=}2$ in training, $T \in \{3,4\}$ in evaluation) the policy observes $(M_{t-1}, S_t)$, where $S_t$ is the current session's statements, and emits raw text $y_t \sim \pi_\theta(\cdot \mid M_{t-1}, S_t)$ (capped at 256 generated tokens). A deterministic transition truncates the output to $M_t = \text{trunc}_{160}(y_t)$ and discards $S_t$. After session $T$, the fixed QA model predicts eight answers $\hat{a}_{1:8}$ from $M_T$ alone, compared against ground-truth answers $a_{1:8}$ via indicator $\mathbb{I}[\hat{a}_q = a_q]$ (Fig.~\ref{fig:task}). For trajectory $\tau = \{(M_{t-1}, S_t, y_t)\}_{t=1}^{T}$, the sparse terminal reward is
 \begin{equation}
 R(\tau) = \frac{1}{8}\sum_{q=1}^{8} r_q,\;
 r_q = \begin{cases}
@@ -9,19 +9,21 @@ r_q = \begin{cases}
 \end{cases}
 \label{eq:reward}
 \end{equation}
-with $\lambda = 0$ for plain exact match and $\lambda \in \{0.25, 0.5, 1.0\}$ for stale-penalized GRPO. The ``unknown''-credit variant sets $r_q = +0.25$ when $\hat{a}_q = \text{``unknown''}$ on a conflict question, and the repetition-penalty variant subtracts $0.5\,\bar{f}_{\text{dup}}(\tau)$, where $\bar{f}_{\text{dup}}$ is the mean duplicate-line share across sessions.
+with $\lambda = 0$ for plain exact match and $\lambda \in \{0.25, 0.5, 1.0\}$ for stale-penalized GRPO. The ``unknown''-credit variant sets $r_q = +0.25$ when $\hat{a}_q = \text{``unknown''}$ on a conflict question, and the repetition-penalty variant subtracts $0.5\,\bar{f}_{\text{dup}}(\tau)$, where $\bar{f}_{\text{dup}}$ is the mean duplicate-line share measured on the raw outputs $y_t$ (before truncation).
 
-For GRPO, we sample $G = 8$ trajectories $\{\tau_i\}_{i=1}^{G}$ on-policy per episode, normalize rewards via $\hat{A}_i = (R(\tau_i) - \bar{R}) / (\sigma_R + 10^{-4})$, and take one on-policy gradient step per batch (no clipping, $\beta_{\text{KL}} = 0$), applying $\hat{A}_i$ to every session rewrite:
+For GRPO, we sample $G = 8$ trajectories $\{\tau_i\}_{i=1}^{G}$ on-policy per episode (temperature $1.0$), normalize returns within the group via $\hat{A}_i = (R(\tau_i) - \bar{R}) / (\sigma_R + 10^{-4})$ (where $\bar{R}$ and $\sigma_R$ are the group mean and standard deviation; tied groups yield $\hat{A}_i = 0$), and take one gradient step per batch (no clipping, $\beta_{\text{KL}} = 0$). One scalar advantage $\hat{A}_i$ is broadcast across all $T$ rewrites (trajectory-level credit assignment), and the log-probability loss is masked to the first 160 completion tokens $\tilde{y}_{i,t} = \text{trunc}_{160}(y_{i,t})$:
 \begin{equation}
-\nabla_\theta J_{\text{GRPO}} = \frac{1}{G}\sum_{i=1}^{G} \hat{A}_i \sum_{t=1}^{T} \nabla_\theta \log \pi_\theta(y_{i,t} \mid M_{i,t-1}, S_t).
+\nabla_\theta J_{\text{GRPO}} = \frac{1}{G}\sum_{i=1}^{G} \hat{A}_i \sum_{t=1}^{T} \nabla_\theta \log \pi_\theta(\tilde{y}_{i,t} \mid M_{i,t-1}, S_t).
 \label{eq:grpo}
 \end{equation}
-For offline and iterative DPO, pairs $(x, y^+, y^-)$ come from competing rewrites at the same prompt state $x = (M_{t-1}, S_t)$ whenever episode exact match differs by at least $3/8$, minimizing the preference loss with $\beta = 0.1$:
+Masking the gradient at token 160 matches the stored-memory budget during training, leaving generation behavior beyond token 160 unconstrained when the test cap is relaxed.
+
+For offline and iterative DPO, preference pairs $(x, \tilde{y}^+, \tilde{y}^-)$ come from competing 160-token-truncated rewrites at the same prompt state $x = (M_{t-1}, S_t)$ whenever episode exact match differs by at least $3/8$, minimizing the pairwise loss with $\beta = 0.1$:
 \begin{equation}
 \begin{aligned}
-\mathcal{L}_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, y^+, y^-)}\!\Bigl[&\log \sigma\Bigl(\beta \log \frac{\pi_\theta(y^+|x)}{\pi_{\text{ref}}(y^+|x)} \\
-&- \beta \log \frac{\pi_\theta(y^-|x)}{\pi_{\text{ref}}(y^-|x)}\Bigr)\Bigr],
+\mathcal{L}_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, \tilde{y}^+, \tilde{y}^-)}\!\Bigl[&\log \sigma\Bigl(\beta \log \frac{\pi_\theta(\tilde{y}^+|x)}{\pi_{\text{ref}}(\tilde{y}^+|x)} \\
+&- \beta \log \frac{\pi_\theta(\tilde{y}^-|x)}{\pi_{\text{ref}}(\tilde{y}^-|x)}\Bigr)\Bigr],
 \end{aligned}
 \label{eq:dpo}
 \end{equation}
-where $\sigma(\cdot)$ is the logistic sigmoid and $\pi_{\text{ref}}$ is the base Qwen3-1.7B model (or the previous round's policy in iterative DPO).
+where $\sigma(\cdot)$ is the logistic sigmoid and $\pi_{\text{ref}}$ is the base Qwen3-1.7B model (or the previous round's policy in iterative DPO). RFT minimizes the standard supervised cross-entropy $-\mathbb{E}_{(x, \tilde{y}^*)}[\log \pi_\theta(\tilde{y}^* \mid x)]$ on each episode's highest-scoring rollout above the episode mean.

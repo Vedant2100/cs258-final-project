@@ -12,7 +12,7 @@ We also ran untrained Qwen3 models at 0.6B, 4B, and 8B parameters (three runs ea
 
 ## Longer multi-session streams
 
-Without retraining, we evaluated the 2-session models on episodes of 8, 12, and 20 sessions (up to 48 changing facts passing through the same memory cap; Table VI). Every method loses accuracy as streams lengthen, yet GRPO keeps a +0.05 to +0.07 lead over the concise prompt at every length under both Qwen3-4B and Phi-3.5. DPO keeps a smaller lead at 8 and 12 sessions under Qwen3-4B, then loses significance at 20 sessions and at every length under Phi-3.5. At 20 sessions an oracle list no longer fits inside the cap, so GRPO (0.291) beats the truncated oracle (0.235): once everything cannot fit, putting useful facts early beats listing facts in order. GRPO's higher staleness holds with no seed overlap at 8 sessions, then overlaps at 12 and 20 sessions as more facts drop out altogether.
+Without retraining, we evaluated the 2-session models on episodes of 8, 12, and 20 sessions (up to 48 changing facts passing through the same memory cap; Table VI). Every method loses accuracy as streams lengthen, yet GRPO keeps a +0.05 to +0.07 lead over the concise prompt at every length under both Qwen3-4B and Phi-3.5. Offline DPO keeps a smaller lead at 8 and 12 sessions under Qwen3-4B, then loses significance at 20 sessions and at every length under Phi-3.5. At 20 sessions an oracle list no longer fits inside the cap, so GRPO (0.291) beats the truncated oracle (0.235): once everything cannot fit, putting useful facts early beats listing facts in order. GRPO's higher staleness holds with no seed overlap at 8 sessions, then overlaps at 12 and 20 sessions as more facts drop out altogether.
 
 ## Zero-shot transfer to external benchmarks
 
