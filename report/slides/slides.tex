@@ -98,7 +98,7 @@
   \raggedright\vspace{0.18cm}
   \textbf{\color{accent}Research Questions}\\[0.16cm]
   \small
-  If we train a small memory writer only on downstream QA accuracy:
+  If we train a small memory manager only on downstream QA accuracy:
   \begin{enumerate}\setlength\itemsep{0.28em}
     \item Does training beat prompting (In-Context Learning)?
     \item Does online RL beat simpler preference or imitation methods?
@@ -153,7 +153,7 @@
 \begin{frame}{Environment and Reward Loop}
 \centering
 \includegraphics[width=0.98\textwidth,height=0.66\textheight,keepaspectratio]{task_loop.pdf}
-\takeaway{160 tokens is the \textbf{\color{accent}persistent memory cap} (not the context window). \textbf{Keeping the 4B QA reader fixed} forces every point of gain to come from writing better memory.}
+\takeaway{160 tokens is the \textbf{\color{accent}persistent memory cap} (not the context window). Keeping the \textbf{4B QA model (reader)} fixed forces every point of gain to come from the \textbf{1.7B memory manager (writer)}.}
 \end{frame}
 
 % ==================== SLIDE 5: METHODS & PROTOCOL ====================
