@@ -70,12 +70,11 @@
 
 % ==================== SLIDE 1: TITLE ====================
 \begin{frame}[plain]
-\vspace*{2.0cm}
+\vspace*{2.2cm}
 \begin{flushleft}
 {\LARGE\bfseries\color{ink} Training a Small Model to Maintain\\Agent Memory When Facts Change\par}
 \vspace{1.4cm}
-{\normalsize\bfseries Vedant Borkute}\\[0.15cm]
-{\small\color{muted} CS 258 Course Project, December 2026}
+{\normalsize\bfseries Vedant Borkute}
 \end{flushleft}
 \end{frame}
 
@@ -153,26 +152,26 @@
 \begin{frame}{Environment and Reward Loop}
 \centering
 \includegraphics[width=0.98\textwidth,height=0.66\textheight,keepaspectratio]{task_loop.pdf}
-\takeaway{We enforced \textbf{\color{accent}160 tokens as the persistent memory cap} (maximum amount of memory saved) as we cannot allow facts to keep collecting. We also kept the \textbf{QA model (reader)} fixed so that every point of gain has to come from the \textbf{memory manager (writer)}.}
+\takeaway{We enforced \textbf{\color{accent}160 tokens as a memory cap} (maximum amount of memory saved) as we cannot allow facts to keep collecting, which can aid the writer and confound results. We also kept the \textbf{QA model (reader)} fixed so that every point of gain has to come from the \textbf{memory manager (writer)}.}
 \end{frame}
 
 % ==================== SLIDE 5: METHODS & PROTOCOL ====================
 \begin{frame}{Why These Four Methods? An RL Ablation Ladder}
 \begin{columns}[T]
 \column{0.58\textwidth}
-\textbf{Same Qwen3-1.7B writer (LoRA), same QA reward, matched at 9,600 scored memories / seed:}\par
+\textbf{Same writer model, same QA reward, training and eval setup.}\par
 \vspace{0.18cm}
 \footnotesize
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.1cm}@{}}
 \toprule
 \textbf{Method} & \textbf{Mechanism \& why we include it} \\
 \midrule
-\textbf{RFT} & Imitate best rollout $\rightarrow$ tests if positive signal alone works \\
-\textbf{Offline DPO} & Static winner vs.\ loser pairs $\rightarrow$ adds negative contrast (no RL) \\
+\textbf{RFT} & Imitate highest-scoring rollout $\rightarrow$ learns only from winners (no penalties) \\
+\textbf{Offline DPO} & Fixed winner vs.\ loser pairs $\rightarrow$ also penalizes bad memories (no RL) \\
 \textbf{Iterative DPO} & Refresh pairs over 3 rounds $\rightarrow$ fixes offline distribution shift \\
-\textbf{GRPO} & Critic-free online RL $\rightarrow$ full policy-gradient baseline \\
+\textbf{GRPO} & Critic-free online RL $\rightarrow$ updates policy directly from live rollouts \\
 \midrule
-Concise prompt & Untrained 1.7B + brevity instruction picked on validation \\
+Prompting & Untrained 1.7B + brevity instruction picked on validation \\
 Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \bottomrule
 \end{tabular}
@@ -184,7 +183,7 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
   \item \textbf{3 seeds} per trained method; 3 runs per baseline.
   \item \textbf{300 fresh test episodes} untouched by tuning.
   \item \textbf{95\% two-level bootstrap CIs} (seeds + episodes).
-  \item \textbf{3 held-out QA readers:} Phi-3.5, Qwen3-32B, Llama-3.1-8B.
+  \item \textbf{3 held-out QA reader models:} Phi-3.5, Qwen3-32B, Llama-3.1-8B.
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -194,7 +193,7 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \centering
 \includegraphics[width=0.96\textwidth,height=0.64\textheight,keepaspectratio]{main_em.pdf}
 \takeaway{%
-  \textbf{\color{accent}GRPO and both DPO methods beat the concise prompt;} RFT does not improve over prompting, and GRPO vs.\ DPO is within noise.\\
+  \textbf{\color{accent}GRPO and both DPO methods beat prompting,} while RFT shows no gain.\\
   \textbf{32B pipeline:} the bar above has no memory limit. At the same budget, it beats GRPO when storing bare facts, but drops below GRPO once it keeps dates and sources.%
 }
 \end{frame}
@@ -208,18 +207,18 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \column{0.41\textwidth}
 \small
 \begin{itemize}\setlength\itemsep{0.6em}
-  \item \textbf{\color{accent}Stable facts surge (+23 pts)}\\
+  \item \textbf{\color{accent}Stable facts jump (+23 pts)}\\
     GRPO climbs from 68\% to \textbf{92\%}.
   \item \textbf{\color{danger}Changing facts barely move (+4 pts)}\\
     Trained models stay near \textbf{30\%} (oracle is 100\%).
   \item \textbf{Mechanism: front-loading}\\
-    Same raw output length, but \textbf{89--96\%} of right facts now land before the cutoff (vs.\ 80\% untrained).
+    Same raw output length, but \textbf{89--96\%} of correct facts now land before the cutoff (vs.\ 80\% untrained).
 \end{itemize}
 \end{columns}
 \end{frame}
 
 % ==================== SLIDE 8: STALENESS ====================
-\begin{frame}{The Plot Twist: Higher Accuracy Comes With More Stale Memory}
+\begin{frame}{Higher Accuracy Comes With More Stale Memory}
 \centering
 \includegraphics[width=0.97\textwidth,height=0.63\textheight,keepaspectratio]{stale_split.pdf}
 \takeaway{%
@@ -229,12 +228,12 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \end{frame}
 
 % ==================== SLIDE 9: REWARD SHAPING ====================
-\begin{frame}{Can Reward Shaping Fix It? No: Penalties Buy Abstention}
+\begin{frame}{Can Reward Shaping Fix It? Penalties Just Make the Model Abstain}
 \centering
 \includegraphics[width=0.95\textwidth,height=0.62\textheight,keepaspectratio]{reward_variants.pdf}
 \takeaway{%
   \textbf{\color{danger}Reward misspecification:} Stale penalties cut outdated answers only by pushing ``unknown'' up; accuracy on answered conflicts does not improve.\\
-  Explicit \texttt{SET/DEL/NOTE} edits raise staleness (RL avoids \texttt{DEL}). \textbf{\color{ok}Repetition penalty works:} removes loops at zero accuracy cost.%
+  Explicit edit commands (\texttt{SET/DEL/NOTE}) raise staleness because RL avoids deleting. \textbf{\color{ok}Repetition penalty works:} removes duplicate-line loops without hurting accuracy.%
 }
 \end{frame}
 
@@ -250,9 +249,9 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
   \item \textbf{\color{accent}Untrained model catches GRPO}\\
     At 512 and 1,024 tokens (no retraining), the base model closes the gap.
   \item \textbf{Staleness tracks retention}\\
-    Untrained staleness climbs into the trained range once given room.
+    Untrained staleness rises to match trained models once given room.
   \item \textbf{\color{danger}Hidden repetition loops}\\
-    Plain GRPO loops past the cutoff; our repetition penalty fixes it cleanly.
+    Plain GRPO repeats lines past the cutoff; a repetition penalty stops it.
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -278,7 +277,7 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \end{frame}
 
 % ==================== SLIDE 13: CODE STATUS & RESOURCES ====================
-\begin{frame}{Code Status, Known Issues, and Compute}
+\begin{frame}{Code Status, Limitations, and Compute}
 \begin{columns}[T]
 \column{0.50\textwidth}
 \textbf{\color{accent}Compute}
@@ -287,10 +286,10 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
   \item \textbf{$\sim$212 GPU-hours} on two RTX 3090 GPUs.
 \end{itemize}
 \vspace{0.25cm}
-\textbf{Known Issues (Documented \& Controlled)}
+\textbf{Known Limitations}
 \begin{itemize}\setlength\itemsep{0.4em}
-  \item \textbf{Decoding variance:} greedy vLLM + LoRA shows small run-to-run noise (controlled via 3-run baselines and saved-memory re-scoring).
-  \item \textbf{Reader parse failures:} Phi-3.5 occasionally breaks list formatting (controlled via pairwise parsed comparisons).
+  \item \textbf{Decoding variance:} vLLM + LoRA greedy decoding setup shows small run-to-run noise (controlled via 3-run baselines and saved-memory re-scoring).
+  \item \textbf{Reader parse failures:} Phi-3.5 occasionally breaks list formatting (evaluated only on episodes both models parsed).
 \end{itemize}
 
 \column{0.46\textwidth}
@@ -317,9 +316,9 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \small
 \begin{enumerate}\setlength\itemsep{0.55em}
   \item \textbf{\color{accent}Training improves retention.}\\
-    RL and DPO add 3--5 accuracy points under a tight memory cap, generalizing across readers and longer streams.
+    RL and DPO add 3--5 accuracy points under a memory cap, generalizing across readers and longer streams.
   \item \textbf{\color{danger}Retention does not guarantee correctness.}\\
-    Staleness rises with accuracy, conflict resolution stays weak, and stale penalties mostly buy abstention.
+    Staleness rises with accuracy, conflict resolution stays weak, and stale penalties mostly make the model abstain.
   \item \textbf{Better memory-level objectives are needed.}\\
     Outcome-level QA reward cannot distinguish keeping the right fact from keeping everything.
 \end{enumerate}
@@ -371,14 +370,11 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 
 % ==================== SLIDE 16: THANK YOU ====================
 \begin{frame}[plain]
-\vspace*{2.2cm}
+\vspace*{2.6cm}
 \begin{flushleft}
 {\LARGE\bfseries\color{ink} Thank You\par}
 \vspace{0.35cm}
 {\large\color{accent} Questions?\par}
-\vspace{1.4cm}
-{\small\color{muted} Vedant Borkute \quad$\cdot$\quad CS 258, UC Riverside}\\[0.25cm]
-{\footnotesize\color{accent}\href{https://github.com/Vedant2100/cs258-final-project}{GitHub Repo}\quad$\cdot$\quad \href{https://huggingface.co/datasets/Artemis2100/stalestream-v4}{Dataset @ Hugging Face}\quad$\cdot$\quad \href{https://vedant2100.github.io/memory-when-facts-change/}{Write-up \& Slides}}
 \end{flushleft}
 \end{frame}
 
