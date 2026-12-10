@@ -194,7 +194,7 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \centering
 \includegraphics[width=0.96\textwidth,height=0.64\textheight,keepaspectratio]{main_em.pdf}
 \takeaway{%
-  \textbf{\color{accent}GRPO and both DPO methods beat the concise prompt;} positive-only RFT stays flat, and GRPO vs.\ DPO is within noise.\\
+  \textbf{\color{accent}GRPO and both DPO methods beat the concise prompt;} RFT does not improve over prompting, and GRPO vs.\ DPO is within noise.\\
   \textbf{32B pipeline:} the bar above has no memory limit. At the same budget, it beats GRPO when storing bare facts, but drops below GRPO once it keeps dates and sources.%
 }
 \end{frame}
@@ -233,7 +233,7 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \centering
 \includegraphics[width=0.95\textwidth,height=0.62\textheight,keepaspectratio]{reward_variants.pdf}
 \takeaway{%
-  \textbf{\color{danger}Reward misspecification:} Stale penalties cut outdated answers only by pushing ``unknown'' up; accuracy on answered conflicts stays flat.\\
+  \textbf{\color{danger}Reward misspecification:} Stale penalties cut outdated answers only by pushing ``unknown'' up; accuracy on answered conflicts does not improve.\\
   Explicit \texttt{SET/DEL/NOTE} edits raise staleness (RL avoids \texttt{DEL}). \textbf{\color{ok}Repetition penalty works:} removes loops at zero accuracy cost.%
 }
 \end{frame}
