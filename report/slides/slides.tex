@@ -157,7 +157,7 @@
 \end{frame}
 
 % ==================== SLIDE 5: METHODS & PROTOCOL ====================
-\begin{frame}{How We Train the Writer: Four Methods, Same Budget}
+\begin{frame}{Why These Four Methods? An RL Ablation Ladder}
 \begin{columns}[T]
 \column{0.58\textwidth}
 \textbf{Same Qwen3-1.7B writer (LoRA), same QA reward, matched at 9,600 scored memories / seed:}\par
@@ -165,12 +165,12 @@
 \footnotesize
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.0cm}@{}}
 \toprule
-\textbf{Method} & \textbf{Intuition (how it learns from QA score)} \\
+\textbf{Method} & \textbf{Mechanism \& why we include it} \\
 \midrule
-\textbf{RFT} & Imitate the single best try per prompt state ($>$ mean) \\
-\textbf{Offline DPO} & Contrast winning vs.\ losing tries once (fixed pairs) \\
-\textbf{Iterative DPO} & Refresh winning vs.\ losing pairs on-policy (3 rounds) \\
-\textbf{GRPO} & Online RL: sample 8 tries/ep., reinforce above-average tries \\
+\textbf{RFT} & Imitate best try/state $\rightarrow$ tests if positive-only signal is enough \\
+\textbf{Offline DPO} & Static winner vs.\ loser pairs $\rightarrow$ adds negative contrast (no RL) \\
+\textbf{Iterative DPO} & Resample pairs over 3 rounds $\rightarrow$ tests on-policy refresh vs.\ drift \\
+\textbf{GRPO} & Critic-free online RL (8 tries/ep.) $\rightarrow$ full policy-gradient baseline \\
 \midrule
 Concise prompt & Untrained 1.7B + brevity instruction picked on validation \\
 Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ 160 tok) \\
