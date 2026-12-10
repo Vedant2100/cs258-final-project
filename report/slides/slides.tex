@@ -287,7 +287,7 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
   \begin{itemize}\setlength\itemsep{0.4em}
     \item \textbf{Memory-level rewards:} credit keeping the current value when a late stale claim arrives, rather than penalizing final answers.
     \item \textbf{Real dialogue training:} run the same fixed-QA reward loop directly on multi-turn chat transcripts.
-    \item \textbf{Scaling:} longer GRPO runs (1,200 steps), larger trained models (4B/8B), and training directly at 512--1,024 tokens.
+    \item \textbf{Scaling:} training GRPO past 300 steps, larger trained models (4B/8B), and training directly at 512--1,024 tokens.
   \end{itemize}
   \vspace{0.18cm}
 }}

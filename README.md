@@ -4,17 +4,17 @@ CS258 final project, Vedant Borkute.
 
 This project asks whether a small model can learn to keep a useful memory across sessions when the memory is short. A memory manager ("writer", Qwen3-1.7B fine-tuned with a lightweight LoRA adapter) reads one session at a time and rewrites a memory of at most 160 tokens. It never sees earlier sessions again. After the last session, a separate, fixed Qwen3-4B QA model ("reader") answers eight questions from the memory alone, and its exact-match accuracy (EM) is the reward. Facts change over time, an old value can arrive after the new one, and one source per episode is unreliable.
 
-The report is `report/pdf/report.pdf`, the slides are `report/pdf/slides.pdf`, and the generated StaleStream v4 splits (`train`, `validation`, `test`, `test_fresh`, plus `value_aliases.json`) are published on Hugging Face at https://huggingface.co/datasets/Artemis2100/stalestream-v4. Every number in the report is in `RESULTS_v4.md`, which also records each correction made after the first results.
+The report is `report/pdf/report.pdf`, the slides are `report/pdf/slides.pdf`, and the generated dataset splits (`train`, `validation`, `test`, `test_fresh`, plus `value_aliases.json`) are published on [Hugging Face](https://huggingface.co/datasets/Artemis2100/stalestream-v4). Every number in the report is in `RESULTS_v4.md`, which also records each correction made after the first results.
 
 ## Main results
 
 All results are on 300 fresh test episodes that no model or prompt selection used. Trained methods have three seeds; the prompted baselines were run three times. Intervals are 95% two-level bootstrap intervals resampling both seeds and episodes.
 
-- In a 160-token memory, GRPO, offline DPO and iterative DPO all score higher than the same untrained model with a brevity prompt (`fit_terse`, EM 0.383): by +0.052 [+0.030, +0.075], +0.038 [+0.015, +0.060] and +0.033 [+0.014, +0.054]. Rejection-sampling fine-tuning stays at 0.372 (−0.011 [−0.029, +0.007]).
+- In a 160-token memory, GRPO, offline DPO and iterative DPO all score higher than the same untrained model with a concise prompt (EM 0.383): by +0.052 [+0.030, +0.075], +0.038 [+0.015, +0.060] and +0.033 [+0.014, +0.054]. Rejection-sampling fine-tuning stays at 0.372 (−0.011 [−0.029, +0.007]).
 - Most of the gain is in stable facts. Conflict questions improve little, and the trained models keep more outdated values than the prompt.
 - Each reward change we tried for staleness lowered outdated answers by turning them into "unknown" and did not make the model any more accurate when it actually gave an answer instead of saying "unknown".
 - When the memory limit is raised to 512 or 1,024 tokens without retraining, GRPO no longer significantly beats the base untrained model.
-- The trained models do not transfer to LongMemEval or LoCoMo: they are no better than the brevity prompt there, and every memory stays far below the full context.
+- The trained models do not transfer to LongMemEval or LoCoMo: they are no better than the concise prompt there, and every memory stays far below the full context.
 
 ## Layout
 

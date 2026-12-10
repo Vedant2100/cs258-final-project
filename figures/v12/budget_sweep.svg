@@ -94,9 +94,9 @@
 <circle cx="385.7" cy="110.4" r="2.2" fill="#2a78d6" opacity="0.45"/>
 <circle cx="385.7" cy="69.3" r="2.2" fill="#2a78d6" opacity="0.45"/>
 <circle cx="385.7" cy="34.4" r="2.2" fill="#2a78d6" opacity="0.45"/>
-<text x="394.7" y="75.3" class="label-bold" style=\"fill:#2a78d6\">GRPO</text>
-<text x="394.7" y="91.2" class="label" style=\"fill:#a8a69c\">Untrained</text>
-<text x="394.7" y="106.2" class="label" style=\"fill:#1baf7a\">Iterative DPO</text>
-<text x="394.7" y="121.2" class="label" style=\"fill:#eb6834\">Offline DPO</text>
-<text x="394.7" y="136.2" class="label" style=\"fill:#5e5d59\">Concise prompt</text>
+<text x="394.7" y="75.3" class="label-bold" style="fill:#2a78d6">GRPO</text>
+<text x="394.7" y="91.2" class="label" style="fill:#7e7c72">Untrained</text>
+<text x="394.7" y="106.2" class="label" style="fill:#1baf7a">Iterative DPO</text>
+<text x="394.7" y="121.2" class="label" style="fill:#eb6834">Offline DPO</text>
+<text x="394.7" y="136.2" class="label" style="fill:#5e5d59">Concise prompt</text>
 </svg>
