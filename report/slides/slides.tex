@@ -190,12 +190,12 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \end{frame}
 
 % ==================== SLIDE 6: MAIN RESULT ====================
-\begin{frame}{Main Result: Training Adds +3 to +5 Points Under the Cap}
+\begin{frame}{Main Result: Training Adds +3 to +5 Points}
 \centering
 \includegraphics[width=0.96\textwidth,height=0.64\textheight,keepaspectratio]{main_em.pdf}
 \takeaway{%
   \textbf{\color{accent}GRPO and both DPO methods beat the concise prompt;} positive-only RFT stays flat, and GRPO vs.\ DPO is within noise.\\
-  \textbf{Pipelines:} uncapped 32B has no memory limit. Under the cap, 32B plain facts beats GRPO, but adding dates and sources overflows the cap.%
+  \textbf{32B pipeline:} the bar above has no memory limit. At the same budget, it beats GRPO when storing bare facts, but drops below GRPO once it keeps dates and sources.%
 }
 \end{frame}
 
@@ -262,7 +262,7 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \centering
 \includegraphics[width=0.95\textwidth,height=0.62\textheight,keepaspectratio]{readers_and_size.pdf}
 \takeaway{%
-  \textbf{\color{accent}1.\ Four QA readers:} GRPO stays ahead across all four readers (DPO loses significance on Phi-3.5).\\
+  \textbf{\color{accent}1.\ Four QA readers:} GRPO stays ahead on every reader (DPO loses significance on Phi-3.5).\\
   \textbf{\color{accent}2.\ Larger writers:} trained 1.7B beats prompted 8B overall.\quad \textbf{\color{accent}3.\ Longer streams:} lead holds out to 20 sessions.%
 }
 \end{frame}
