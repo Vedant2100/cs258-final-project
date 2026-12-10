@@ -14,6 +14,7 @@
 \definecolor{danger}{HTML}{C4431D}
 \definecolor{ok}{HTML}{1D6B47}
 \definecolor{surface}{HTML}{F5F4EF}
+\definecolor{surfaceblue}{HTML}{EEF4FC}
 \definecolor{rulecol}{HTML}{DFDDD4}
 
 \usetheme{default}
@@ -53,7 +54,7 @@
   \vspace{0.18cm}%
   \noindent\colorbox{surface}{%
     \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
-      \vspace{0.06cm}\footnotesize\setlength{\baselineskip}{10.8pt} #1\vspace{0.06cm}%
+      \vspace{0.08cm}\small\setlength{\baselineskip}{11.8pt} #1\vspace{0.08cm}%
     }%
   }%
 }
@@ -109,134 +110,174 @@
 \end{columns}
 \end{frame}
 
-% ==================== SLIDE 3: ENVIRONMENT DIAGRAM ====================
-\begin{frame}{Environment and Reward Loop}
-\centering
-\includegraphics[width=0.98\textwidth,height=0.64\textheight,keepaspectratio]{task_loop.pdf}
-\takeaway{\textbf{Memory budget \& shortcut controls:} 160 tokens is the \textbf{persistent memory cap} (not the context window); earlier sessions are discarded. Older claims often arrive \emph{after} newer ones, dates mix absolute and relative formats, one source is unreliable, and counterfactual facts break pretraining shortcuts.}
+% ==================== SLIDE 3: DATASET EXAMPLE ====================
+\begin{frame}{The Dataset: What One Episode Looks Like}
+\begin{columns}[T]
+\column{0.59\textwidth}
+\colorbox{surface}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \raggedright\vspace{0.12cm}
+  \textbf{\color{accent}Multi-Session Stream} {\footnotesize\color{muted}(2 sessions train $\cdot$ 3--4 test)}\\[0.2cm]
+  \footnotesize
+  \textbf{Session 1 (Mar 2023)}\\
+  $\bullet$ 2022-11 (Src-A): Lumen Dynamics HQ is Oslo.\\
+  $\bullet$ (Src-C): ``LD Corp'' is an alias for Lumen Dynamics.\\
+  $\bullet$ $\sim$25\% irrelevant filler messages mixed in.\\[0.2cm]
+  \textbf{Session 2 (Jun 2023)} {\color{muted}\emph{[Session 1 is discarded]}}\\
+  $\bullet$ 3 weeks ago (Src-B): LD Corp HQ moved to Bergen.\\
+  $\bullet$ 2022-08 (Src-D): HQ is Troms\o.\quad {\color{danger}\textbf{$\leftarrow$ older claim arrives late}}\\
+  $\bullet$ {\color{danger}\textbf{Audit-Desk:}} Src-D made a false claim (unreliable).
+  \vspace{0.12cm}
+}}
+
+\column{0.37\textwidth}
+\colorbox{surfaceblue}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \raggedright\vspace{0.12cm}
+  \textbf{\color{accent}8 Questions Tested at the End}\\[0.18cm]
+  \footnotesize
+  \textbf{5 Changing facts}\\
+  {\color{muted}Latest valid date wins (not arrival order)}\\[0.14cm]
+  \textbf{1 Stable fact}\\
+  {\color{muted}Stated once and never updated}\\[0.14cm]
+  \textbf{1 Two-step (multi-hop)}\\
+  {\color{muted}Chains a changed fact with a second fact}\\[0.14cm]
+  \textbf{1 Abstain (``unknown'')}\\
+  {\color{muted}Unstated fact or unreliable source only}
+  \vspace{0.12cm}
+}}
+\end{columns}
+\vspace{0.18cm}
+\takeaway{\textbf{\color{accent}Why counterfactual MQuAKE facts?} Swapping real-world answers for fictional ones blocks pretraining shortcuts (real-world trivia matches $<$50\% of answers), and \textbf{37\% of conflicts} deliver an older claim \emph{after} the current one.}
 \end{frame}
 
-% ==================== SLIDE 4: METHODS & PROTOCOL ====================
-\begin{frame}{Training Methods and Evaluation Protocol}
+% ==================== SLIDE 4: ENVIRONMENT DIAGRAM ====================
+\begin{frame}{Environment and Reward Loop}
+\centering
+\includegraphics[width=0.98\textwidth,height=0.66\textheight,keepaspectratio]{task_loop.pdf}
+\takeaway{160 tokens is the \textbf{\color{accent}persistent memory cap} (not the context window). \textbf{Keeping the 4B QA reader fixed} forces every point of gain to come from writing better memory.}
+\end{frame}
+
+% ==================== SLIDE 5: METHODS & PROTOCOL ====================
+\begin{frame}{How We Train the Writer: Four Methods, Same Budget}
 \begin{columns}[T]
-\column{0.57\textwidth}
-\textbf{Same 1.7B writer, same fixed 4B QA reward, matched budget of 9,600 scored memories / seed:}\par
+\column{0.58\textwidth}
+\textbf{Same Qwen3-1.7B writer (LoRA), same QA reward, matched at 9,600 scored memories / seed:}\par
 \vspace{0.18cm}
 \footnotesize
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.0cm}@{}}
 \toprule
-\textbf{Method} & \textbf{Learning mechanism} \\
+\textbf{Method} & \textbf{Intuition (how it learns from QA score)} \\
 \midrule
-\textbf{GRPO} & Online RL: reinforce higher-reward trajectories \\
-\textbf{Offline DPO} & Learn from fixed high- vs.\ low-scoring preference pairs \\
-\textbf{Iterative DPO} & Refresh preference pairs on-policy across 3 rounds \\
-\textbf{RFT} & Imitate best rollout per prompt state ($>$ mean) \\
+\textbf{RFT} & Imitate the single best try per prompt state ($>$ mean) \\
+\textbf{Offline DPO} & Contrast winning vs.\ losing tries once (fixed pairs) \\
+\textbf{Iterative DPO} & Refresh winning vs.\ losing pairs on-policy (3 rounds) \\
+\textbf{GRPO} & Online RL: sample 8 tries/ep., reinforce above-average tries \\
 \midrule
-Concise prompt & Untrained 1.7B + validation-picked brevity rule \\
-Pipelines & LLM JSON extraction + Python rules (uncapped vs.\ 160 tok) \\
+Concise prompt & Untrained 1.7B + brevity instruction picked on validation \\
+Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ 160 tok) \\
 \bottomrule
 \end{tabular}
 
-\column{0.40\textwidth}
-\textbf{Evaluation Protocol}
-\begin{itemize}\setlength\itemsep{0.4em}
-  \item \textbf{3 independent seeds} per trained method; 3 runs per baseline.
-  \item \textbf{300 fresh test episodes} untouched by tuning or prompt selection.
-  \item \textbf{Two-level 95\% bootstrap CIs} (resampling seeds and episodes).
-  \item \textbf{Held-out QA readers:} Phi-3.5, Qwen3-32B-AWQ, Llama-3.1-8B.
-  \item Pass/fail criteria fixed before running.
+\column{0.39\textwidth}
+\textbf{\color{accent}Evaluation Setup}
+\small
+\begin{itemize}\setlength\itemsep{0.45em}
+  \item \textbf{3 seeds} per trained method; 3 runs per baseline.
+  \item \textbf{300 fresh test episodes} untouched by tuning.
+  \item \textbf{95\% two-level bootstrap CIs} (seeds + episodes).
+  \item \textbf{3 held-out QA readers:} Phi-3.5, Qwen3-32B, Llama-3.1-8B.
 \end{itemize}
 \end{columns}
 \end{frame}
 
-% ==================== SLIDE 5: MAIN RESULT ====================
-\begin{frame}{Main Result: Training Beats a Concise Prompt by 3--5 Points}
+% ==================== SLIDE 6: MAIN RESULT ====================
+\begin{frame}{Main Result: Training Adds +3 to +5 Points Under 160 Tokens}
 \centering
-\includegraphics[width=0.96\textwidth,height=0.63\textheight,keepaspectratio]{main_em.pdf}
+\includegraphics[width=0.96\textwidth,height=0.64\textheight,keepaspectratio]{main_em.pdf}
 \takeaway{%
-  \textbf{160-token fresh EM (Qwen3-4B):} GRPO \textbf{0.434} (+0.052), offline DPO \textbf{0.421} (+0.038), and iterative DPO \textbf{0.416} (+0.033) beat the concise prompt (0.383); RFT stays flat (0.372) and GRPO vs.\ DPO is within noise (+0.014).
-  Uncapped 32B (0.768) is an upper bound; at 160 tok, 32B plain facts reaches \textbf{0.502} (with higher staleness) vs.\ 0.347 with dates/sources.%
+  \textbf{\color{accent}GRPO (+5.2 pts)} and both DPOs beat the concise prompt (38.3\%); RFT stays flat (37.2\%) and GRPO vs.\ DPO is within noise.\\
+  \textbf{Pipelines:} uncapped 32B (76.8\%) is not budget-matched; at 160 tok, 32B plain facts hits \textbf{50.2\%} vs.\ 34.7\% with dates/sources.%
 }
 \end{frame}
 
-% ==================== SLIDE 6: PER-CATEGORY ====================
-\begin{frame}{Per-Category Results: Retention Gains Without Conflict Resolution}
+% ==================== SLIDE 7: PER-CATEGORY ====================
+\begin{frame}{What Did the Model Learn? Retention, Not Conflict Resolution}
 \begin{columns}[c]
 \column{0.56\textwidth}
 \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{per_category.pdf}
 
 \column{0.41\textwidth}
 \small
-\begin{itemize}\setlength\itemsep{0.45em}
-  \item \textbf{\color{accent}Stable facts (+23.3 pts):} GRPO jumps from 68.4\% to \textbf{91.7\%}, the only category where it separates clearly from DPO.
-  \item \textbf{\color{danger}Changing facts (+4.1 pts):} GRPO and DPO reach only \textbf{30--31\%} (vs.\ 26.3\% concise prompt, 99.9\% oracle). Conflicts are 5 of 8 questions, so both categories lift overall EM.
-  \item \textbf{Front-loading, not compression:} raw output stays about 238 tok (vs.\ 240 untrained), while \textbf{89--96\%} of correct values move before token 160 (vs.\ 80\% untrained).
+\begin{itemize}\setlength\itemsep{0.6em}
+  \item \textbf{\color{accent}Stable facts jump +23 pts}\\
+    GRPO climbs from 68.4\% to \textbf{91.7\%}.
+  \item \textbf{\color{danger}Changing facts barely budge (+4 pts)}\\
+    GRPO \& DPO sit at \textbf{30--31\%} (oracle: 99.9\%).
+  \item \textbf{Mechanism: front-loading}\\
+    Same raw length (about 238 vs.\ 240 tok), but \textbf{89--96\%} of right facts land before token 160 (vs.\ 80\% untrained).
 \end{itemize}
 \end{columns}
 \end{frame}
 
-% ==================== SLIDE 7: STALENESS ====================
-\begin{frame}{Staleness Rises Alongside Accuracy}
+% ==================== SLIDE 8: STALENESS ====================
+\begin{frame}{The Plot Twist: Higher Accuracy Comes With More Stale Memory}
 \centering
-\includegraphics[width=0.97\textwidth,height=0.62\textheight,keepaspectratio]{stale_split.pdf}
+\includegraphics[width=0.97\textwidth,height=0.63\textheight,keepaspectratio]{stale_split.pdf}
 \takeaway{%
-  \textbf{\color{danger}Stale-only =} an outdated value is stored while the current value is missing.
-  On fresh episodes, GRPO is stale-only on \textbf{33.5--38.3\%} of changing facts (vs.\ 31.3--32.3\% concise prompt, 26.9--27.1\% untrained; zero seed overlap).
-  Accuracy-only reward gives 0 to both outdated answers and missing facts, so keeping more preserves outdated values too.%
+  \textbf{\color{danger}Stale-only =} keeps the canceled Chase card while Amex is missing. GRPO raises stale-only facts to \textbf{34--38\%} (vs.\ 31--32\% prompt, 27\% untrained).\\
+  \textbf{Why?} Accuracy-only reward gives 0 to both outdated answers and ``unknown,'' so keeping more preserves old facts too.%
 }
 \end{frame}
 
-% ==================== SLIDE 8: INTERVENTIONS ====================
-\begin{frame}{Reward Shaping Cuts Stale Answers, Not Conflict Errors}
+% ==================== SLIDE 9: REWARD SHAPING ====================
+\begin{frame}{Can Reward Shaping Fix It? No: Penalties Buy Abstention}
 \centering
-\includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{reward_variants.pdf}
+\includegraphics[width=0.95\textwidth,height=0.62\textheight,keepaspectratio]{reward_variants.pdf}
 \takeaway{%
-  \textbf{\color{danger}Reward misspecification:} Stale penalties ($\lambda{=}0.25, 0.5, 1.0$) and ``unknown'' credit (+0.25) cut outdated answers only by pushing responses to ``unknown''; accuracy on answered conflicts stays flat at \textbf{38--40\%}.
-  Explicit \texttt{SET/DEL/NOTE} edits raise staleness (0.405 vs.\ 0.365).
-  \textbf{\color{ok}Repetition penalty (0.5) works:} keeps duplicates $\le 4.3\%$ at 1,024 tok at zero EM cost ($-0.002$).%
+  \textbf{\color{danger}Reward misspecification:} Stale penalties cut outdated answers only by pushing ``unknown'' to 60.5\%; answered-conflict accuracy stays flat at \textbf{38--40\%}.\\
+  Explicit \texttt{SET/DEL/NOTE} edits raise staleness (40.5\% vs.\ 36.5\%). \textbf{\color{ok}Repetition penalty (0.5) works:} removes loops at zero EM cost.%
 }
 \end{frame}
 
-% ==================== SLIDE 9: BUDGET SWEEP ====================
-\begin{frame}{Budget Sweep: Raising the 160-Token Limit Closes the Gap}
+% ==================== SLIDE 10: BUDGET SWEEP ====================
+\begin{frame}{Sanity Check: Relaxing the 160-Token Cap Closes the Gap}
 \begin{columns}[c]
 \column{0.56\textwidth}
 \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{budget_sweep.pdf}
 
 \column{0.41\textwidth}
 \small
-\begin{itemize}\setlength\itemsep{0.55em}
-  \item \textbf{\color{accent}Relaxing the budget lets the base model catch up:} at 512 and 1,024 tok (no retraining), the untrained model gains +0.07 EM (0.437--0.439) and matches GRPO on Qwen3-4B and Phi-3.5.
-  \item \textbf{Greater retention raises staleness:} untrained staleness climbs into the trained range at 1,024 tok, confirming staleness tracks retention.
-  \item \textbf{\color{danger}160-tok training has limits:} 2 of 3 plain GRPO seeds loop at 1,024 tok (fixed by the repetition penalty), and training at 160 tok limits claims about larger budgets.
+\begin{itemize}\setlength\itemsep{0.6em}
+  \item \textbf{\color{accent}Base model catches GRPO}\\
+    At 512 \& 1,024 tok (no retraining), the untrained model gains +7 pts and matches GRPO.
+  \item \textbf{Staleness tracks retention}\\
+    Untrained staleness rises into the trained range once given room.
+  \item \textbf{\color{danger}Hidden loops at 1,024 tok}\\
+    2 of 3 plain GRPO seeds loop (66--80\% duplicates), fixed by the repetition penalty.
 \end{itemize}
 \end{columns}
 \end{frame}
 
-% ==================== SLIDE 10: READERS, SIZE, LONGER STREAMS ====================
-\begin{frame}{Generalization Inside the Format: QA Models, Size, and Stream Length}
+% ==================== SLIDE 11: GENERALIZATION ====================
+\begin{frame}{Does It Hold Up Inside Our Format? Yes, Across 3 Stress Tests}
 \centering
-\includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{readers_and_size.pdf}
+\includegraphics[width=0.95\textwidth,height=0.62\textheight,keepaspectratio]{readers_and_size.pdf}
 \takeaway{%
-  \textbf{Three stress tests inside the same format:}
-  \textbf{(1) Different readers:} GRPO beats the concise prompt on all 4 QA models (+0.044 to +0.064; DPO loses significance on Phi-3.5).
-  \textbf{(2) Larger writers:} trained 1.7B beats prompted writers up to 8B overall (+0.049) and matches 8B on conflicts.
-  \textbf{(3) Longer streams:} trained on 2 sessions, GRPO keeps a +0.060 to +0.065 lead on 8-, 12-, and 20-session streams.%
+  \textbf{\color{accent}1.\ Four QA readers:} GRPO keeps a +4.4 to +6.4 pt lead across all 4 (DPO loses significance on Phi-3.5).\\
+  \textbf{\color{accent}2.\ Larger writers:} trained 1.7B beats prompted 8B overall (+4.9 pts) and matches 8B on conflicts.\quad \textbf{\color{accent}3.\ Longer streams:} keeps +6 pt lead out to 20 sessions.%
 }
 \end{frame}
 
-% ==================== SLIDE 11: EXTERNAL BENCHMARKS ====================
-\begin{frame}{Zero-Shot Transfer: No Gain Outside the Training Format}
+% ==================== SLIDE 12: ZERO-SHOT TRANSFER ====================
+\begin{frame}{Does It Transfer to Real Multi-Session Chat? No}
 \centering
-\includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{transfer_benchmarks.pdf}
+\includegraphics[width=0.95\textwidth,height=0.62\textheight,keepaspectratio]{transfer_benchmarks.pdf}
 \takeaway{%
-  \textbf{\color{danger}Gains disappear on realistic multi-session chat:} On \textbf{LongMemEval-500}, GRPO scores \textbf{14.3\% vs.\ 13.9\%} for the concise prompt (full relevant context: 45.8\%).
-  On \textbf{LoCoMo} (1,986 Qs), trained writers match or trail the concise prompt, and every 160-token writer sits near the floor on full FactConsolidation.
-  Transferring memory training from synthetic fact streams to dense dialogue remains an open problem.%
+  \textbf{\color{danger}Gains vanish outside our synthetic format:} on LongMemEval-500, GRPO (\textbf{14.3\%}) ties the concise prompt (13.9\%), far below full context (\textbf{45.8\%}).\\
+  On LoCoMo and FactConsolidation, trained writers also fail to beat prompting. Real dialogue is far denser than synthetic fact streams.%
 }
 \end{frame}
 
-% ==================== SLIDE 12: CODE STATUS & RESOURCES ====================
+% ==================== SLIDE 13: CODE STATUS & RESOURCES ====================
 \begin{frame}{Code Status, Known Issues, and Compute}
 \begin{columns}[T]
 \column{0.50\textwidth}
@@ -248,8 +289,8 @@ Pipelines & LLM JSON extraction + Python rules (uncapped vs.\ 160 tok) \\
 \vspace{0.25cm}
 \textbf{Known Issues (Documented \& Controlled)}
 \begin{itemize}\setlength\itemsep{0.4em}
-  \item \textbf{Decoding noise:} greedy vLLM + LoRA varies up to 0.010 EM; controlled with 3-run baselines and saved-memory re-scoring.
-  \item \textbf{Parse failures:} Phi-3.5 fails list parsing on 14--19\% of episodes; comparisons use pairwise parsed episodes.
+  \item \textbf{Decoding noise:} greedy vLLM + LoRA varies up to 0.010 EM (3-run baselines + saved-memory re-scoring).
+  \item \textbf{Parse failures:} Phi-3.5 fails list parsing on 14--19\% of episodes (pairwise parsed comparisons).
 \end{itemize}
 
 \column{0.46\textwidth}
@@ -269,8 +310,8 @@ Pipelines & LLM JSON extraction + Python rules (uncapped vs.\ 160 tok) \\
 \end{columns}
 \end{frame}
 
-% ==================== SLIDE 13: TAKEAWAYS ====================
-\begin{frame}{Takeaways and Next Steps}
+% ==================== SLIDE 14: TAKEAWAYS ====================
+\begin{frame}{Takeaways: Remembering More $\neq$ Remembering Right}
 \begin{columns}[T]
 \column{0.52\textwidth}
 \textbf{Main Takeaways}
