@@ -106,7 +106,7 @@ Self-editing agent notes break down when:
   \textbf{\color{accent}Research Questions}\\[0.18cm]
   Train a \textbf{1.7B memory manager} only on whether a separate, \textbf{fixed 4B QA model} (never trained) answers questions from those notes:
   \begin{enumerate}\setlength\itemsep{0.28em}
-    \item Does training beat an untrained brevity prompt?
+    \item Does training beat an untrained concise prompt?
     \item How do GRPO, DPO, iterative DPO, and RFT compare?
     \item Do models learn \textbf{conflict resolution}, or just \textbf{keeping more}?
     \item Do the gains carry over to real chat benchmarks?
@@ -127,7 +127,7 @@ Self-editing agent notes break down when:
 \begin{frame}{Training Methods and Evaluation Protocol}
 \begin{columns}[T]
 \column{0.57\textwidth}
-\textbf{Same 1.7B manager (Low-Rank Adaptation, LoRA $r{=}16$), same reward, 9,600 QA-scored memories / seed:}\par
+\textbf{Same 1.7B manager (LoRA $r{=}16$, $\alpha{=}32$), same reward, 9,600 QA-scored memories / seed:}\par
 \vspace{0.18cm}
 \footnotesize
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.9cm}@{}}
@@ -137,9 +137,9 @@ Self-editing agent notes break down when:
 \textbf{GRPO} & Group Relative Policy Opt.; on-policy, 8 rollouts/ep., 300 steps, lr $3{\times}10^{-5}$ \\
 \textbf{Offline DPO} & Direct Preference Opt. on sampled rollout pairs ($\Delta\text{EM}\ge 3/8$), 3 epochs \\
 \textbf{Iterative DPO} & 3 rounds, resampling fresh rollouts on-policy \\
-\textbf{RFT} & Rejection-sampling fine-tuning on best rollout above episode mean \\
+\textbf{RFT} & Rejection-sampling fine-tuning on best rollout per prompt state $>$ mean \\
 \midrule
-\texttt{fit\_terse} & Untrained 1.7B + brevity prompt \\
+Concise prompt & Untrained 1.7B + concise length instruction \\
 Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 \bottomrule
 \end{tabular}
@@ -157,11 +157,11 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 \end{frame}
 
 % ==================== SLIDE 5: MAIN RESULT ====================
-\begin{frame}{Main Result: Training Beats a Brevity Prompt by 3--5 Points}
+\begin{frame}{Main Result: Training Beats a Concise Prompt by 3--5 Points}
 \centering
-\includegraphics[width=0.96\textwidth,height=0.63\textheight,keepaspectratio]{main_em.png}
+\includegraphics[width=0.96\textwidth,height=0.63\textheight,keepaspectratio]{main_em.pdf}
 \takeaway{%
-  \textbf{160-token fresh EM (Qwen3-4B):} GRPO \textbf{0.434} (+0.052), offline DPO \textbf{0.421} (+0.038), and iterDPO \textbf{0.416} (+0.033) beat \texttt{fit\_terse} (0.383); RFT stays at 0.372.
+  \textbf{160-token fresh EM (Qwen3-4B):} GRPO \textbf{0.434} (+0.052), offline DPO \textbf{0.421} (+0.038), and iterative DPO \textbf{0.416} (+0.033) beat the concise prompt (0.383); RFT stays at 0.372.
   GRPO vs.\ DPO is within noise (+0.014). Held to 160 tokens, GRPO beats 1.7B pipelines (+0.102) and a 32B pipeline keeping dates and sources (0.347).%
 }
 \end{frame}
@@ -170,15 +170,15 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 \begin{frame}{Per-Category Results: Retention Gains Without Conflict Resolution}
 \begin{columns}[c]
 \column{0.56\textwidth}
-\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{per_category.png}
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{per_category.pdf}
 
 \column{0.41\textwidth}
 \small
-\begin{itemize}\setlength\itemsep{0.45em}
-  \item \textbf{\color{accent}Stable facts (+0.232):} GRPO reaches \textbf{0.917} (vs.\ 0.684 prompt), the only category where it separates from DPO.
-  \item \textbf{Conflicts (+0.041):} every trained model sits at \textbf{0.30--0.31}, far below oracle (0.999).
-  \item \textbf{\color{danger}Abstention drops:} DPO ($-0.092$) and iterDPO ($-0.106$) keep claims from the unreliable source (unreliable-source abstain falls from 0.66--0.69 to 0.51--0.53).
-  \item \textbf{Front-loading, same length:} raw output stays ~238 tok (vs.\ 240 untrained), while \textbf{89--96\%} of correct values appear before token 160 (vs.\ 80\% untrained).
+\begin{itemize}\setlength\itemsep{0.15em}
+  \item \textbf{\color{accent}Stable facts (+0.232):} GRPO reaches \textbf{0.917} (vs.\ 0.684 concise prompt), the only category where it separates from DPO.
+  \item \textbf{Conflicts (+0.041 to +0.049):} GRPO and DPO sit at \textbf{0.30--0.31} (RFT 0.248), far below oracle (0.999).
+  \item \textbf{\color{danger}Abstention drops:} DPO ($-0.092$) and iterative DPO ($-0.106$) keep claims from the unreliable source (unreliable-source abstain falls from 0.66--0.69 to 0.51--0.53).
+  \item \textbf{Front-loading, same length:} raw output stays about 238 tok (vs.\ 240 untrained), while \textbf{89--96\%} of correct values appear before token 160 (vs.\ 80\% untrained).
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -186,9 +186,9 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 % ==================== SLIDE 7: STALENESS ====================
 \begin{frame}{Staleness Rises Alongside Accuracy}
 \centering
-\includegraphics[width=0.97\textwidth,height=0.62\textheight,keepaspectratio]{stale_split.png}
+\includegraphics[width=0.97\textwidth,height=0.62\textheight,keepaspectratio]{stale_split.pdf}
 \takeaway{%
-  \textbf{\color{danger}Trained models store more outdated facts:} On fresh episodes, GRPO holds only an outdated value in \textbf{33.5--38.3\%} of changing facts (vs.\ 31.3--32.3\% prompt, 26.9--27.1\% untrained; zero overlap).
+  \textbf{\color{danger}Trained models store more outdated facts:} On fresh episodes, GRPO holds only an outdated value in \textbf{33.5--38.3\%} of changing facts (vs.\ 31.3--32.3\% concise prompt, 26.9--27.1\% untrained; zero overlap).
   RFT changes neither accuracy nor staleness. Late-arriving stale overwrites vary more across seeds (0.12--0.46) than across methods.%
 }
 \end{frame}
@@ -198,7 +198,7 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 \centering
 \includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{reward_variants.pdf}
 \takeaway{%
-  \textbf{Five conflict fixes fail to improve resolution:} Stale penalties ($\lambda{=}0.25, 0.5, 1.0$) and ``unknown'' credit (+0.25) lower outdated answers only by raising ``unknown'' responses; answered conflict accuracy stays flat at \textbf{38--40\%}.
+  \textbf{Five conflict fixes fail to improve resolution:} Stale penalties ($\lambda{=}0.25, 0.5, 1.0$) and ``unknown'' credit (+0.25) lower outdated answers only by raising ``unknown'' responses; non-``unknown'' conflict accuracy stays flat at \textbf{38--40\%}.
   Explicit \texttt{SET/DEL/NOTE} edits raise staleness (mean 0.405 vs.\ 0.365; ranges 0.39--0.41 vs.\ 0.34--0.38).
   \textbf{\color{ok}Repetition penalty (0.5) succeeds:} keeps duplicates $\le 4.3\%$ at 1,024 tokens at zero EM cost ($-0.002$).%
 }
@@ -208,13 +208,13 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 \begin{frame}{Budget Sweep: Raising the 160-Token Limit Closes the Gap}
 \begin{columns}[c]
 \column{0.56\textwidth}
-\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{budget_sweep.png}
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{budget_sweep.pdf}
 
 \column{0.41\textwidth}
 \small
 \begin{itemize}\setlength\itemsep{0.45em}
-  \item \textbf{Raise the limit to 512 / 1,024 tok} (no retraining): the untrained model jumps +7 pts and catches GRPO under \textbf{both} Qwen3-4B and Phi-3.5 (not significant).
-  \item \textbf{GRPO vs.\ \texttt{fit\_terse}} stays positive on Qwen3-4B from 80 to 1,280 tok (+0.059 down to +0.028).
+  \item \textbf{Raise the limit to 512 / 1,024 tok} (no retraining): the untrained model gains +0.07 EM (reaching 0.437--0.439) and catches GRPO under \textbf{both} Qwen3-4B and Phi-3.5.
+  \item \textbf{GRPO vs.\ concise prompt} stays positive on Qwen3-4B from 80 to 1,280 tok (+0.059 down to +0.028).
   \item \textbf{\color{danger}Repetition loops:} at 1,024 tokens, 2 of 3 plain GRPO seeds repeat 66--80\% of lines; the repetition penalty keeps all 3 seeds $\le 4.3\%$ (1,024-tok EM 0.472).
   \item \textbf{Untrained staleness rises} into the trained range at 1,024 tok, confirming staleness tracks retention.
 \end{itemize}
@@ -226,7 +226,7 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 \centering
 \includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{readers_and_size.pdf}
 \takeaway{%
-  \textbf{GRPO holds up across stress tests:} It beats \texttt{fit\_terse} across all 4 QA models (DPO loses significance on Phi-3.5) and beats untrained Qwen3 models up to \textbf{8B} overall (+0.049) while matching 8B on conflicts.
+  \textbf{GRPO holds up across stress tests:} It beats the concise prompt across all 4 QA models (DPO loses significance on Phi-3.5) and beats untrained Qwen3 models up to \textbf{8B} overall (+0.049) while matching 8B on conflicts.
   On \textbf{8-, 12-, and 20-session} streams, GRPO keeps a +0.060 to +0.065 lead and outperforms the 160-token oracle at 20 sessions (0.291 vs.\ 0.235).%
 }
 \end{frame}
@@ -236,7 +236,7 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 \centering
 \includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{transfer_benchmarks.pdf}
 \takeaway{%
-  \textbf{No transfer to chat or long fact lists:} On full FactConsolidation every model sits at the floor; on \textbf{LongMemEval-500} (verified 60/60 by manual audit) GRPO matches \texttt{fit\_terse} (0.143 vs.\ 0.139; full context 0.458); on \textbf{LoCoMo} (1,986 Qs) basic single-fact recall drops below no memory. On \textbf{MemPoison}, trained models do not adopt false updates more often.%
+  \textbf{No transfer to chat or long fact lists:} On full FactConsolidation every model sits at the floor; on \textbf{LongMemEval-500} (verified 60/60 by manual audit) GRPO matches the concise prompt (0.143 vs.\ 0.139; full context 0.458); on \textbf{LoCoMo} (1,986 Qs) basic single-fact recall drops below no memory. On \textbf{MemPoison}, trained models do not adopt false updates more often.%
 }
 \end{frame}
 
@@ -247,9 +247,9 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
 \textbf{Known Issues \& Compute}
 \small
 \begin{itemize}\setlength\itemsep{0.38em}
-  \item \textbf{Compute:} \textbf{212.1 RTX 3090 GPU-hours} across 127 jobs (one local node with two 24\,GB GPUs; second node lacked CUDA 13).
+  \item \textbf{Compute:} \textbf{212.1 RTX 3090 GPU-hours} across 127 jobs on a single two-GPU (24\,GB) node.
   \item \textbf{Decoding noise:} greedy vLLM + LoRA varies up to 0.010 EM; handled with 3-run baselines and re-scoring saved memories (0/256 flipped answers).
-  \item \textbf{Parse failures:} Phi-3.5 outputs fail list parsing on 14--19\% of our benchmark episodes (40--64\% on LongMemEval); Phi comparisons use only mutually parsed episodes.
+  \item \textbf{Parse failures:} Phi-3.5 outputs fail list parsing on 14--19\% of episodes (40--64\% on LongMemEval); Phi comparisons use pairwise parsed episodes.
   \item \textbf{Scorer alias bug:} ``North America'' alias ``NA'' maps to ``unknown'' ($\le 0.0013$ EM across all methods).
 \end{itemize}
 
@@ -264,9 +264,9 @@ Pipelines & LLM extractor + rules (no limit vs.\ 160 tok) \\
     \item GRPO, offline DPO, iterative DPO, RFT, structured-edit, and 5 reward-variant scripts
     \item One-command baseline \& bootstrap scripts reproducing every CI
   \end{itemize}
-  \vspace{0.08cm}
-  {\scriptsize\texttt{github.com/Vedant2100/cs258-final-project}}\\
-  {\scriptsize\texttt{huggingface.co/datasets/Artemis2100/stalestream-v4}}
+  \vspace{0.12cm}
+  {\scriptsize\color{accent}\href{https://github.com/Vedant2100/cs258-final-project}{GitHub: Vedant2100/cs258-final-project}}\\[2pt]
+  {\scriptsize\color{accent}\href{https://huggingface.co/datasets/Artemis2100/stalestream-v4}{Dataset splits: Hugging Face (linked in repo)}}
   \vspace{0.1cm}
 }}
 \end{columns}
