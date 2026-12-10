@@ -79,7 +79,7 @@
 \end{frame}
 
 % ==================== SLIDE 2: MOTIVATION ====================
-\begin{frame}{Why LLM Agent Memory Goes Stale}
+\begin{frame}{Why LLM Agent Memory Becomes Outdated}
 \begin{columns}[T]
 \column{0.51\textwidth}
 \small
@@ -218,11 +218,11 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \end{frame}
 
 % ==================== SLIDE 8: STALENESS ====================
-\begin{frame}{Higher Accuracy Comes With More Stale Memory}
+\begin{frame}{Higher Accuracy Comes With More Outdated Memory}
 \centering
 \includegraphics[width=0.97\textwidth,height=0.63\textheight,keepaspectratio]{stale_split.pdf}
 \takeaway{%
-  \textbf{\color{danger}Stale-only:} keeps the canceled Chase card while Amex is missing. Every method that gains accuracy also stores more stale-only facts.\\
+  \textbf{\color{danger}Outdated-only:} keeps the canceled Chase card while Amex is missing. Every method that gains accuracy also stores more outdated facts.\\
   \textbf{Why?} Accuracy-only reward scores outdated answers and ``unknown'' the same (zero), so keeping more preserves old facts too.%
 }
 \end{frame}
@@ -232,8 +232,8 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \centering
 \includegraphics[width=0.95\textwidth,height=0.62\textheight,keepaspectratio]{reward_variants.pdf}
 \takeaway{%
-  \textbf{\color{danger}Reward misspecification:} Stale penalties cut outdated answers only by pushing ``unknown'' up; accuracy on answered conflicts does not improve.\\
-  Explicit edit commands (\texttt{SET/DEL/NOTE}) raise staleness because RL avoids deleting. \textbf{\color{ok}Repetition penalty works:} removes duplicate-line loops without hurting accuracy.%
+  \textbf{\color{danger}Reward misspecification:} Penalizing outdated answers cuts them only by pushing ``unknown'' up; accuracy on answered conflicts does not improve.\\
+  Explicit edit commands (\texttt{SET/DEL/NOTE}) leave more outdated facts because RL avoids deleting. \textbf{\color{ok}Repetition penalty works:} removes duplicate-line loops without hurting accuracy.%
 }
 \end{frame}
 
@@ -248,8 +248,8 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \begin{itemize}\setlength\itemsep{0.6em}
   \item \textbf{\color{accent}Untrained model catches GRPO}\\
     At 512 and 1,024 tokens (no retraining), the base model closes the gap.
-  \item \textbf{Staleness tracks retention}\\
-    Untrained staleness rises to match trained models once given room.
+  \item \textbf{Outdated facts track retention}\\
+    Untrained models store just as many outdated facts once given room.
   \item \textbf{\color{danger}Hidden repetition loops}\\
     Plain GRPO repeats lines past the cutoff; a repetition penalty stops it.
 \end{itemize}
@@ -318,7 +318,7 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
   \item \textbf{\color{accent}Training improves retention.}\\
     RL and DPO add 3--5 accuracy points under a memory cap, generalizing across readers and longer streams.
   \item \textbf{\color{danger}Retention does not guarantee correctness.}\\
-    Staleness rises with accuracy, conflict resolution stays weak, and stale penalties mostly make the model abstain.
+    Outdated facts rise with accuracy, conflict resolution stays weak, and penalizing outdated answers mostly makes the model abstain.
   \item \textbf{Better memory-level objectives are needed.}\\
     Outcome-level QA reward cannot distinguish keeping the right fact from keeping everything.
 \end{enumerate}
@@ -329,7 +329,7 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
   \textbf{\color{accent}Next Steps}\\[0.2cm]
   \small
   \begin{itemize}\setlength\itemsep{0.45em}
-    \item \textbf{Memory-level update supervision:} directly reward keeping the current value when a late stale claim arrives.
+    \item \textbf{Memory-level update supervision:} directly reward keeping the current value when an older claim arrives late.
     \item \textbf{Realistic dialogue training:} run the fixed-QA reward loop directly on multi-session chat transcripts.
     \item \textbf{Scaling:} train GRPO longer, scale to larger writers, and train directly at larger memory budgets.
   \end{itemize}
