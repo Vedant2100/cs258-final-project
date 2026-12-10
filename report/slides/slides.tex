@@ -173,7 +173,7 @@
 \textbf{GRPO} & Critic-free online RL (8 tries/ep.) $\rightarrow$ full policy-gradient baseline \\
 \midrule
 Concise prompt & Untrained 1.7B + brevity instruction picked on validation \\
-Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ 160 tok) \\
+Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ budget-matched) \\
 \bottomrule
 \end{tabular}
 
@@ -190,12 +190,12 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ 160 tok) \\
 \end{frame}
 
 % ==================== SLIDE 6: MAIN RESULT ====================
-\begin{frame}{Main Result: Training Adds +3 to +5 Points Under 160 Tokens}
+\begin{frame}{Main Result: Training Adds +3 to +5 Points Under the Cap}
 \centering
 \includegraphics[width=0.96\textwidth,height=0.64\textheight,keepaspectratio]{main_em.pdf}
 \takeaway{%
   \textbf{\color{accent}GRPO (+5.2 pts)} and both DPOs beat the concise prompt (38.3\%); RFT stays flat (37.2\%) and GRPO vs.\ DPO is within noise.\\
-  \textbf{Pipelines:} uncapped 32B (76.8\%) is not budget-matched; at 160 tok, 32B plain facts hits \textbf{50.2\%} vs.\ 34.7\% with dates/sources.%
+  \textbf{Pipelines:} uncapped 32B (76.8\%) is not budget-matched; under the memory cap, 32B plain facts hits \textbf{50.2\%} vs.\ 34.7\% with dates/sources.%
 }
 \end{frame}
 
@@ -213,7 +213,7 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ 160 tok) \\
   \item \textbf{\color{danger}Changing facts barely budge (+4 pts)}\\
     GRPO \& DPO sit at \textbf{30--31\%} (oracle: 99.9\%).
   \item \textbf{Mechanism: front-loading}\\
-    Same raw length (about 238 vs.\ 240 tok), but \textbf{89--96\%} of right facts land before token 160 (vs.\ 80\% untrained).
+    Same raw length (about 238 vs.\ 240 tok), but \textbf{89--96\%} of right facts land before the cutoff (vs.\ 80\% untrained).
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -239,7 +239,7 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ 160 tok) \\
 \end{frame}
 
 % ==================== SLIDE 10: BUDGET SWEEP ====================
-\begin{frame}{Sanity Check: Relaxing the 160-Token Cap Closes the Gap}
+\begin{frame}{Sanity Check: Relaxing the Memory Cap Closes the Gap}
 \begin{columns}[c]
 \column{0.56\textwidth}
 \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{budget_sweep.pdf}
@@ -318,7 +318,7 @@ Pipelines & LLM JSON extractor + Python rules (uncapped vs.\ 160 tok) \\
 \small
 \begin{enumerate}\setlength\itemsep{0.55em}
   \item \textbf{\color{accent}Training improves retention.}\\
-    RL and DPO add 3--5 EM points under a tight 160-token cap, generalizing across readers and 20-session streams.
+    RL and DPO add 3--5 EM points under a tight memory cap, generalizing across readers and 20-session streams.
   \item \textbf{\color{danger}Retention does not guarantee correctness.}\\
     Staleness rises alongside accuracy, conflict resolution stays weak (30--31\%), and stale penalties buy abstention.
   \item \textbf{Better memory-level objectives are needed.}\\
