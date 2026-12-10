@@ -198,7 +198,7 @@
 \includegraphics[width=0.96\textwidth,height=0.64\textheight,keepaspectratio]{main_em.pdf}
 \takeaway{%
   \textbf{\color{accent}GRPO and both DPO methods beat prompting,} while RFT shows no gain.\\
-  \textbf{32B pipeline:} the bar above has no memory limit. Under the same limit, it beats GRPO only if it drops dates and sources; keeping them fills the memory and drops accuracy below GRPO.%
+  \textbf{32B pipeline:} uses an unlimited JSON + Python database (76.8\%). Under our memory cap, keeping dates and sources runs out of space (34.7\%); dropping them fits more facts (50.2\%) but loses conflict tracking.%
 }
 \end{frame}
 
